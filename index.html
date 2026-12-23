@@ -360,6 +360,74 @@ h1 span,.subs button,h2{filter:grayscale(1)}
 #dayGrid .now{background:linear-gradient(180deg,#fff,#bdbdbd);color:#111;box-shadow:0 0 18px #ffffff88;animation:floaty 2s ease-in-out infinite}
 #dayTake{width:100%;padding:13px;font-weight:900;background:linear-gradient(180deg,#fff,#bdbdbd);color:#111}
 #dayMsg{min-height:22px;margin-top:8px;font-weight:700}
+/* бизнесы: заказы, реклама */
+#bizNetInfo{margin:0 0 8px;font-weight:700}
+.bizBtns button[hidden],.biz .job[hidden]{display:none}
+.bizBtns.extra button{filter:grayscale(1)}
+.biz{position:relative;overflow:hidden}
+.biz .job{width:100%;margin-top:6px;padding:10px 4px;font-size:12px;border:1px solid #ffffff66;background:linear-gradient(90deg,#8a8a8a var(--p),#17171a var(--p));touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.biz .job.on{border-color:#fff;animation:jobShake .35s infinite;font-size:14px;font-weight:900}
+@keyframes jobShake{50%{box-shadow:0 0 16px #fff}}
+.biz.boost{border-color:#fff!important;animation:boostGlow 1s infinite alternate}
+@keyframes boostGlow{to{box-shadow:0 0 26px #ffffff99}}
+.bizPop{position:absolute;bottom:20px;font-size:22px;pointer-events:none;filter:grayscale(1);animation:popUp .7s ease-out forwards}
+@keyframes popUp{to{transform:translateY(-70px) scale(1.5) rotate(25deg);opacity:0}}
+/* кейсы */
+.tabs{grid-template-columns:repeat(5,1fr)!important}
+.tabs button{font-size:9px!important}
+#csReelWrap{position:relative;overflow:hidden;margin-bottom:8px;padding:10px 0;border-radius:16px;border:1px solid #ffffff55;background:#08080a}
+#csReelWrap[hidden]{display:none}
+#csReelWrap::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 14px 3px #fff;z-index:2}
+#csReelWrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000,#0000 25%,#0000 75%,#000)}
+#csReel{display:flex;gap:6px;width:max-content;position:relative}
+.csTile{width:100px;height:116px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:12px;background:#151518;border:1px solid #ffffff22;border-bottom-width:4px;text-align:center}
+.csTile svg{width:68px;height:68px;filter:saturate(.45)}
+.csTile i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:900 26px Georgia,serif;color:#222;background:radial-gradient(circle at 35% 30%,#fff,#bbb 55%,#666)}
+.csTile b{font-size:11px}
+.csTile.t1{border-color:#ffffff66}
+.csTile.t2{border-color:#fff;background:linear-gradient(180deg,#3a3a40,#141416)}
+.csTile.t3{border-color:#fff;background:linear-gradient(180deg,#8d8d95,#1b1b1f);box-shadow:inset 0 0 18px #ffffff66}
+.csTile.got{animation:csWin .7s cubic-bezier(.2,1.8,.4,1);box-shadow:0 0 22px #fff,inset 0 0 18px #ffffff66}
+@keyframes csWin{50%{transform:scale(1.12)}}
+#csMsg{min-height:26px;margin:6px 0;font-weight:900;font-size:18px}
+.case{display:flex;gap:10px;align-items:flex-start;text-align:left}
+.case img{width:72px;height:72px;flex:none;filter:grayscale(1) drop-shadow(0 8px 8px #000a);animation:floaty 2.4s ease-in-out infinite}
+.case.a img{filter:grayscale(1) brightness(.7)}.case.c img{filter:grayscale(1) brightness(1.5) drop-shadow(0 0 14px #ffffffaa)}
+.case.c{border-color:#ffffff99!important}
+.caseBody{flex:1;min-width:0}.caseBody>b{display:block;font-family:Georgia,serif;font-size:18px;letter-spacing:1px;margin-bottom:6px}
+.caseBody button{width:100%;padding:11px;font-weight:900;background:linear-gradient(180deg,#fff,#bdbdbd);color:#111}
+.caseBody details{margin-top:8px;font-size:12px}.caseBody summary{cursor:pointer;opacity:.7}
+.caseBody details div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ffffff14}
+/* кейсы 2 */
+.case{flex-wrap:wrap;align-items:center;background:radial-gradient(90% 120% at 18% 30%,#ffffff1f,#0000 60%),#0b0b0d!important}
+.case>svg{width:118px;height:112px;flex:none;overflow:visible;animation:floaty 2.6s ease-in-out infinite}
+.case details{width:100%;font-size:12px}.case summary{cursor:pointer;opacity:.7}
+.case details div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ffffff14}
+.case.c{box-shadow:0 0 24px #ffffff44,inset 0 0 40px #ffffff14!important}
+.caseArt .glow{opacity:0}.caseArt .lid{transform-box:fill-box;transform-origin:50% 100%}
+.case.c .caseArt .glow{opacity:.25;animation:csGlow 1.8s ease-in-out infinite alternate}
+@keyframes csGlow{to{opacity:.6}}
+#csStage{text-align:center;padding:6px 0}#csStage[hidden]{display:none}
+#csStage svg{width:240px;height:228px;overflow:visible}
+#csStage svg{animation:csShake .1s 7 linear}
+@keyframes csShake{25%{transform:translateX(-6px) rotate(-3deg)}75%{transform:translateX(6px) rotate(3deg)}}
+#csStage .lid{animation:csLid .55s .7s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes csLid{to{transform:translateY(-52px) rotate(-14deg)}}
+#csStage .glow{animation:csBurst .6s .75s ease-out forwards}
+@keyframes csBurst{from{opacity:0;transform:scale(.3);transform-origin:100px 90px}to{opacity:1;transform:scale(1.5);transform-origin:100px 90px}}
+.csHead{display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;font-size:13px}.csHead button{padding:6px 12px;font-size:12px;filter:grayscale(1)}
+#csHist{display:flex;gap:6px;overflow-x:auto;padding-bottom:70px}
+#csHist .csTile{width:78px;height:92px}#csHist .csTile svg{width:48px;height:48px}#csHist .csTile i{width:40px;height:40px;font-size:19px}#csHist .csTile b{font-size:9px}
+#csModal{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#000e;overflow:hidden}
+#csModal[hidden]{display:none}
+.csRays{position:absolute;left:50%;top:42%;width:900px;height:900px;margin:-450px;background:repeating-conic-gradient(#ffffff17 0 9deg,#0000 9deg 24deg);-webkit-mask:radial-gradient(#000 0,#0000 62%);mask:radial-gradient(#000 0,#0000 62%);animation:turn 16s linear infinite}
+#csModal.t3 .csRays{filter:brightness(2.4)}
+#csPrize{position:relative;animation:csIn .6s cubic-bezier(.2,1.7,.4,1)}
+#csPrize .csTile{width:190px;height:220px;border-radius:22px;box-shadow:0 0 40px #ffffff88}
+#csPrize .csTile svg{width:136px;height:136px}#csPrize .csTile i{width:104px;height:104px;font-size:50px}#csPrize .csTile b{font-size:18px}
+@keyframes csIn{from{transform:scale(.2) rotateY(540deg);opacity:0}}
+.csBtns{position:relative;display:flex;flex-direction:column;gap:10px;width:240px}
+.csBtns button{padding:13px;font-weight:900}#csOk{background:linear-gradient(180deg,#fff,#bdbdbd);color:#111}
 </style>
 </head>
 <body>
@@ -379,7 +447,7 @@ h1 span,.subs button,h2{filter:grayscale(1)}
 <style>.stats{display:flex;justify-content:space-around;margin-bottom:12px}.stats b{display:block;font-size:22px}</style>
 <div class="stats"><div>Фишки<b id="chips">100</b></div><div>Рубли ₽<b id="rubles">0</b></div><div hidden>Рекорд<b id="record">100</b></div><div hidden>Победы<b id="wins">0 из 0</b></div></div>
 <div id="money"></div>
-<nav class="tabs"><button data-tab="game" aria-pressed="true"><span>🎰</span>Рулетка</button><button data-tab="clicker" aria-pressed="false"><span>👆</span>Кликер</button><button data-tab="promo" aria-pressed="false"><span>🎁</span>Промокоды</button><button data-tab="nft" aria-pressed="false"><span>💎</span>NFT</button><button data-tab="bank" aria-pressed="false"><span>🏦</span>Банк</button><button data-tab="store" aria-pressed="false"><span>🛒</span>Магазин</button><button data-tab="business" aria-pressed="false"><span>💼</span>Бизнесы</button><button data-tab="options" aria-pressed="false"><span>📈</span>Опционы</button></nav>
+<nav class="tabs"><button data-tab="game" aria-pressed="true"><span>🎰</span>Рулетка</button><button data-tab="clicker" aria-pressed="false"><span>👆</span>Кликер</button><button data-tab="promo" aria-pressed="false"><span>🎁</span>Промокоды</button><button data-tab="nft" aria-pressed="false"><span>💎</span>NFT</button><button data-tab="bank" aria-pressed="false"><span>🏦</span>Банк</button><button data-tab="store" aria-pressed="false"><span>🛒</span>Магазин</button><button data-tab="business" aria-pressed="false"><span>💼</span>Бизнесы</button><button data-tab="options" aria-pressed="false"><span>📈</span>Опционы</button><button data-tab="cases" aria-pressed="false"><span>📦</span>Кейсы</button></nav>
 <section id="game">
 <style>.wrap{position:relative;width:min(300px,calc(100% - 28px));margin:18px auto}.wrap canvas{width:100%;display:block;transition:transform 3.5s cubic-bezier(.15,.7,.1,1)}.pin{position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:11px solid transparent;border-top:20px solid var(--gold);z-index:1}#msg{min-height:48px;font-size:18px;margin:10px 0}</style>
 <div class="wrap"><div class="lights" id="lights" aria-hidden="true"></div><div class="pin"></div><div class="ball"></div><div class="gloss" aria-hidden="true"></div><div id="result" aria-hidden="true"></div><canvas id="wheel" width="600" height="600" aria-label="Колесо рулетки"></canvas></div>
@@ -509,11 +577,22 @@ h1 span,.subs button,h2{filter:grayscale(1)}
 <p><small>Угадал: ×1,8 от ставки. Ошибся: ставка сгорает. Курс не изменился: ставка вернётся. Курс выдуманный, играем только на фишки.</small></p>
 <div id="opHist"></div>
 </section>
+<section id="cases" hidden>
+<h2>Кейсы</h2>
+<div id="csReelWrap" hidden><div id="csReel"></div></div>
+<div id="csStage" hidden></div>
+<div id="csMsg" aria-live="polite"></div>
+<div id="csList"></div>
+<div class="csHead"><span id="csCount"></span><button id="csSound"></button></div>
+<div id="csHist"></div>
+<div id="csModal" hidden><div class="csRays"></div><div id="csPrize"></div><div class="csBtns"><button id="csAgain"></button><button id="csOk">Забрать</button></div></div>
+</section>
 <section id="business" hidden>
 <h2>Бизнесы</h2>
 <div class="panel bizTop"><div><small>ДОХОД В ЧАС</small><b id="bizRate">0 ₽</b></div><div><small>В КАССАХ</small><b id="bizSum">0 ₽</b></div></div>
+<div id="bizNetInfo"></div>
 <button id="bizAll">Собрать всё</button>
-<p><small>Бизнесы приносят рубли, даже когда игра закрыта. Касса вмещает доход за 8 часов, потом останавливается: заходи и собирай.</small></p>
+<p><small>🛎 <b>Заказ:</b> 12 нажатий за 6 секунд, раз в 15 минут.<br>📣 <b>Реклама:</b> доход ×2 на час.<br>👔 <b>Управляющий:</b> сам собирает деньги, касса вмещает 24 часа вместо 8.<br>🔗 <b>Сеть:</b> +5% дохода за каждый новый бизнес.</small></p>
 <div id="bizList"></div>
 <div id="bizMsg" aria-live="polite" style="min-height:24px;font-weight:700"></div>
 </section>
@@ -1393,6 +1472,139 @@ setInterval(()=>{
   const sec=Math.max(0,Math.ceil((s.dropAt-Date.now())/1000));
   $("dropInfo").textContent=`🎁 Следующий бонус-код через ${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}. Он мелькнёт на экране на 30 секунд: запомни и введи здесь, пока не появился следующий.`;
 },1000);
+// ---- кейсы: шансы открыты, в среднем возвращают меньше цены ----
+ICON.cases="data:image/webp;base64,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";
+// свои рисунки кейсов: крышка и корпус раздельно, чтобы крышка открывалась
+let csArtId=0;
+function caseArt(id){
+  const k="cs"+(++csArtId);
+  const [c1,c2,c3,trim]={a:["#6a6a72","#35353c","#17171b","#a8a8b0"],b:["#ffffff","#b9bcc4","#63666f","#f4f5f8"],c:["#4a4a52","#141418","#000000","#ffffff"]}[id];
+  const emblem={
+    a:`<circle cx="100" cy="122" r="17" fill="${c3}" stroke="${trim}" stroke-width="3"/><path d="M100 111l11 11-11 11-11-11z" fill="${trim}"/>`,
+    b:`<circle cx="100" cy="122" r="20" fill="url(#${k}m)" stroke="#44474f" stroke-width="3"/><path d="M100 108l4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z" fill="#55585f"/>`,
+    c:`<path d="M100 98l26 24-26 28-26-28z" fill="url(#${k}d)" stroke="#fff" stroke-width="2.5"/><path d="M74 122h52M88 110l12 40 12-40-12-12z" fill="none" stroke="#777" stroke-width="1.5"/>`}[id];
+  const rivets=[[34,100],[166,100],[34,150],[166,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="${trim}"/>`).join("");
+  const spark=(x,y,n,d)=>`<path class="tw" style="animation-delay:${d}s" d="M${x} ${y-n}Q${x} ${y} ${x+n} ${y}Q${x} ${y} ${x} ${y+n}Q${x} ${y} ${x-n} ${y}Q${x} ${y} ${x} ${y-n}Z" fill="#fff"/>`;
+  return `<svg class="caseArt" viewBox="0 0 200 190" aria-hidden="true"><defs>
+  <linearGradient id="${k}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".45" stop-color="${c2}"/><stop offset=".6" stop-color="${c1}"/><stop offset="1" stop-color="${c3}"/></linearGradient>
+  <linearGradient id="${k}d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#aab"/><stop offset="1" stop-color="#eef"/></linearGradient>
+  <radialGradient id="${k}l"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="100" cy="172" rx="82" ry="11" fill="#000" opacity=".55"/>
+  <ellipse class="glow" cx="100" cy="90" rx="90" ry="46" fill="url(#${k}l)"/>
+  <rect x="24" y="90" width="152" height="76" rx="10" fill="url(#${k}m)" stroke="${trim}" stroke-width="2.5"/>
+  <path d="M52 92v72M148 92v72" stroke="${c3}" stroke-width="11"/><path d="M52 92v72M148 92v72" stroke="${trim}" stroke-width="1.5"/>
+  ${rivets}${emblem}
+  <g class="lid"><path d="M22 92V70Q22 42 56 40H144Q178 42 178 70V92Z" fill="url(#${k}m)" stroke="${trim}" stroke-width="2.5"/>
+  <path d="M52 41v50M148 41v50" stroke="${c3}" stroke-width="11"/><path d="M52 41v50M148 41v50" stroke="${trim}" stroke-width="1.5"/>
+  <path d="M34 62Q40 50 60 49H134" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+  <rect x="88" y="80" width="24" height="22" rx="4" fill="url(#${k}m)" stroke="${trim}" stroke-width="2"/><circle cx="100" cy="89" r="3.5" fill="#000"/><path d="M100 89v7" stroke="#000" stroke-width="3"/></g>
+  ${id==="a"?spark(172,50,7,0):spark(24,40,9,0)+spark(178,58,7,.8)}${id==="c"?spark(100,22,11,.4)+spark(18,120,6,1.2):""}</svg>`;
+}
+// [вид, количество или номер подарка, шанс %, редкость 0..3]
+const CASES=[
+ {id:"a",name:"Обычный",cur:"chips",price:500,items:[["c",100,30,0],["c",250,30,0],["c",500,22,1],["c",800,12,1],["c",1500,4.5,2],["r",10,1.5,3]]},
+ {id:"b",name:"Серебряный",cur:"rub",price:30,items:[["r",10,31,0],["r",15,25,0],["r",25,22,1],["r",40,14,1],["r",80,7.4,2],["n",1,.6,3]]},
+ {id:"c",name:"Люксовый",cur:"rub",price:500,items:[["r",150,30,0],["r",300,28,0],["r",500,18,1],["r",900,9,2],["n",1,7,2],["n",2,5,3],["n",13,3,3]]}];
+const csText=([kind,v])=>kind==="c"?`${v.toLocaleString("ru")} фишек`:kind==="r"?`${v} ₽`:`NFT «${gifts[v][1]}»`;
+const csPrice=c=>c.price+(c.cur==="chips"?" фишек":" ₽");
+function csPick(c){
+  let x=Math.random()*c.items.reduce((t,i)=>t+i[2],0);
+  return c.items.find(i=>(x-=i[2])<0)||c.items[0];
+}
+function csTile(item){
+  const d=document.createElement("div"),[kind,v,,tier]=item;d.className="csTile t"+tier;
+  d.innerHTML=(kind==="n"?art(v,null):`<i>${kind==="c"?"◎":"₽"}</i>`)+`<b>${csText(item)}</b>`;
+  return d;
+}
+function csGrant(){
+  const w=s.pending;if(!w)return;
+  const [kind,v]=w;s.pending=null;
+  if(kind==="c"){s.chips+=v;s.record=Math.max(s.record,s.chips)}
+  else if(kind==="r")s.rub=(s.rub||0)+v;
+  else s.nfts=[{g:v,num:1+rnd(9999)},...s.nfts];
+}
+let csBusy=false,csAudio=null,csLast=null;
+function csBeep(freq,len,vol=.06){
+  if(s.mute)return;
+  try{
+    csAudio=csAudio||new (window.AudioContext||window.webkitAudioContext)();
+    const o=csAudio.createOscillator(),g=csAudio.createGain(),t=csAudio.currentTime;
+    o.type="triangle";o.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.connect(g);g.connect(csAudio.destination);o.start(t);o.stop(t+len);
+  }catch(e){}
+}
+function csOpen(c){
+  const have=c.cur==="chips"?s.chips:s.rub||0;
+  if(busy||csBusy||have<c.price)return;
+  csBusy=true;csLast=c;$("csModal").hidden=true;csBeep(220,.3);
+  if(c.cur==="chips")s.chips-=c.price;else s.rub-=c.price;
+  const win=csPick(c);
+  show();csShow();
+  // приз сохраняется сразу, а на счёт падает, когда лента остановится
+  s.pending=win;s.csOpened=(s.csOpened||0)+1;save();
+  const stage=$("csStage"),reel=$("csReel"),wrap=$("csReelWrap"),WIN=34;
+  wrap.hidden=true;stage.hidden=false;stage.innerHTML=caseArt(c.id);$("csMsg").textContent=`${c.name} кейс открывается…`;
+  stage.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(()=>{
+    stage.hidden=true;wrap.hidden=false;wrap.className="";$("csMsg").textContent="Крутим…";
+    reel.replaceChildren(...Array.from({length:40},(_,i)=>csTile(i===WIN?win:csPick(c))));
+    reel.style.transition="none";reel.style.transform="translateX(0)";void reel.offsetWidth;
+    const tile=reel.children[WIN],step=tile.offsetWidth+6;
+    const x=tile.offsetLeft+tile.offsetWidth/2-wrap.clientWidth/2+(Math.random()-.5)*tile.offsetWidth*.7;
+    reel.style.transition="transform 4.5s cubic-bezier(.08,.6,.08,1)";reel.style.transform=`translateX(${-x}px)`;
+    // щелчок каждый раз, когда под чертой проходит новый приз
+    let seen=-1;
+    (function tick(){
+      if(!csBusy)return;
+      const i=Math.floor((wrap.clientWidth/2-new DOMMatrix(getComputedStyle(reel).transform).m41)/step);
+      if(i!==seen){seen=i;csBeep(900,.04,.04)}
+      requestAnimationFrame(tick);
+    })();
+    setTimeout(()=>{
+      csGrant();csBusy=false;tile.classList.add("got");wrap.className="done";
+      $("csMsg").textContent=`Выпало: ${csText(win)}`;
+      s.csHist=[win,...(s.csHist||[])].slice(0,8);
+      save();show();csShow();
+      setTimeout(()=>csReveal(win),600);
+    },4700);
+  },1300);
+}
+function csReveal(win){
+  if($("cases").hidden||csBusy)return;
+  const tier=win[3];
+  $("csPrize").replaceChildren(csTile(win));
+  $("csModal").className="t"+tier;$("csModal").hidden=false;
+  (tier>=2?[523,659,784,1047]:[523,784]).forEach((f,i)=>setTimeout(()=>csBeep(f,.35,.08),i*110));
+  if(tier>=2){boom(260);navigator.vibrate?.([60,40,120])}else boom(70);
+  csShow();
+}
+$("csOk").onclick=()=>$("csModal").hidden=true;
+$("csAgain").onclick=()=>{$("csModal").hidden=true;if(csLast)csOpen(csLast)};
+$("csSound").onclick=()=>{s.mute=!s.mute;save();csShow()};
+const csCards=CASES.map(c=>{
+  const d=document.createElement("div");d.className="panel case "+c.id;
+  const total=c.items.reduce((t,i)=>t+i[2],0);
+  d.innerHTML=`${caseArt(c.id)}<div class="caseBody"><b>${c.name} кейс</b><button></button></div><details><summary>Что внутри и шансы</summary>${c.items.map(i=>`<div><span>${csText(i)}</span><span>${+(i[2]/total*100).toFixed(1)}%</span></div>`).join("")}</details>`;
+  $("csList").append(d);
+  const b=d.querySelector("button");b.onclick=()=>csOpen(c);
+  return {c,b};
+});
+function csShow(){
+  for(const {c,b} of csCards){
+    b.textContent=`Открыть · ${csPrice(c)}`;
+    b.disabled=csBusy||busy||(c.cur==="chips"?s.chips:s.rub||0)<c.price;
+  }
+  if(csLast){$("csAgain").textContent=`Ещё раз · ${csPrice(csLast)}`;$("csAgain").disabled=csBusy||busy||(csLast.cur==="chips"?s.chips:s.rub||0)<csLast.price}
+  $("csCount").textContent=`Открыто кейсов: ${s.csOpened||0}`;
+  $("csSound").textContent=s.mute?"🔇 Звук выкл":"🔊 Звук вкл";
+  const key=JSON.stringify(s.csHist||[]);
+  if($("csHist").dataset.key!==key){$("csHist").dataset.key=key;$("csHist").replaceChildren(...(s.csHist||[]).map(csTile))}
+}
+csGrant(); // если страницу закрыли во время прокрутки
+setInterval(()=>{if(!$("cases").hidden)csShow()},500);
+document.querySelector('[data-tab="cases"]').addEventListener("click",csShow);
+csShow();
+ICON.cases="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(caseArt("b").replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '));
 document.querySelectorAll(".tabs button").forEach(b=>{
   const i=document.createElement("img");i.alt="";i.src=ICON[b.dataset.tab];b.querySelector("span").replaceChildren(i);
 });
@@ -1445,20 +1657,30 @@ const BIZ=[["coffee","Кофейня",1500,60],["barber","Барбершоп",40
 const BIZ_MAX=5,BIZ_H=8,HOUR=3600000;
 const rubText=n=>n.toLocaleString("ru")+" ₽";
 const bizOf=id=>(s.biz||{})[id];
-function bizStored([id,,,rate]){
-  const z=bizOf(id);if(!z)return 0;
-  return Math.floor(Math.max(0,Math.min(BIZ_H,(Date.now()-z.t)/HOUR))*rate*z.l);
+// сеть: +5% дохода за каждый бизнес после первого
+const bizNet=()=>1+.05*Math.max(0,Object.keys(s.biz||{}).length-1);
+const bizHour=([id,,,rate])=>Math.round(rate*(bizOf(id)?.l||0)*bizNet());
+const bizCap=z=>z.m?24:BIZ_H; // с управляющим касса на сутки
+function bizStored(row){
+  const z=bizOf(row[0]);if(!z)return 0;
+  const end=Math.min(Date.now(),z.t+bizCap(z)*HOUR);
+  const ad=z.ad?Math.max(0,Math.min(end,z.ad)-Math.max(z.t,z.ad-HOUR)):0; // реклама удваивает свой час
+  return Math.floor((Math.max(0,end-z.t)+ad)/HOUR*bizHour(row));
 }
 function bizTake(row){
   const n=bizStored(row);if(!n)return 0;
-  const [id,,,rate]=row,z=bizOf(id),full=Date.now()-z.t>=BIZ_H*HOUR;
-  // неполный рубль не пропадает
-  s.biz={...s.biz,[id]:{l:z.l,t:full?Date.now():z.t+n/(rate*z.l)*HOUR}};
+  s.biz={...s.biz,[row[0]]:{...bizOf(row[0]),t:Date.now()}};
   s.rub=(s.rub||0)+n;return n;
 }
+const bizSet=(id,patch)=>s.biz={...s.biz,[id]:{...bizOf(id),...patch}};
+const bizAdCost=row=>Math.max(10,Math.round(bizHour(row)*.6));
+const BIZ_JOB={coffee:["Свари кофе","☕"],barber:["Подстриги клиента","✂️"],wash:["Помой машину","🧽"],
+  food:["Приготовь блюдо","🍳"],hotel:["Засели гостя","🛎"],jewel:["Огрань камень","💎"]};
+const ORDER_MS=15*60000,ORDER_TAPS=12,ORDER_SEC=6;
+const bizJobs={}; // идущие заказы: сколько нажатий и когда время выйдет
 const bizCards=BIZ.map(row=>{
   const [id,name,price,rate]=row,d=document.createElement("div");d.className="biz panel";
-  d.innerHTML=`<img alt="" src="${BIZ_ICON[id]}"><div class="bizBody"><b>${name}</b><small class="bizInfo"></small><div class="bizBar"><i></i></div><div class="bizBtns"><button class="get"></button><button class="buy"></button></div></div>`;
+  d.innerHTML=`<img alt="" src="${BIZ_ICON[id]}"><div class="bizBody"><b>${name}</b><small class="bizInfo"></small><div class="bizBar"><i></i></div><div class="bizBtns"><button class="get"></button><button class="buy"></button></div><div class="bizBtns extra"><button class="ad"></button><button class="man"></button></div><button class="job"></button></div>`;
   $("bizList").append(d);
   const get=d.querySelector(".get"),buy=d.querySelector(".buy");
   get.onclick=()=>{const n=bizTake(row);if(!n)return;$("bizMsg").textContent=`+${rubText(n)} · ${name}`;boom(90);save();show();bizShow()};
@@ -1470,27 +1692,74 @@ const bizCards=BIZ.map(row=>{
     $("bizMsg").textContent=l?`${name}: уровень ${l+1}`:`Открыт бизнес «${name}»`;
     d.classList.remove("up");void d.offsetWidth;d.classList.add("up");boom(220);save();show();bizShow();
   };
-  return {row,d,get,buy};
+  const ad=d.querySelector(".ad"),man=d.querySelector(".man"),job=d.querySelector(".job");
+  ad.onclick=()=>{
+    const z=bizOf(id),cost=bizAdCost(row);
+    if(busy||!z||z.ad>Date.now()||(s.rub||0)<cost)return;
+    bizTake(row);s.rub-=cost;bizSet(id,{ad:Date.now()+HOUR});
+    $("bizMsg").textContent=`${name}: реклама запущена, доход ×2 на час`;save();show();bizShow();
+  };
+  man.onclick=()=>{
+    const z=bizOf(id),cost=price*3;
+    if(busy||!z||z.m||(s.rub||0)<cost)return;
+    bizTake(row);s.rub-=cost;bizSet(id,{m:1});
+    $("bizMsg").textContent=`${name}: управляющий нанят, он сам собирает кассу`;boom(220);save();show();bizShow();
+  };
+  job.onclick=()=>{
+    const z=bizOf(id);if(!z||z.o>Date.now())return;
+    const j=bizJobs[id];
+    if(!j){bizJobs[id]={n:0,end:Date.now()+ORDER_SEC*1000};bizShow();return}
+    if(Date.now()>j.end){bizShow();return}
+    const e=document.createElement("span");e.className="bizPop";e.textContent=BIZ_JOB[id][1];
+    e.style.left=10+Math.random()*75+"%";job.parentNode.append(e);setTimeout(()=>e.remove(),700);
+    if(++j.n>=ORDER_TAPS){
+      const n=Math.max(5,Math.round(bizHour(row)*.15));
+      delete bizJobs[id];bizSet(id,{o:Date.now()+ORDER_MS});s.rub=(s.rub||0)+n;
+      $("bizMsg").textContent=`Заказ выполнен: +${rubText(n)}`;d.classList.remove("up");void d.offsetWidth;d.classList.add("up");boom(140);save();show();
+    }
+    bizShow();
+  };
+  return {row,d,get,buy,ad,man,job};
 });
 function bizShow(){
   let hour=0,sum=0;
-  for(const {row,d,get,buy} of bizCards){
-    const [id,,price,rate]=row,l=bizOf(id)?.l||0,n=bizStored(row),cost=l?Math.round(price*l*.8):price;
-    hour+=rate*l;sum+=n;
+  for(const {row,d,get,buy,ad,man,job} of bizCards){
+    const [id,,price,rate]=row,z=bizOf(id),l=z?.l||0,n=bizStored(row),cost=l?Math.round(price*l*.8):price;
+    const boosted=z?.ad>Date.now(),per=bizHour(row)*(boosted?2:1),left=t=>{const sec=Math.ceil((t-Date.now())/1000);return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`};
+    hour+=per;sum+=n;
+    ad.hidden=man.hidden=job.hidden=!l;d.classList.toggle("boost",boosted);
+    if(l){
+      ad.textContent=boosted?`📣 ×2 · ${left(z.ad)}`:`📣 ×2 · ${rubText(bizAdCost(row))}`;ad.disabled=boosted||busy||(s.rub||0)<bizAdCost(row);
+      man.textContent=z.m?"👔 Нанят ✓":`👔 ${rubText(price*3)}`;man.disabled=!!z.m||busy||(s.rub||0)<price*3;
+      let j=bizJobs[id];
+      if(j&&Date.now()>j.end){delete bizJobs[id];j=null;$("bizMsg").textContent="Не успел! Попробуй ещё раз"}
+      const wait=z.o>Date.now();
+      job.disabled=wait;job.classList.toggle("on",!!j);
+      job.style.setProperty("--p",j?j.n/ORDER_TAPS*100+"%":"0%");
+      job.textContent=wait?`Следующий заказ через ${left(z.o)}`:j?`ЖМИ! ${j.n}/${ORDER_TAPS} · ${Math.ceil((j.end-Date.now())/1000)} сек`:`${BIZ_JOB[id][1]} ${BIZ_JOB[id][0]} · +${rubText(Math.max(5,Math.round(bizHour(row)*.15)))}`;
+    }
     d.classList.toggle("own",!!l);
-    d.querySelector(".bizInfo").textContent=l?`${"★".repeat(l)}${"☆".repeat(BIZ_MAX-l)} · ${rubText(rate*l)} в час`:`Приносит ${rubText(rate)} в час`;
-    d.querySelector(".bizBar i").style.width=l?Math.min(100,(Date.now()-bizOf(id).t)/(BIZ_H*HOUR)*100)+"%":"0";
+    d.querySelector(".bizInfo").textContent=l?`${"★".repeat(l)}${"☆".repeat(BIZ_MAX-l)} · ${rubText(per)} в час`:`Приносит ${rubText(rate)} в час`;
+    d.querySelector(".bizBar i").style.width=l?Math.min(100,(Date.now()-z.t)/(bizCap(z)*HOUR)*100)+"%":"0";
     get.hidden=!l;get.textContent=n?`Собрать ${rubText(n)}`:"Касса пуста";get.disabled=!n;
     buy.textContent=l>=BIZ_MAX?"Максимум":`${l?"⬆":"Купить ·"} ${rubText(cost)}`;
     buy.disabled=busy||l>=BIZ_MAX||(s.rub||0)<cost;
   }
   $("bizRate").textContent=rubText(hour);$("bizSum").textContent=rubText(sum);$("bizAll").disabled=!sum;
+  const net=Math.round((bizNet()-1)*100);
+  $("bizNetInfo").textContent=`🔗 Бонус сети: +${net}%`;
 }
 $("bizAll").onclick=()=>{
   const n=BIZ.reduce((t,row)=>t+bizTake(row),0);if(!n)return;
   $("bizMsg").textContent=`Собрано ${rubText(n)}`;boom(200);save();show();bizShow();
 };
-setInterval(()=>{if(!$("business").hidden)bizShow()},1000);
+setInterval(()=>{if(!$("business").hidden)bizShow()},250);
+// управляющие сами относят деньги на счёт раз в 10 секунд
+setInterval(()=>{
+  if(document.hidden)return;
+  const n=BIZ.reduce((t,row)=>t+(bizOf(row[0])?.m?bizTake(row):0),0);
+  if(n){save();show()}
+},10000);
 document.querySelector('[data-tab="business"]').addEventListener("click",bizShow);
 bizShow();
 // ---- ежедневный бонус: 7 дней по кругу ----
