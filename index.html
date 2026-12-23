@@ -413,19 +413,11 @@ const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20
 const red=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
 const step=360/37;
 let s={chips:100,record:100,wins:0,games:0,tap:0,auto:0,history:[],bet:10,last:0,owned:[],worn:[],used:[],nfts:[],rub:0,btc:0,rate:5000,sent:[],got:[],nick:"",money:[],mbtc:false,acc:{},aw:{},gear:{},wear:{},crit:0,cmb:0,night:0,boost:0},pick="red",angle=0,busy=false;
-try{const v=JSON.parse(localStorage.getItem("roulette"));if(v&&Number.isFinite(v.chips)){s={...s,...v};if(!v.mbtc)s.btc=(v.btc||0)*10}}catch(e){}
+// 2-й сезон: все аккаунты обнулены, старые сохранения удаляются
+const KEY="roulette_s2";
+try{localStorage.removeItem("roulette");const v=JSON.parse(localStorage.getItem(KEY));if(v&&Number.isFinite(v.chips))s={...s,...v}}catch(e){}
 s.mbtc=true;
-if(!s.reset1&&String(s.nick||"").trim().toLowerCase()==="мандарин"){
-  s={...s,chips:100,record:100,wins:0,games:0,tap:0,auto:0,crit:0,cmb:0,night:0,boost:0,rub:0,btc:0,acc:{},aw:{},history:[],bet:10,nfts:[],gear:{},wear:{},owned:[],worn:[],sent:[],money:[],opt:null,opHist:[],last:0};
-}
-s.reset1=true;
-// вернуть рубли за убранные вещи (корона, очки, цепь)
-for(const [id,price] of [["crown",3000],["glasses",200],["chain",800]]){
-  const v=s.gear?.[id];if(v===undefined)continue;
-  s.rub=(s.rub||0)+price*[1,1.5,2.5][v];delete s.gear[id];
-}
-if(s.wear){delete s.wear.face;delete s.wear.neck}
-try{localStorage.setItem("roulette",JSON.stringify(s))}catch(e){}
+try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
 
 const c=$("wheel").getContext("2d");
 order.forEach((n,i)=>{
@@ -833,7 +825,7 @@ setInterval(()=>{
   bankShow();
 },4000);
 s.rate=Math.min(5400,Math.max(4600,s.rate));
-const sum=t=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))%1000003,7);
+const sum=t=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))%1000003,2027);
 function sendGift(n){
   if(!s.nfts.includes(n))return;
   const id=Date.now().toString(36)+rnd(1e6).toString(36);
@@ -1158,7 +1150,7 @@ setInterval(()=>{
   requestAnimationFrame(opFrame);
 })(performance.now());
 opShow();
-function save(){s.last=Date.now();try{localStorage.setItem("roulette",JSON.stringify(s))}catch(e){}}
+function save(){s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 show();
 function collect(){
   if(!perSec()||!s.last)return;
