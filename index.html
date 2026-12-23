@@ -75,10 +75,21 @@ section{animation:in .35s ease}
 .card .art{font-size:56px;line-height:80px;animation:floaty 2.4s ease-in-out infinite;filter:drop-shadow(0 8px 8px #0009)}
 @keyframes floaty{50%{transform:translateY(-7px) rotate(5deg)}}
 .card .sym{position:absolute;top:8px;left:10px;font-size:18px;opacity:.6}
-.card::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-70px;background:#fff4;transform:skewX(-20deg);animation:sweep 3s infinite}
+.card::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-70px;background:#fff4;transform:skewX(-20deg);animation:sweep 3s infinite;pointer-events:none}
 @keyframes sweep{60%,100%{left:130%}}
 #mine button,#shopNft button{width:100%;margin-top:6px;background:var(--gold);color:#222;padding:8px}
 #shopNft button:disabled{opacity:.45}
+.card button+button{margin-top:6px}
+.card.leg{border:2px solid var(--gold);box-shadow:0 0 16px #f4c64eaa}
+#upBox{position:fixed;inset:0;z-index:4;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
+#upStage{width:240px;perspective:700px}
+#upStage .card{font-size:18px;padding:24px 8px}
+#upStage .art{font-size:110px;line-height:150px}
+#upStage.rolling .card{animation:flip .45s linear infinite}
+@keyframes flip{to{transform:rotateY(360deg)}}
+#upStage.done .card{animation:reveal .7s cubic-bezier(.2,1.8,.4,1)}
+#upTitle{font-size:22px;font-weight:900;min-height:30px}
+#upClose{width:240px;background:var(--gold);color:#222}
 @media (prefers-reduced-motion:reduce){.card::after{display:none}#result.show{transform:scale(1)}.float{display:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -122,6 +133,11 @@ section{animation:in .35s ease}
 <div id="worth"></div><br>
 <div class="grid" id="mine"></div>
 </section>
+<div id="upBox" role="dialog" aria-label="Улучшение подарка" hidden>
+<div id="upTitle" aria-live="polite"></div>
+<div id="upStage"></div>
+<button id="upClose">Забрать</button>
+</div>
 <p><small>Только игровые фишки, без настоящих денег.</small></p>
 </main>
 <script>
@@ -272,18 +288,32 @@ $("redeem").onclick=()=>{
   m.textContent=`+${codes[code].toLocaleString("ru")} фишек!`;m.className="win";$("code").value="";
 };
 const gifts=[["🧸","Мишка",1500],["🌹","Роза",500],["🎂","Торт",800],["🚀","Ракета",6000],["💍","Кольцо",15000],["🏆","Кубок",10000],["🐸","Лягушонок",2500],["🎩","Волшебная шляпа",4000]];
-const backs=[["Сапфир","#2563eb","#0b1a4a"],["Изумруд","#10b981","#05372a"],["Рубин","#e11d48","#4a0516"],["Аметист","#9333ea","#2a0a4a"],["Золото","#d99a12","#4a2c02"],["Оникс","#52525b","#09090b"]];
+const backs=[["Сапфир","#2563eb","#0b1a4a"],["Изумруд","#10b981","#05372a"],["Рубин","#e11d48","#4a0516"],["Аметист","#9333ea","#2a0a4a"],["Золото","#d99a12","#4a2c02"],["Оникс","#52525b","#09090b"],["Бирюза","#06b6d4","#063b46"],["Закат","#fb7c1e","#7a1248"],["Малина","#ec4899","#500a32"],["Лайм","#84cc16","#1f3a04"],["Космос","#4f46e5","#050318"],["Лёд","#7dd3fc","#1e3a5f"]];
 const syms=["✦","♠","♥","♣","♦","★","☾","⚡"];
 const rnd=n=>Math.floor(Math.random()*n);
+const skins=[
+ [["Белый мишка","🐻‍❄️"],["Панда","🐼"],["Золотой мишка","🧸","sepia(1) saturate(6)"]],
+ [["Тюльпан","🌷"],["Сакура","🌸"],["Ледяная роза","🌹","hue-rotate(200deg) brightness(1.3)"]],
+ [["Капкейк","🧁"],["Пончик","🍩"],["Королевский торт","🎂","hue-rotate(260deg) saturate(2)"]],
+ [["Тарелка пришельцев","🛸"],["Спутник","🛰️"],["Комета","☄️","hue-rotate(160deg) saturate(3)"]],
+ [["Кристалл","🔮"],["Алмаз","💎"],["Огненное кольцо","💍","sepia(1) saturate(8) hue-rotate(-35deg)"]],
+ [["Медаль чемпиона","🥇"],["Орден","🎖️"],["Неоновый кубок","🏆","hue-rotate(120deg) saturate(3)"]],
+ [["Черепаха","🐢"],["Динозаврик","🦖"],["Дракон","🐲","hue-rotate(250deg) saturate(2)"]],
+ [["Волшебная палочка","🪄"],["Корона мага","👑"],["Неоновая шляпа","🎩","invert(1) sepia(1) saturate(6) hue-rotate(150deg)"]]];
+const rarity=[["Обычный",.7],["Редкий",1.1],["Легендарный",2.5]];
 function card(g,extra){
   const d=document.createElement("div");d.className="card";
-  const bg=extra?backs[extra.back]:["","#26262e","#101014"];
+  const painted=extra&&extra.back!==undefined,up=extra&&extra.skin!==undefined;
+  const bg=painted?backs[extra.back]:["","#26262e","#101014"];
+  if(up&&extra.skin===2)d.classList.add("leg");
   d.style.background=`radial-gradient(circle at 50% 35%,${bg[1]},${bg[2]})`;
   d.innerHTML=`<div class="sym"></div><div class="art"></div><div></div><small></small>`;
-  d.children[0].textContent=extra?syms[extra.sym]:"";
-  d.children[1].textContent=gifts[g][0];
-  d.children[2].textContent=gifts[g][1]+(extra?" #"+extra.num:"");
-  d.children[3].textContent=extra?backs[extra.back][0]:"";
+  const skin=up?skins[g][extra.skin]:null;
+  d.children[0].textContent=painted?syms[extra.sym]:"";
+  d.children[1].textContent=skin?skin[1]:gifts[g][0];
+  d.children[1].style.filter=skin&&skin[2]?skin[2]:"";
+  d.children[2].textContent=(skin?skin[0]:gifts[g][1])+(extra?" #"+extra.num:"");
+  d.children[3].textContent=(up?rarity[extra.skin][0]+" · ":"")+(painted?backs[extra.back][0]:"");
   return d;
 }
 const buyBtns=gifts.map((x,g)=>{
@@ -292,17 +322,41 @@ const buyBtns=gifts.map((x,g)=>{
   b.onclick=()=>{
     if(busy||s.chips<x[2])return;
     s.chips-=x[2];
-    s.nfts=[{g,back:rnd(backs.length),sym:rnd(syms.length),num:1+rnd(9999)},...s.nfts];
+    s.nfts=[{g,num:1+rnd(9999)},...s.nfts];
     boom(200);save();show();
   };
   d.append(b);$("shopNft").append(d);return b;
 });
-const sellPrice=n=>Math.floor(gifts[n.g][2]/2);
+const sellPrice=n=>Math.floor(gifts[n.g][2]*(n.skin===undefined?.5:rarity[n.skin][1]));
+const upPrice=n=>Math.floor(gifts[n.g][2]/2);
+let upBtns=[];
+function upgrade(n){
+  if(busy||n.skin!==undefined||s.chips<upPrice(n)||!s.nfts.includes(n))return;
+  const roll=Math.random(),skin=roll<.6?0:roll<.9?1:2;
+  const next={g:n.g,num:n.num,skin,back:rnd(backs.length),sym:rnd(syms.length)};
+  s.chips-=upPrice(n);s.nfts=s.nfts.map(x=>x===n?next:x);save();show();
+  const stage=$("upStage"),title=$("upTitle"),close=$("upClose");
+  $("upBox").hidden=false;close.hidden=true;title.textContent="Улучшаем…";title.className="";
+  let i=0;
+  const tick=()=>{
+    if(i<22&&!calm){
+      stage.className="rolling";
+      stage.replaceChildren(card(n.g,{num:n.num,skin:i%3,back:(next.back+i)%backs.length,sym:i%syms.length}));
+      i++;setTimeout(tick,70+i*i*.6);return;
+    }
+    stage.className="done";stage.replaceChildren(card(n.g,next));
+    title.textContent=rarity[skin][0]+" скин!";title.className="win";close.hidden=false;
+    boom(skin===2?400:180);
+  };
+  tick();
+}
+$("upClose").onclick=()=>$("upBox").hidden=true;
 let shown=null;
 function giftShop(){
   buyBtns.forEach((b,g)=>b.disabled=busy||s.chips<gifts[g][2]);
+  upBtns.forEach(([b,n])=>b.disabled=busy||s.chips<upPrice(n));
   if(shown===s.nfts)return;
-  shown=s.nfts;
+  shown=s.nfts;upBtns=[];
   $("mineTitle").textContent=`Мои подарки (${s.nfts.length})`;
   $("worth").textContent="Можно продать за "+s.nfts.reduce((t,n)=>t+sellPrice(n),0).toLocaleString("ru")+" фишек";
   $("mine").replaceChildren(...s.nfts.map(n=>{
@@ -314,6 +368,11 @@ function giftShop(){
       if(!sure){sure=true;b.textContent="Точно продать?";return}
       s.nfts=s.nfts.filter(x=>x!==n);earn(sellPrice(n));
     };
+    if(n.skin===undefined){
+      const u=document.createElement("button");u.textContent="⬆️ Улучшить: "+upPrice(n).toLocaleString("ru");
+      u.disabled=busy||s.chips<upPrice(n);u.onclick=()=>upgrade(n);
+      upBtns.push([u,n]);d.append(u);
+    }
     d.append(b);return d;
   }));
   if(!s.nfts.length)$("mine").textContent="Пока пусто. Загляните во вкладку NFT";
