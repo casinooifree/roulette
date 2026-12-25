@@ -1043,6 +1043,14 @@ $("redeem").onclick=()=>{
     const text=dropReward();s.drop=null;save();show();boom(250);
     $("drop")?.remove();m.textContent=text;m.className="win";$("code").value="";return;
   }
+  // личный возврат пропавшей покупки: работает только для указанного ника
+  if(code==="ARTUR-ROBOT"){
+    const fail=t=>{m.textContent=t;m.className="lose shake"};
+    if((s.nick||"").trim().toLowerCase()!=="артур")return fail("Этот промокод для другого ника");
+    if(s.acc.robot)return fail("Робот-помощник уже есть");
+    s.acc={...s.acc,robot:1};s.aw={...s.aw,robot:true};save();show();boom(250);
+    m.textContent="Получен Робот-помощник!";m.className="win";$("code").value="";return;
+  }
   if(!Object.hasOwn(codes,code)){m.textContent="Такого промокода нет";m.className="lose shake";return}
   if(s.used.includes(code)){m.textContent="Этот промокод уже активирован";m.className="lose shake";return}
   s.used=[...s.used,code];earn(codes[code]);boom(250);
