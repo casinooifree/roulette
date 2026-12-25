@@ -839,8 +839,9 @@ const red=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
 const step=360/37;
 let s={chips:100,record:100,wins:0,games:0,tap:0,auto:0,history:[],bet:10,last:0,owned:[],worn:[],used:[],nfts:[],rub:0,btc:0,rate:5000,sent:[],got:[],nick:"",money:[],mbtc:false,acc:{},aw:{},gear:{},wear:{},crit:0,cmb:0,night:0,boost:0},pick="red",angle=0,busy=false;
 // 2-й сезон: все аккаунты обнулены, старые сохранения удаляются
-const KEY="roulette_s2";
-try{localStorage.removeItem("roulette");const v=JSON.parse(localStorage.getItem(KEY));if(v&&Number.isFinite(v.chips))s={...s,...v}}catch(e){}
+// новый ключ: забытые вкладки со старой версией пишут в старый и больше не затирают покупки
+const KEY="roulette_s3",OLD_KEY="roulette_s2",VERSION=19;
+try{localStorage.removeItem("roulette");const v=JSON.parse(localStorage.getItem(KEY)??localStorage.getItem(OLD_KEY));if(v&&Number.isFinite(v.chips))s={...s,...v}}catch(e){}
 s.mbtc=true;
 try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
 
@@ -2940,7 +2941,13 @@ var stale;
 addEventListener("storage",e=>{if(e.key===KEY&&!document.hasFocus())stale=true});
 const fresh=()=>{if(stale&&!document.hidden)location.reload()};
 addEventListener("focus",fresh);document.addEventListener("visibilitychange",fresh);addEventListener("pageshow",fresh);addEventListener("pointerdown",fresh,true);
-function save(){if(stale)return;s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function saveWarn(){
+  if($("saveWarn"))return;
+  const w=document.createElement("div");w.id="saveWarn";w.textContent="⚠️ Прогресс не сохраняется! Открой игру в обычной вкладке Safari, не в частной.";
+  w.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:99;padding:12px;border-radius:12px;background:#b3261e;color:#fff;font:700 14px system-ui";document.body.append(w);
+}
+function save(){if(stale)return;s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){saveWarn()}}
+document.body.insertAdjacentHTML("beforeend",`<p style="font-size:11px;opacity:.45;margin:14px 0 90px">Версия ${VERSION}</p>`);
 show();
 function collect(){
   if(!perSec()||!s.last)return;
