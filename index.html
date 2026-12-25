@@ -1035,8 +1035,35 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("[data-tab]").forEach(t=>{t.setAttribute("aria-pressed",t===b);$(t.dataset.tab).hidden=t!==b});
 });
 const codes={KILYU:1000};
+// ---- подарочные коды с подписью: новые коды не требуют обновления игры ----
+const GIFT_KEY={"kty": "EC", "crv": "P-256", "x": "_tnMLELpfl_s9w237BjOw_xi2tHNT8jALxSsWizYgeM", "y": "cdMJpjvbMXFAtV4wBKY9oZDnjL5QhCkfCJRQTPtly3U"};
+const unb=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+let giftBusy=false;
+async function redeemGift(text){
+  const m=$("promoMsg"),say=(t,c)=>{m.className="";void m.offsetWidth;m.textContent=t;m.className=c};
+  const fail=t=>say(t,"lose shake");
+  if(giftBusy)return;giftBusy=true;
+  try{
+    const [,body,sign]=text.replace(/\s+/g,"").split(".");
+    const key=await crypto.subtle.importKey("jwk",GIFT_KEY,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+    if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},key,unb(sign),new TextEncoder().encode(body)))return fail("Код неверный или скопирован не полностью");
+    const g=JSON.parse(new TextDecoder().decode(unb(body))),id="G:"+g.id;
+    if(s.used.includes(id))return fail("Этот промокод уже активирован");
+    if(g.n&&(s.nick||"").trim().toLowerCase()!==g.n)return fail("Этот промокод для другого ника");
+    const got=[];
+    if(g.c){s.chips+=g.c;s.record=Math.max(s.record,s.chips);got.push(g.c.toLocaleString("ru")+" фишек")}
+    if(g.r){s.rub=(s.rub||0)+g.r;got.push(g.r.toLocaleString("ru")+" ₽")}
+    (g.a||[]).forEach(a=>{const row=accs.find(x=>x[0]===a);if(!row)return;s.acc={...s.acc,[a]:1};s.aw={...s.aw,[a]:true};got.push(row[2])});
+    Object.entries(g.b||{}).forEach(([b,l])=>{const row=BIZ.find(x=>x[0]===b);if(!row)return;bizTake(row);bizSet(b,{l:Math.min(BIZ_MAX,Math.max(l,bizOf(b)?.l||0)),t:Date.now()});got.push(row[1])});
+    if(g.g!=null&&gifts[g.g]){giveNft(g.g);got.push("NFT «"+gifts[g.g][1]+"»")}
+    s.used=[...s.used,id];save();show();bizShow();boom(300);
+    say("Получено: "+got.join(", "),"win");$("code").value="";
+  }catch(e){fail("Код неверный или скопирован не полностью")}
+  finally{giftBusy=false}
+}
 $("redeem").onclick=()=>{
-  const code=$("code").value.trim().toUpperCase(),m=$("promoMsg");
+  const raw=$("code").value.trim();if(/^g\./i.test(raw)){redeemGift(raw);return}
+  const code=raw.toUpperCase(),m=$("promoMsg");
   m.className="";void m.offsetWidth;
   if(s.drop&&code===s.drop.code){
     if(Date.now()>s.drop.until){m.textContent="Этот код уже сгорел";m.className="lose shake";return}
