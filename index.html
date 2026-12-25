@@ -579,6 +579,25 @@ section:not([hidden]){animation:secIn .45s cubic-bezier(.2,.8,.3,1)}
 @media (prefers-reduced-motion:reduce){h1,section:not([hidden]),.tabs button{animation:none!important}}
 /* аренда подарков */
 .rentInfo{display:block;margin:6px 0;font-size:12px;line-height:16px}.rented{outline:1px dashed #ffffffaa;outline-offset:-4px}#rentMsg{margin:6px 0;font-weight:800;min-height:20px}
+/* крипто-ферма */
+.bzTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.bzTabs button[aria-pressed=true]{background:#fff!important;color:#111}
+#fmScene{display:block;width:100%;height:260px;border-radius:16px;border:1px solid #ffffff33;margin-bottom:10px;touch-action:pan-y;box-shadow:0 0 24px #4fe3ff22}
+.fmBar,.rigBar{display:block;height:7px;border-radius:4px;background:#ffffff1c;overflow:hidden;margin:6px 0}
+.fmBar i,.rigBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4fe3ff,#4dff9a);transition:width .5s}
+#fmInfo,#fmLevel{margin:4px 0 10px;font-size:13px;opacity:.8}
+.fmRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#farmWrap button:disabled{opacity:.45}
+#fmOc{width:100%;margin:8px 0;padding:13px;font-weight:900;border-color:#ffb04a}
+#fmSum,#fmRate{font-variant-numeric:tabular-nums}
+.fmCourseBox{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+#fmChart{width:130px;height:36px}
+.fmUp{display:grid;grid-template-columns:34px 1fr auto;column-gap:8px;align-items:center;width:100%;text-align:left;margin:6px 0;padding:10px}
+.fmUp i{grid-row:span 2;font-style:normal;font-size:24px}.fmUp small{grid-column:2;opacity:.7;font-size:12px}.fmUp em{grid-column:3;grid-row:1/span 2;font-style:normal;font-weight:800;font-size:13px}
+.rig{display:flex;gap:12px;align-items:center;text-align:left;margin:8px 0}
+.rigText{flex:1;display:flex;flex-direction:column;gap:5px}.rigText small{opacity:.75}.rigBar{margin:0;height:5px}
+.rigPic{flex:none;width:92px;height:60px;filter:grayscale(1) brightness(.7)}
+.rig.on{border-color:#ffffff88}.rig.on .rigPic{filter:drop-shadow(0 0 8px #4fe3ff66)}
 </style>
 </head>
 <body>
@@ -792,6 +811,8 @@ section:not([hidden]){animation:secIn .45s cubic-bezier(.2,.8,.3,1)}
 <div class="panel" style="margin-top:10px;text-align:left"><b>📱 Иконка на экране</b><p><small>Открой сайт в Safari → «Поделиться» → «На экран „Домой“».<br>⚠️ У иконки своё сохранение. Сначала в Safari создай код (профиль → Ник и переводы → Код сохранения), а в приложении восстанови аккаунт.</small></p></div>
 </section>
 <section id="business" hidden>
+<div class="bzTabs"><button data-bz="biz" aria-pressed="true">🏢 Бизнесы</button><button data-bz="farm" aria-pressed="false">⛏ Крипто-ферма</button></div>
+<div id="bizWrap">
 <h2>Бизнесы</h2>
 <div class="panel bizTop"><div><small>ДОХОД В ЧАС</small><b id="bizRate">0 ₽</b></div><div><small>В КАССАХ</small><b id="bizSum">0 ₽</b></div></div>
 <div id="bizNetInfo"></div>
@@ -799,6 +820,24 @@ section:not([hidden]){animation:secIn .45s cubic-bezier(.2,.8,.3,1)}
 <p><small>🛎 <b>Заказ:</b> 12 нажатий за 6 секунд, раз в 15 минут.<br>📣 <b>Реклама:</b> доход ×2 на час.<br>👔 <b>Управляющий:</b> сам собирает деньги, касса вмещает 24 часа вместо 8.<br>🔗 <b>Сеть:</b> +5% дохода за каждый новый бизнес.</small></p>
 <div id="bizList"></div>
 <div id="bizMsg" aria-live="polite" style="min-height:24px;font-weight:700"></div>
+</div>
+<div id="farmWrap" hidden>
+<h2>Крипто-ферма</h2>
+<canvas id="fmScene" role="img" aria-label="Серверная комната с твоим оборудованием"></canvas>
+<div class="panel bizTop"><div><small>ДОБЫЧА В ЧАС</small><b id="fmRate"></b></div><div><small>НАМАЙНЕНО</small><b id="fmSum"></b></div></div>
+<span class="fmBar"><i id="fmFill"></i></span>
+<p id="fmInfo"></p>
+<div class="fmRow"><button id="fmTake">Забрать ₿</button><button id="fmSell">Продать за ₽</button></div>
+<button id="fmOc"></button>
+<div class="panel fmCourseBox"><b id="fmCourse"></b><canvas id="fmChart" width="260" height="72" aria-label="График курса биткоина"></canvas></div>
+<p id="fmLevel"></p><span class="fmBar"><i id="fmLvFill"></i></span>
+<div id="fmMsg" aria-live="polite" style="min-height:24px;font-weight:700"></div>
+<h2>Улучшения</h2>
+<div id="fmUps"></div>
+<h2>Оборудование</h2>
+<div id="fmList"></div>
+<p><small>Золотой блок появляется в серверной раз в минуту: успей нажать и получи 10 минут добычи.</small></p>
+</div>
 </section>
 <section id="promo" hidden>
 <div class="gift">🎁</div>
@@ -840,7 +879,7 @@ const step=360/37;
 let s={chips:100,record:100,wins:0,games:0,tap:0,auto:0,history:[],bet:10,last:0,owned:[],worn:[],used:[],nfts:[],rub:0,btc:0,rate:5000,sent:[],got:[],nick:"",money:[],mbtc:false,acc:{},aw:{},gear:{},wear:{},crit:0,cmb:0,night:0,boost:0},pick="red",angle=0,busy=false;
 // 2-й сезон: все аккаунты обнулены, старые сохранения удаляются
 // новый ключ: забытые вкладки со старой версией пишут в старый и больше не затирают покупки
-const KEY="roulette_s3",OLD_KEY="roulette_s2",VERSION=22;
+const KEY="roulette_s3",OLD_KEY="roulette_s2",VERSION=24;
 try{localStorage.removeItem("roulette");const v=JSON.parse(localStorage.getItem(KEY)??localStorage.getItem(OLD_KEY));if(v&&Number.isFinite(v.chips))s={...s,...v}}catch(e){}
 s.mbtc=true;
 try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
@@ -2998,6 +3037,184 @@ function rentTick(){
   document.querySelectorAll(".rentInfo").forEach(e=>e.textContent=`${e.dataset.text} · ${rentLeft(e.dataset.until-now)}`);
 }
 setTimeout(rentTick);setInterval(rentTick,5000);
+// ---- крипто-ферма: копит биткоины, есть разгон, улучшения, уровни и золотые блоки ----
+// [id, название, цена ₽, добыча в тысячных ₿ за час]
+const RIGS=[["old","Старая видеокарта",2000,10],["game","Игровая видеокарта",8000,45],["rig","Майнинг-риг",30000,180],["asic","ASIC-майнер",100000,650],["dc","Дата-центр",400000,2800]];
+const RIG_MAX=10,OC_MS=600000,OC_WAIT=3600000;
+// [ключ, значок, название, цены уровней, что даёт на уровне]
+const FARM_UP=[
+  ["cool","❄️","Охлаждение",[10000,40000,150000],l=>`+${l*15}% добычи, разгон перезаряжается ${60-l*10} мин`],
+  ["pool","🌐","Майнинг-пул",[15000,60000,200000],l=>`+${l*10}% добычи`],
+  ["vault","🔐","Хранилище",[5000,25000],l=>`касса на ${[8,12,24][l]} ч`]];
+const farm=()=>({n:{},cool:0,pool:0,vault:0,t:Date.now(),part:0,total:0,oc:0,gold:0,...s.farm});
+const rigCount=id=>farm().n[id]||0;
+const rigPrice=([id,,price])=>Math.round(price*1.15**rigCount(id));
+const farmLevel=()=>Math.min(20,Math.floor(Math.sqrt(farm().total/200)));
+const farmRate=()=>RIGS.reduce((t,[id,,,r])=>t+r*rigCount(id),0)*(1+.15*farm().cool)*(1+.1*farm().pool)*(1+.02*farmLevel());
+const farmCap=()=>[8,12,24][farm().vault]*3600000;
+function farmStored(){
+  const f=farm(),end=Math.min(Date.now(),f.t+farmCap()),boost=Math.max(0,Math.min(end,f.oc)-Math.max(f.t,f.oc-OC_MS)); // разгон удваивает свои 10 минут
+  return f.part+farmRate()*(Math.max(0,end-f.t)+boost)/3600000;
+}
+// добытое переносится в остаток, чтобы покупка не меняла уже накопленное
+const farmSettle=()=>s.farm={...farm(),part:farmStored(),t:Date.now()};
+function farmTake(){
+  const n=Math.floor(farmStored());if(!n)return 0;
+  farmSettle();s.farm.part-=n;s.farm.total+=n;s.btc+=n;return n;
+}
+const fmSay=t=>$("fmMsg").textContent=t;
+const fmDone=(text,sound="latch",bang=90)=>{save();show();farmShow();sfx(sound);if(bang)boom(bang);fmSay(text)};
+const fmCollect=sell=>{
+  if(busy)return;const lv=farmLevel(),n=farmTake();if(!n)return;
+  let text=`+₿ ${btcText(n)}`;
+  if(sell){const rub=Math.round(n*s.rate/1000);s.btc-=n;s.rub=(s.rub||0)+rub;text=`Продано ₿ ${btcText(n)}: +${rub.toLocaleString("ru")} ₽`}
+  if(farmLevel()>lv)text+=` · Уровень фермы ${farmLevel()}!`;
+  fmDone(text,"coin",farmLevel()>lv?300:120);
+};
+$("fmTake").onclick=()=>fmCollect(false);
+$("fmSell").onclick=()=>fmCollect(true);
+$("fmOc").onclick=()=>{
+  const f=farm(),wait=OC_WAIT-f.cool*600000;
+  if(busy||!farmRate()||(f.oc&&Date.now()<f.oc-OC_MS+wait))return;
+  farmSettle();s.farm.oc=Date.now()+OC_MS;fmDone("Разгон включён: добыча ×2 на 10 минут","whoosh",150);
+};
+const upCards=FARM_UP.map(row=>{
+  const [key,icon,name,prices]=row,b=document.createElement("button");b.className="fmUp";
+  b.innerHTML="<i></i><b></b><small></small><em></em>";b.querySelector("i").textContent=icon;
+  b.onclick=()=>{
+    const lv=farm()[key],cost=prices[lv];if(busy||lv>=prices.length||(s.rub||0)<cost)return;
+    farmSettle();s.rub-=cost;s.farm[key]=lv+1;fmDone(`${name}: уровень ${lv+1}`);
+  };
+  $("fmUps").append(b);return [row,b];
+});
+const rigCards=RIGS.map((row,k)=>{
+  const [id,name]=row,d=document.createElement("div");d.className="panel rig";
+  d.innerHTML=`<canvas class="rigPic" width="184" height="120" aria-hidden="true"></canvas><div class="rigText"><strong></strong><small></small><span class="rigBar"><i></i></span><button></button></div>`;
+  d.querySelector("strong").textContent=name;
+  d.querySelector("button").onclick=()=>{
+    const cost=rigPrice(row);if(busy||rigCount(id)>=RIG_MAX||(s.rub||0)<cost)return;
+    farmSettle();s.rub-=cost;s.farm.n={...s.farm.n,[id]:rigCount(id)+1};fmDone(`Подключено: ${name}`);
+  };
+  $("fmList").append(d);return [row,d,k];
+});
+
+// рисунок оборудования: k — тип, на — работает ли, t — время
+function drawRig(x,k,px,py,w,h,on,t,hot){
+  const round=(a,b,c,d,r)=>{x.beginPath();x.roundRect?x.roundRect(a,b,c,d,r):x.rect(a,b,c,d)};
+  const glow=hot?"#ffb04a":["#4dff9a","#4fe3ff","#b98cff","#ffd35a","#ff6f91"][k];
+  const g=x.createLinearGradient(px,py,px,py+h);g.addColorStop(0,on?"#3a3b44":"#1b1b1f");g.addColorStop(1,on?"#121318":"#0e0e10");
+  x.fillStyle=g;round(px,py,w,h,w*.08);x.fill();x.strokeStyle=on?glow:"#ffffff1c";x.lineWidth=1;x.stroke();
+  const led=(a,b,i)=>{x.fillStyle=on&&Math.sin(t*7+i*2.1+px*.3)>-.3?glow:"#333339";x.fillRect(a,b,Math.max(1.5,w*.045),Math.max(1.5,w*.045))};
+  const fan=(cx,cy,r)=>{
+    x.fillStyle="#08080a";x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+    x.fillStyle=on?"#b9bcc8":"#44454c";const a0=on?t*(hot?22:11)+px:0;
+    for(let i=0;i<5;i++){x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,r*.86,a0+i*1.257,a0+i*1.257+.62);x.fill()}
+    x.fillStyle=on?glow:"#55565e";x.beginPath();x.arc(cx,cy,r*.22,0,7);x.fill();
+  };
+  if(k<2){const r=Math.min(w/(k?6.6:4.4),h*.34);(k?[.2,.5,.8]:[.3,.7]).forEach(f=>fan(px+w*f,py+h*.44,r));
+    x.fillStyle="#d9a93f";for(let i=0;i<8;i++)x.fillRect(px+w*.12+i*w*.075,py+h*.86,w*.04,h*.12)}
+  else if(k===2){for(let i=0;i<4;i++){x.fillStyle="#565864";x.fillRect(px+w*(.09+i*.22),py+h*.12,w*.16,h*.5);led(px+w*(.15+i*.22),py+h*.18,i)}fan(px+w*.28,py+h*.8,h*.14);fan(px+w*.72,py+h*.8,h*.14)}
+  else if(k===3){fan(px+w*.27,py+h*.5,Math.min(h*.36,w*.22));for(let i=0;i<6;i++){x.fillStyle="#6c6f7c";x.fillRect(px+w*.52,py+h*(.14+i*.13),w*.4,h*.055)}led(px+w*.54,py+h*.9,1)}
+  else for(let i=0;i<5;i++){x.fillStyle="#24252c";x.fillRect(px+w*.1,py+h*(.09+i*.175),w*.8,h*.13);for(let j=0;j<5;j++)led(px+w*(.16+j*.09),py+h*(.13+i*.175),i*5+j);x.fillStyle="#5b5e6b";x.fillRect(px+w*.66,py+h*(.13+i*.175),w*.18,h*.04)}
+  if(on&&k<4)led(px+w*.06,py+h*.08,0);
+}
+const scene=$("fmScene"),sx=scene.getContext("2d"),coins=[];
+let goldPos=null,sparks=[];
+function sceneDraw(t){
+  const W=scene.clientWidth,H=260,dpr=Math.min(2,devicePixelRatio||1);if(!W)return;
+  if(scene.width!==Math.round(W*dpr)){scene.width=Math.round(W*dpr);scene.height=H*dpr}
+  sx.setTransform(dpr,0,0,dpr,0,0);
+  const hot=farm().oc>Date.now(),bg=sx.createLinearGradient(0,0,0,H);bg.addColorStop(0,hot?"#2a150a":"#0d1119");bg.addColorStop(1,"#040406");sx.fillStyle=bg;sx.fillRect(0,0,W,H);
+  const rowH=H/5,label=64,cell=(W-label-8)/RIG_MAX;
+  RIGS.forEach(([id],k)=>{
+    const y=k*rowH,n=rigCount(id);
+    sx.fillStyle="#ffffff14";sx.fillRect(0,y+rowH-3,W,2);
+    drawRig(sx,k,8,y+8,label-20,rowH-17,n>0,t,hot);
+    for(let i=0;i<RIG_MAX;i++){
+      const px=label+i*cell;
+      if(i<n)drawRig(sx,k,px+1,y+10,cell-3,rowH-20,true,t+i*.37,hot);
+      else{sx.strokeStyle="#ffffff12";sx.setLineDash([2,3]);sx.strokeRect(px+1.5,y+10.5,cell-4,rowH-21);sx.setLineDash([])}
+    }
+    // бегущие по полке данные
+    if(n){sx.fillStyle=hot?"#ffb04a":"#4fe3ff";for(let i=0;i<3;i++)sx.fillRect(label+((t*(hot?150:70)+i*90+k*37)%(n*cell)),y+rowH-4,9,3)}
+  });
+  const rate=farmRate();
+  if(rate&&!calm&&Math.random()<Math.min(.14,.02+rate/20000)*(hot?2:1))coins.push({x:label+Math.random()*(W-label-12),y:H-10,v:.5+Math.random(),a:1});
+  sx.font="bold 14px system-ui";sx.textAlign="center";
+  for(let i=coins.length-1;i>=0;i--){const c=coins[i];c.y-=c.v*1.4;c.a-=.008;if(c.a<=0){coins.splice(i,1);continue}sx.globalAlpha=c.a;sx.fillStyle="#ffd35a";sx.fillText("₿",c.x,c.y)}
+  sx.globalAlpha=1;
+  // золотой блок: раз в минуту, исчезает, если не нажать
+  if(!goldPos&&rate&&Date.now()>farm().gold)goldPos={x:70+Math.random()*(W-100),y:40+Math.random()*(H-80),born:t};
+  if(goldPos){
+    const age=t-goldPos.born;
+    if(age>9){goldPos=null;s.farm={...farm(),gold:Date.now()+60000}}
+    else{const r=19+Math.sin(t*8)*3,{x,y}=goldPos;sx.shadowColor="#ffd35a";sx.shadowBlur=24;sx.fillStyle="#ffc533";sx.beginPath();sx.arc(x,y,r,0,7);sx.fill();sx.shadowBlur=0;
+      sx.strokeStyle="#fff";sx.lineWidth=3;sx.beginPath();sx.arc(x,y,r+6,-1.57,-1.57+6.283*(1-age/9));sx.stroke();sx.fillStyle="#3a2500";sx.font="900 20px system-ui";sx.fillText("₿",x,y+7)}
+  }
+  sparks=sparks.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.a-=.03;if(p.a<=0)return false;sx.globalAlpha=p.a;sx.fillStyle="#ffd35a";sx.fillRect(p.x,p.y,4,4);return true});sx.globalAlpha=1;
+  if(!rate){sx.fillStyle="#000a";sx.fillRect(0,0,W,H);sx.fillStyle="#fff";sx.font="bold 16px system-ui";sx.fillText("Купи первую видеокарту",W/2,H/2)}
+  if(hot){sx.fillStyle="#ffb04a";sx.font="900 13px system-ui";sx.textAlign="right";sx.fillText(`РАЗГОН ×2 · ${Math.ceil((farm().oc-Date.now())/1000)} с`,W-8,14)}
+}
+scene.onpointerdown=e=>{
+  if(!goldPos||busy)return;
+  const r=scene.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(Math.hypot(x-goldPos.x,y-goldPos.y)>34)return;
+  const n=Math.max(1,Math.round(farmRate()/6));goldPos=null; // десять минут добычи
+  s.farm={...farm(),gold:Date.now()+60000,total:farm().total+n};s.btc+=n;
+  for(let i=0;i<24;i++)sparks.push({x,y,vx:Math.random()*6-3,vy:-Math.random()*5,a:1});
+  fmDone(`Золотой блок! +₿ ${btcText(n)}`,"coin",0);
+};
+const rates=[];
+function rateDraw(){
+  const c=$("fmChart"),x=c.getContext("2d");rates.push(s.rate);if(rates.length>60)rates.shift();
+  x.clearRect(0,0,c.width,c.height);if(rates.length<2)return;
+  const lo=Math.min(...rates),hi=Math.max(...rates),up=rates.at(-1)>=rates[0];
+  x.beginPath();rates.forEach((v,i)=>x.lineTo(i/(rates.length-1)*c.width,c.height-4-(v-lo)/(hi-lo||1)*(c.height-8)));
+  x.strokeStyle=up?"#4dff9a":"#ff7a85";x.lineWidth=3;x.stroke();
+}
+function farmShow(){
+  const f=farm(),rate=farmRate(),stored=farmStored(),lv=farmLevel(),cap=farmCap(),fill=rate?Math.min(1,(Date.now()-f.t)/cap):0;
+  $("fmRate").textContent=`₿ ${btcText(Math.round(rate*(f.oc>Date.now()?2:1)))}`;
+  $("fmSum").textContent=`₿ ${(stored/1000).toLocaleString("ru",{minimumFractionDigits:5,maximumFractionDigits:5})}`;
+  $("fmFill").style.width=fill*100+"%";
+  $("fmInfo").textContent=!rate?"Добыча начнётся после покупки":fill>=1?"Касса полная, забери биткоины":`Касса заполнена на ${Math.floor(fill*100)}% · около ${Math.round(rate*s.rate/1000).toLocaleString("ru")} ₽ в час`;
+  $("fmTake").disabled=$("fmSell").disabled=stored<1;
+  const ready=f.oc?f.oc-OC_MS+OC_WAIT-f.cool*600000:0,left=ready-Date.now();
+  $("fmOc").disabled=!rate||left>0;
+  $("fmOc").textContent=f.oc>Date.now()?"🔥 Разгон работает":left>0?`⏳ Разгон через ${Math.ceil(left/60000)} мин`:"🔥 Разгон ×2 на 10 минут";
+  const need=200*(lv+1)**2,prev=200*lv**2;
+  $("fmLevel").textContent=`Уровень фермы ${lv} · +${lv*2}% добычи`+(lv<20?` · до следующего ₿ ${btcText(Math.max(0,need-f.total))}`:"");
+  $("fmLvFill").style.width=(lv<20?Math.max(0,Math.min(1,(f.total-prev)/(need-prev))):1)*100+"%";
+  $("fmCourse").textContent=`1 ₿ = ${s.rate.toLocaleString("ru")} ₽`;
+  upCards.forEach(([[key,,name,prices,gives],b])=>{
+    const l=f[key],max=l>=prices.length;
+    b.querySelector("b").textContent=`${name} ${"●".repeat(l)}${"○".repeat(prices.length-l)}`;
+    b.querySelector("small").textContent=max?gives(l):`Дальше: ${gives(l+1)}`;
+    b.querySelector("em").textContent=max?"Максимум":`${prices[l].toLocaleString("ru")} ₽`;
+    b.disabled=max||(s.rub||0)<prices[l];
+  });
+  rigCards.forEach(([row,d])=>{
+    const [id,,,r]=row,n=rigCount(id),b=d.querySelector("button");
+    d.classList.toggle("on",n>0);
+    d.querySelector("small").textContent=`${n} из ${RIG_MAX} · одна даёт ₿ ${btcText(r)} в час`;
+    d.querySelector(".rigBar i").style.width=n*10+"%";
+    b.textContent=n>=RIG_MAX?"Максимум":`Купить · ${rigPrice(row).toLocaleString("ru")} ₽`;
+    b.disabled=n>=RIG_MAX||(s.rub||0)<rigPrice(row);
+  });
+}
+const farmOpen=()=>!$("business").hidden&&!$("farmWrap").hidden;
+document.querySelectorAll("[data-bz]").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll("[data-bz]").forEach(x=>x.setAttribute("aria-pressed",x===t));
+  $("bizWrap").hidden=t.dataset.bz!=="biz";$("farmWrap").hidden=t.dataset.bz!=="farm";farmShow();
+});
+let fmFrame=0;
+(function loop(now){
+  requestAnimationFrame(loop);
+  if(!farmOpen()||document.hidden||now-fmFrame<33)return;fmFrame=now;
+  sceneDraw(now/1000);
+  rigCards.forEach(([[id],d,k])=>{const c=d.querySelector("canvas"),x=c.getContext("2d");x.clearRect(0,0,184,120);drawRig(x,k,6,8,172,104,rigCount(id)>0,now/1000,farm().oc>Date.now())});
+})(0);
+farmShow();setInterval(()=>{if(farmOpen()){farmShow();rateDraw()}},1000);
 // если игра открыта ещё в одной вкладке, старая вкладка не должна затирать покупки
 var stale;
 addEventListener("storage",e=>{if(e.key===KEY&&!document.hasFocus())stale=true});
