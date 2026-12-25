@@ -577,6 +577,8 @@ section:not([hidden]){animation:secIn .45s cubic-bezier(.2,.8,.3,1)}
 #man3dBar button{flex:1;padding:10px 0;font-size:12px;font-weight:800;border-radius:12px}
 #man3dBar button[aria-pressed=true]{background:#fff!important;color:#111}
 @media (prefers-reduced-motion:reduce){h1,section:not([hidden]),.tabs button{animation:none!important}}
+/* аренда подарков */
+.rentInfo{display:block;margin:6px 0;font-size:12px;line-height:16px}.rented{outline:1px dashed #ffffffaa;outline-offset:-4px}#rentMsg{margin:6px 0;font-weight:800;min-height:20px}
 </style>
 </head>
 <body>
@@ -635,7 +637,7 @@ section:not([hidden]){animation:secIn .45s cubic-bezier(.2,.8,.3,1)}
 <div id="subGifts" hidden>
 <h2 id="mineTitle">Мои подарки</h2>
 <div id="worth"></div><br>
-<div class="grid" id="mine"></div>
+<p id="rentMsg" aria-live="polite"></p><div class="grid" id="mine"></div>
 <div class="panel"><h2>Передача подарков</h2>
 <div id="outWrap" hidden><textarea id="outCode" readonly aria-label="Код подарка для друга"></textarea><button id="copyCode">Скопировать код</button></div>
 <p><small>Получили код от друга? Вставьте его сюда:</small></p>
@@ -1231,7 +1233,7 @@ function giftShop(){
   if(shown===s.nfts)return;
   shown=s.nfts;upBtns=[];
   $("mineTitle").textContent=`Мои подарки (${s.nfts.length})`;
-  $("worth").textContent="Можно продать за ₿ "+btcText(s.nfts.reduce((t,n)=>t+sellPrice(n),0));
+  $("worth").textContent="Можно продать за ₿ "+btcText(s.nfts.filter(n=>!n.rent).reduce((t,n)=>t+sellPrice(n),0));
   $("mine").replaceChildren(...s.nfts.map(n=>{
     const d=card(n.g,n),b=document.createElement("button");
     b.textContent="Продать: ₿ "+btcText(sellPrice(n));
@@ -1246,7 +1248,9 @@ function giftShop(){
       u.disabled=busy||s.btc<upPrice(n);u.onclick=()=>upgrade(n);
       upBtns.push([u,n]);d.append(u);
     }
+    if(n.rent){d.classList.add("rented");rentBlock(d,n);return d}
     d.append(b);
+    if(n.skin!==undefined)rentBlock(d,n);
     const t=document.createElement("button");t.textContent="🎁 Передать другу";
     let ok=false;
     t.onclick=()=>{
@@ -1301,7 +1305,7 @@ setInterval(()=>{
 s.rate=Math.min(5400,Math.max(4600,s.rate));
 const sum=t=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))%1000003,2027);
 function sendGift(n){
-  if(!s.nfts.includes(n))return;
+  if(!s.nfts.includes(n)||n.rent)return;
   const id=Date.now().toString(36)+rnd(1e6).toString(36);
   const body=btoa(JSON.stringify([n.g,n.num,n.skin??-1,n.back??-1,n.sym??-1,id]));
   const code=body+"."+sum(body);
@@ -2468,12 +2472,12 @@ function ugTile(g,n,title,price,on,pick){
 }
 function ugShow(){
   ugSeen=s.nfts;
-  if(!s.nfts.includes(ugMine))ugMine=null;
+  if(!s.nfts.includes(ugMine)||ugMine.rent)ugMine=null;
   const goals=ugMine?gifts.map(x=>x[0]).filter(g=>cost(g)>=ugVal(ugMine)*1.2).sort((a,b)=>cost(a)-cost(b)):[];
   if(!goals.includes(ugGoal))ugGoal=null;
   const keep=["ugMineList","ugGoalList"].map(i=>$(i).scrollLeft);
-  $("ugMineList").replaceChildren(...s.nfts.map(n=>ugTile(n.g,n,ugName(n),ugVal(n),n===ugMine,()=>{if(ugBusy)return;ugMine=n;cgSay("");ugShow()})));
-  if(!s.nfts.length)$("ugMineList").textContent="Подарков пока нет. Их можно взять во вкладке NFT, в кейсах или на колесе.";
+  $("ugMineList").replaceChildren(...s.nfts.filter(n=>!n.rent).map(n=>ugTile(n.g,n,ugName(n),ugVal(n),n===ugMine,()=>{if(ugBusy)return;ugMine=n;cgSay("");ugShow()})));
+  if(!s.nfts.some(n=>!n.rent))$("ugMineList").textContent="Подарков пока нет. Их можно взять во вкладке NFT, в кейсах или на колесе.";
   $("ugGoalList").replaceChildren(...goals.map(g=>ugTile(g,null,gifts[g][1],cost(g),g===ugGoal,()=>{if(ugBusy)return;ugGoal=g;cgSay("");ugShow()})));
   if(!goals.length)$("ugGoalList").textContent=ugMine?"Этот подарок уже самый дорогой.":"Сначала выбери свой подарок.";
   ["ugMineList","ugGoalList"].forEach((i,k)=>$(i).scrollLeft=keep[k]);
@@ -2890,6 +2894,47 @@ ugShow();
     }
   };
 })();
+// ---- аренда улучшенных подарков ботам ----
+const RENT=[[1,.015],[4,.05],[12,.12]]; // часы, доля цены подарка в рублях
+const RENT_BOTS=["Макс","Лера","Тимур","Соня","Дэн","Алиса","Марк","Ника","Рома","Ева"];
+const rentPay=(n,share)=>Math.max(1,Math.round(baseSell(n)*5*share));
+const rentLeft=ms=>{const m=Math.max(1,Math.ceil(ms/60000));return m>=60?`${Math.floor(m/60)} ч ${m%60} мин`:`${m} мин`};
+function rentStart(n,hours,share){
+  if(busy||n.rent||n.skin===undefined||!s.nfts.includes(n))return;
+  const bot=RENT_BOTS[rnd(RENT_BOTS.length)]+"_bot",next={...n,rent:{bot,until:Date.now()+hours*3600000,pay:rentPay(n,share)}};
+  s.nfts=s.nfts.map(x=>x===n?next:x);save();show();sfx("latch");
+  $("rentMsg").textContent=`${bot} взял подарок на ${hours} ч`;
+}
+function rentStop(n){
+  if(busy||!s.nfts.includes(n))return;
+  const {rent,...free}=n;s.nfts=s.nfts.map(x=>x===n?free:x);save();show();
+  $("rentMsg").textContent="Аренда отменена, оплаты нет";
+}
+function rentBlock(d,n){
+  const add=(text,fn)=>{const b=document.createElement("button");b.textContent=text;b.onclick=fn;d.append(b);return b};
+  const info=document.createElement("small");info.className="rentInfo";
+  if(n.rent){
+    info.dataset.until=n.rent.until;info.dataset.text=`🤝 ${n.rent.bot} · +${n.rent.pay.toLocaleString("ru")} ₽`;
+    info.textContent=`${info.dataset.text} · ${rentLeft(n.rent.until-Date.now())}`;d.append(info);
+    let sure=false;const b=add("Забрать досрочно",()=>{if(!sure){sure=true;b.textContent="Без оплаты. Точно?";return}rentStop(n)});
+    return;
+  }
+  const open=add("🤝 Сдать в аренду",()=>{
+    open.remove();
+    RENT.forEach(([h,share])=>add(`${h} ч · +${rentPay(n,share).toLocaleString("ru")} ₽`,()=>rentStart(n,h,share)));
+  });
+}
+function rentTick(){
+  const now=Date.now(),done=s.nfts.filter(n=>n.rent&&n.rent.until<=now);
+  if(done.length&&!busy){
+    const sum=done.reduce((t,n)=>t+n.rent.pay,0);
+    s.nfts=s.nfts.map(n=>{if(!done.includes(n))return n;const {rent,...free}=n;return free});
+    s.rub=(s.rub||0)+sum;save();show();sfx("latch");
+    $("rentMsg").textContent=`Аренда закончилась: +${sum.toLocaleString("ru")} ₽`;
+  }
+  document.querySelectorAll(".rentInfo").forEach(e=>e.textContent=`${e.dataset.text} · ${rentLeft(e.dataset.until-now)}`);
+}
+setTimeout(rentTick);setInterval(rentTick,5000);
 // если игра открыта ещё в одной вкладке, старая вкладка не должна затирать покупки
 var stale;
 addEventListener("storage",e=>{if(e.key===KEY&&!document.hasFocus())stale=true});
