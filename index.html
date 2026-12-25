@@ -840,7 +840,7 @@ const step=360/37;
 let s={chips:100,record:100,wins:0,games:0,tap:0,auto:0,history:[],bet:10,last:0,owned:[],worn:[],used:[],nfts:[],rub:0,btc:0,rate:5000,sent:[],got:[],nick:"",money:[],mbtc:false,acc:{},aw:{},gear:{},wear:{},crit:0,cmb:0,night:0,boost:0},pick="red",angle=0,busy=false;
 // 2-й сезон: все аккаунты обнулены, старые сохранения удаляются
 // новый ключ: забытые вкладки со старой версией пишут в старый и больше не затирают покупки
-const KEY="roulette_s3",OLD_KEY="roulette_s2",VERSION=20;
+const KEY="roulette_s3",OLD_KEY="roulette_s2",VERSION=22;
 try{localStorage.removeItem("roulette");const v=JSON.parse(localStorage.getItem(KEY)??localStorage.getItem(OLD_KEY));if(v&&Number.isFinite(v.chips))s={...s,...v}}catch(e){}
 s.mbtc=true;
 try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
@@ -1915,7 +1915,7 @@ $("loadSave").onclick=()=>{
   const text=$("loadCode").value,v=readSaveCode(text);
   if(busy||s.opt||s.cr||s.mg||s.bj||s.slot){saveSay("Дождитесь конца игры или опциона");return}
   if(!v){saveSay("Код неверный или скопирован не полностью");return}
-  if(loadSure!==text){loadSure=text;saveSay(`Там ${v.chips} фишек и ${v.rub||0} ₽. Текущий аккаунт заменится. Нажмите ещё раз.`);return}
+  if(loadSure!==text){loadSure=text;saveSay(`В коде: ${v.chips} фишек, ${v.rub||0} ₽, NFT ${v.nfts.length}, аксессуаров ${Object.keys(v.acc||{}).length}, бизнесов ${Object.keys(v.biz||{}).length}, вещей ${Object.keys(v.gear||{}).length}. Всё это заменит текущий аккаунт. Нажмите ещё раз.`);return}
   // уже использованные коды переводов и подарков остаются использованными
   const merge=k=>[...new Set([...(s[k]||[]),...(v[k]||[])])];
   s={...s,...v,got:merge("got"),used:merge("used"),opt:null,last:Date.now()};
@@ -3009,7 +3009,15 @@ function saveWarn(){
   w.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:99;padding:12px;border-radius:12px;background:#b3261e;color:#fff;font:700 14px system-ui";document.body.append(w);
 }
 function save(){if(stale)return;s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){saveWarn()}}
-document.body.insertAdjacentHTML("beforeend",`<p style="font-size:11px;opacity:.45;margin:14px 0 90px">Версия ${VERSION}</p>`);
+// строка для поиска причины пропаж: где открыта игра и то же ли это сохранение
+s.born=s.born||Date.now();s.runs=(s.runs||0)+1;save();
+navigator.storage?.persist?.().catch(()=>{});
+const diag=document.createElement("p");diag.id="diag";diag.style.cssText="font-size:11px;line-height:16px;opacity:.6;margin:14px 8px 90px";document.body.append(diag);
+function diagShow(){
+  const ua=navigator.userAgent,where=navigator.standalone?"значок на экране":/iPhone|iPad/.test(ua)&&!/Safari\//.test(ua)?"встроенный браузер":"браузер";
+  diag.textContent=`Версия ${VERSION} · ${where} · запуск №${s.runs} · сохранение от ${new Date(s.born).toLocaleString("ru",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} · NFT ${s.nfts.length} · аксессуаров ${Object.keys(s.acc||{}).length} · бизнесов ${Object.keys(s.biz||{}).length}`;
+}
+diagShow();setInterval(diagShow,2000);
 show();
 function collect(){
   if(!perSec()||!s.last)return;
