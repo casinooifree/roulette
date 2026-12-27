@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Рулетка на фишки</title>
+<title>С нуля до короны</title>
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Рулетка">
+<meta name="apple-mobile-web-app-title" content="С нуля до короны">
 <meta name="theme-color" content="#000000">
 <meta name="claude:search" content="Игра в рулетку на игровые фишки без настоящих денег. Игрок выбирает ставку и цвет, чет, нечет или число и крутит колесо. Чёрный стол с золотым неоном, анимациями и конфетти, есть рекорд и счёт побед.">
 <style>
@@ -855,6 +855,91 @@ body.lite .bmCone,body.lite .bmSign,body.lite .bmMan,body.lite .bmRays,body.lite
 .card.myth .art{filter:drop-shadow(0 0 16px #d27bff)}
 .card.myth .badge{background:linear-gradient(90deg,#ff5fa2,#ffd36b,#6bffd0,#7aa8ff)!important;color:#111!important}
 body.lite .card.myth,body.lite .crForge::before,body.lite .crSlot.full{animation:none}
+/* задания */
+#goals{padding-bottom:80px}
+.qzRow{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:10px;border-radius:16px;border:1px solid #ffffff2a;background:linear-gradient(180deg,#1b1b1f,#08080a);text-align:left}
+.qzRow.can{border-color:#f3dc9a;animation:csHalo 1.6s ease-in-out infinite alternate}
+.qzRow.done{opacity:.55}
+.qzIcon{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:24px;border-radius:50%;border:2px solid #ffffff33;background:#000}
+.qzRow.m1 .qzIcon{border-color:#cd8a4b;box-shadow:0 0 12px #cd8a4b88}.qzRow.m2 .qzIcon{border-color:#dfe6ee;box-shadow:0 0 14px #dfe6eeaa}.qzRow.m3 .qzIcon{border-color:#f3dc9a;box-shadow:0 0 18px #f3dc9a}
+.qzMid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.qzMid b{font-size:13px}.qzMid small{font-size:11px;opacity:.65}
+.qzBar{height:5px;border-radius:5px;background:#ffffff1f;overflow:hidden}.qzBar i{display:block;height:100%;background:linear-gradient(90deg,#a8894a,#fff1c4)}
+.qzRow button{flex:none;padding:10px 12px;font-weight:900;font-size:12px}.qzRow button:disabled{opacity:.3}
+.qzRow.can button{background:linear-gradient(180deg,#fff,#bdbdc4);color:#111}
+body.lite .qzRow.can{animation:none}
+/* красота везде */
+h2{background:linear-gradient(100deg,#b9b9c0 30%,#fff3c8 50%,#b9b9c0 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:csShine 5s linear infinite}
+section>h2::after{content:"◆";display:block;margin:2px auto 8px;width:180px;font-size:9px;letter-spacing:0;color:#f3dc9a;background:linear-gradient(90deg,#0000,#f3dc9a88,#0000) center/100% 1px no-repeat}
+.stats>div{position:relative}
+.stats>div.vxUp{animation:vxUp .8s}.stats>div.vxDown{animation:vxDown .6s}
+@keyframes vxUp{30%{transform:scale(1.08);box-shadow:0 0 28px #f3dc9a;border-color:#f3dc9a}}
+@keyframes vxDown{30%{transform:scale(.95);box-shadow:0 0 22px #ff5b6b88;border-color:#ff5b6b}}
+.vxDelta{position:fixed;z-index:91;transform:translateX(-50%);pointer-events:none;font:900 18px Georgia,serif;color:#f3dc9a;text-shadow:0 2px 8px #000;animation:vxFloat 1.3s ease-out forwards}
+.vxDelta.minus{color:#ff8b95}
+@keyframes vxFloat{from{opacity:0;margin-top:-10px}20%{opacity:1}to{opacity:0;margin-top:34px}}
+#vxBig{position:fixed;z-index:89;left:0;right:0;top:30%;pointer-events:none;padding:16px;text-align:center;background:linear-gradient(90deg,#0000,#000e 20%,#000e 80%,#0000);border-block:1px solid #f3dc9a;animation:vxBanner 2.6s both}
+#vxBig small{display:block;letter-spacing:6px;text-transform:uppercase;font-size:11px;color:#f3dc9a}
+#vxBig b{font:700 34px Georgia,serif;color:#fff;text-shadow:0 0 20px #f3dc9a}
+@keyframes vxBanner{0%{transform:translateX(-100%);opacity:0}14%{transform:translateX(3%);opacity:1}20%,80%{transform:none;opacity:1}100%{transform:translateX(100%);opacity:0}}
+.vxIn{animation:vxIn .5s cubic-bezier(.2,1.2,.4,1) var(--vxd) backwards!important}
+@keyframes vxIn{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.vxWipe{position:fixed;z-index:88;top:-20%;bottom:-20%;width:45vw;left:-60vw;pointer-events:none;transform:skewX(-18deg);background:linear-gradient(90deg,#0000,#fff3c822,#0000);animation:vxWipe .65s ease-out forwards}
+@keyframes vxWipe{to{left:120vw}}
+.vxHero{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:14px;overflow:hidden;border-radius:22px;border:1px solid #f3dc9a66;background:radial-gradient(80% 120% at 10% 50%,#3a2f14,#0000),linear-gradient(180deg,#17171b,#060607);box-shadow:0 12px 28px #000b;text-align:left}
+.vxHero svg{width:104px;flex:none;filter:drop-shadow(0 6px 14px #000)}
+.vxSpin{transform-origin:100px 100px;animation:turn 14s linear infinite}
+.vxBall{transform-origin:100px 100px;animation:turn 2.6s linear infinite reverse;filter:drop-shadow(0 0 6px #fff)}
+.vxHero div{min-width:0}.vxHero small{display:block;font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.65}
+.vxHero b{display:block;font:700 26px Georgia,serif;overflow-wrap:anywhere;color:#fff3c8}.vxHero span{font-size:12px;opacity:.6}
+.hmCard{position:relative;overflow:hidden}
+.hmCard::after{content:"";position:absolute;top:-30%;bottom:-30%;width:40px;left:-80px;transform:rotate(22deg);background:linear-gradient(90deg,#0000,#fff3c82a,#0000);animation:csSheen 6s ease-in-out infinite;pointer-events:none}
+.hmCard:nth-child(2)::after{animation-delay:.6s}.hmCard:nth-child(3)::after{animation-delay:1.2s}.hmCard:nth-child(4)::after{animation-delay:1.8s}
+button{transition:transform .12s,filter .12s}button:active:not(:disabled){transform:scale(.95);filter:brightness(1.25)}
+.panel{background-image:linear-gradient(180deg,#ffffff0d,#0000 40%)}
+body.lite h2,body.lite .hmCard::after,body.lite .vxSpin,body.lite .vxBall{animation:none}
+#vbIntro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(70% 45% at 50% 45%,#2a2310,#000 75%);color:#fff;transition:opacity .5s,transform .5s}
+#vbIntro.out{opacity:0;transform:scale(1.25);pointer-events:none}
+#vbIntro svg{width:150px;fill:none;stroke:#f3dc9a;stroke-width:3;stroke-linejoin:round;filter:drop-shadow(0 0 10px #f3dc9a)}
+#vbIntro path{stroke-dasharray:1;animation:vbDraw 1.2s ease-out both}@keyframes vbDraw{from{stroke-dashoffset:1}}
+#vbIntro .fan{position:relative;height:130px;width:100%}
+#vbIntro .fan i{position:absolute;left:50%;top:22px;width:62px;height:92px;margin-left:-31px;display:grid;place-items:center;font:normal 38px serif;color:#111;border-radius:9px;background:linear-gradient(145deg,#fff,#cfcfd6);box-shadow:0 8px 18px #000c;transform-origin:50% 130%;transform:translateX(var(--x)) rotate(var(--r));animation:vbFan .8s var(--d) cubic-bezier(.2,1.4,.4,1) backwards}
+#vbIntro .fan i.red{color:#c4172f}
+@keyframes vbFan{from{transform:translateY(120px) rotate(0);opacity:0}}
+#vbIntro h1{display:flex;margin:14px 0 6px;font:700 40px Georgia,serif;letter-spacing:8px}
+#vbIntro h1 b{color:#fff3c8;text-shadow:0 0 18px #f3dc9a;animation:vbLetter .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes vbLetter{from{opacity:0;transform:translateY(30px) scale(2)}}
+#vbIntro small{opacity:.55;letter-spacing:2px;animation:csRing 1.6s ease-in-out infinite}
+#vbIntro u{position:absolute;top:-40px;width:26px;height:26px;border-radius:50%;border:4px dashed #f3dc9a;background:#1a1a1d;animation:vbFall linear infinite}
+@keyframes vbFall{to{transform:translateY(110vh) rotate(720deg)}}
+#vbHead{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;height:104px;margin-bottom:12px;padding:0 16px;border-radius:22px;border:1px solid var(--c);text-align:left;background:radial-gradient(90% 140% at 15% 50%,color-mix(in srgb,var(--c) 45%,#000),#08080a 70%);box-shadow:0 0 24px color-mix(in srgb,var(--c) 35%,#0000)}
+#vbHead[hidden]{display:none}
+#vbHead.go{animation:vxIn .5s cubic-bezier(.2,1.3,.4,1)}
+#vbHead .beam{position:absolute;top:-60%;left:30%;width:44px;height:220%;background:linear-gradient(90deg,#0000,#ffffff1f,#0000);transform:rotate(25deg);animation:vbBeam 5s ease-in-out infinite alternate}
+#vbHead .beam.two{left:70%;width:20px;animation-delay:-2.5s}@keyframes vbBeam{to{translate:-90px 0}}
+#vbHead u{position:absolute;bottom:-10px;width:var(--z);height:var(--z);border-radius:50%;background:var(--c);filter:brightness(1.8);box-shadow:0 0 8px var(--c);animation:vbRise linear infinite}
+@keyframes vbRise{to{transform:translateY(-130px);opacity:0}}
+#vbHead .ring{position:relative;flex:none;width:66px;height:66px;display:grid;place-items:center;border-radius:50%;background:#000a}
+#vbHead .ring::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(var(--c),#fff,#0000 40%,var(--c));-webkit-mask:radial-gradient(#0000 34px,#000 35px);mask:radial-gradient(#0000 34px,#000 35px);animation:turn 3s linear infinite}
+#vbHead .ring svg{width:34px;height:34px;animation:csHover 3s ease-in-out infinite}
+#vbHead div:last-child{position:relative;min-width:0}#vbHead b{display:block;font:700 23px Georgia,serif;letter-spacing:2px;text-transform:uppercase}#vbHead small{opacity:.7}
+body.vbOn section>h2:first-child{display:none}
+#vbEdge{position:fixed;inset:0;z-index:87;pointer-events:none;opacity:0}
+#vbEdge.win{animation:vbEdge .8s;box-shadow:inset 0 0 70px 12px #f3dc9a}#vbEdge.lose{animation:vbEdge .8s;box-shadow:inset 0 0 60px 8px #ff3b47}
+@keyframes vbEdge{20%{opacity:.85}}
+#vbFw{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}#vbFw[hidden]{display:none}
+#vcSky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}#vcSky[hidden]{display:none}
+.vcDot{position:fixed;z-index:92;width:14px;height:14px;margin:-7px;border-radius:50%;pointer-events:none;background:radial-gradient(#fff,hsl(var(--h) 100% 70%) 45%,#0000 72%);animation:vcFade .6s ease-out forwards}
+@keyframes vcFade{to{opacity:0;transform:scale(.2) translateY(22px)}}
+/* бегущий по рамке свет */
+@property --vca{syntax:"<angle>";inherits:false;initial-value:0deg}
+.vxHero,#vbHead,.stats>div,.hmCard,.case,.stTop{position:relative}
+.vxHero::after,#vbHead::after,.stats>div::after,.stTop::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--vca),#0000 0 70%,#f3dc9a 82%,#fff 86%,#0000 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:vcRun 3.2s linear infinite}
+.stats>div:nth-child(2)::after{animation-delay:-1.6s}
+@keyframes vcRun{to{--vca:360deg}}
+body.lite .vxHero::after,body.lite #vbHead::after,body.lite .stats>div::after,body.lite .stTop::after{display:none}
+/* название */
+h1{font-size:17px!important;letter-spacing:1px!important;white-space:nowrap}
+#vbIntro h1{flex-direction:column;align-items:center;font-size:34px!important;letter-spacing:4px!important;line-height:1.25}
+#vbIntro h1 em{display:flex;font-style:normal}#vbIntro h1 b{display:inline-block}
 </style>
 </head>
 <body>
@@ -880,11 +965,11 @@ body.lite .card.myth,body.lite .crForge::before,body.lite .crSlot.full{animation
 </div></div>
 <main>
 <button id="avatar" data-tab="profile" aria-pressed="false" aria-label="Профиль">👤</button>
-<h1><span style="color:#fff">🎰</span> Казино</h1>
+<h1><span style="color:#fff">🎰</span> С нуля до короны</h1>
 <style>.stats{display:flex;justify-content:space-around;margin-bottom:12px}.stats b{display:block;font-size:22px}</style>
 <div class="stats"><div>Фишки<b id="chips">100</b></div><div>Рубли ₽<b id="rubles">0</b></div><div hidden>Рекорд<b id="record">100</b></div><div hidden>Победы<b id="wins">0 из 0</b></div></div>
 <div id="money"></div>
-<nav class="tabs"><button data-tab="craft" aria-pressed="false"><span></span>Крафт</button><button data-tab="market" aria-pressed="false"><span></span>Рынок</button><button data-tab="auction" aria-pressed="false"><span></span>Аукцион</button><button data-tab="casino" aria-pressed="true"><span>🎲</span>Казино</button><button data-tab="cases" aria-pressed="false"><span>📦</span>Кейсы</button><button data-tab="nft" aria-pressed="false"><span>💎</span>NFT</button><button data-tab="store" aria-pressed="false"><span>🛒</span>Магазин</button><button data-tab="business" aria-pressed="false"><span>💼</span>Бизнесы</button><button data-tab="clicker" aria-pressed="false"><span>👆</span>Кликер</button><button data-tab="options" aria-pressed="false"><span>📈</span>Опционы</button><button data-tab="bank" aria-pressed="false"><span>🏦</span>Банк</button><button data-tab="promo" aria-pressed="false"><span>🎁</span>Промокоды</button><button data-tab="season" aria-pressed="false"><span>🎄</span>Сезон</button></nav>
+<nav class="tabs"><button data-tab="goals" aria-pressed="false"><span></span>Задания</button><button data-tab="craft" aria-pressed="false"><span></span>Крафт</button><button data-tab="market" aria-pressed="false"><span></span>Рынок</button><button data-tab="auction" aria-pressed="false"><span></span>Аукцион</button><button data-tab="casino" aria-pressed="true"><span>🎲</span>Казино</button><button data-tab="cases" aria-pressed="false"><span>📦</span>Кейсы</button><button data-tab="nft" aria-pressed="false"><span>💎</span>NFT</button><button data-tab="store" aria-pressed="false"><span>🛒</span>Магазин</button><button data-tab="business" aria-pressed="false"><span>💼</span>Бизнесы</button><button data-tab="clicker" aria-pressed="false"><span>👆</span>Кликер</button><button data-tab="options" aria-pressed="false"><span>📈</span>Опционы</button><button data-tab="bank" aria-pressed="false"><span>🏦</span>Банк</button><button data-tab="promo" aria-pressed="false"><span>🎁</span>Промокоды</button><button data-tab="season" aria-pressed="false"><span>🎄</span>Сезон</button></nav>
 
 <section id="clicker" hidden>
 <div id="info"></div>
@@ -1061,6 +1146,7 @@ body.lite .card.myth,body.lite .crForge::before,body.lite .crSlot.full{animation
 <section id="auction" hidden></section>
 <section id="market" hidden></section>
 <section id="craft" hidden></section>
+<section id="goals" hidden></section>
 <section id="season" hidden>
 <h2>Сезон</h2>
 <div class="panel seHead"><b id="seName"></b><small id="seLeft"></small><div class="seBarBox"><i id="seBar"></i></div><small id="sePts"></small></div>
@@ -1140,7 +1226,7 @@ const step=360/37;
 let s={chips:100,record:100,wins:0,games:0,tap:0,auto:0,history:[],bet:10,last:0,owned:[],worn:[],used:[],nfts:[],rub:0,btc:0,rate:5000,sent:[],got:[],nick:"",money:[],mbtc:false,acc:{},aw:{},gear:{},wear:{},crit:0,cmb:0,night:0,boost:0},pick="red",angle=0,busy=false;
 // 2-й сезон: все аккаунты обнулены, старые сохранения удаляются
 // новый ключ: забытые вкладки со старой версией пишут в старый и больше не затирают покупки
-const KEY="roulette_s3",OLD_KEY="roulette_s2",VERSION=32;
+const KEY="roulette_s3",OLD_KEY="roulette_s2",VERSION=36;
 try{localStorage.removeItem("roulette");const v=JSON.parse(localStorage.getItem(KEY)??localStorage.getItem(OLD_KEY));if(v&&Number.isFinite(v.chips))s={...s,...v}}catch(e){}
 s.mbtc=true;
 try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
@@ -2381,6 +2467,7 @@ const LINE={
   auction:'<path d="m14 3 7 7M11 6l7 7M15.5 4.500l-6 6M19.500 8.500l-6 6M11.500 12.500 3 21M13 21h8"/>',
   market:'<path d="M12 3c-4 0-6 3-6 7v10h12V10c0-4-2-7-6-7zM9 11h1M14 11h1M9 15l3 3 3-3"/>',
   craft:'<path d="M4 9h13c0 3-2 5-5 5v3l3 3H7l3-3v-3C7 14 4 12 4 9zM17 9h4M9 3l6 4"/>',
+  goals:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a4 4 0 0 0 4 4M16 6h4a4 4 0 0 1-4 4M12 13v4M8 20h8M9 17h6"/>',
   season:'<path d="M12 3v18M4.200 7.500l15.600 9M4.200 16.500l15.600-9"/><path d="m9.500 4 2.500 2.200L14.500 4M9.500 20l2.500-2.200 2.500 2.200M3.800 10.500 7 9.500l-.7-3.200M17.700 17.700 17 14.500l3.200-1M3.800 13.500l3.200 1-.7 3.200M17.700 6.300 17 9.500l3.200 1"/>',
   game:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3"/><path d="M12 3.500V9M12 15v5.500M3.500 12H9M15 12h5.500M6 6l3.900 3.900M14.100 14.100 18 18M18 6l-3.900 3.900M9.900 14.100 6 18"/>',
   crash:'<path d="M14 4c3-1.200 5.500-.8 6 0 .8.500 1.200 3 0 6l-6.500 6.500-6-6z"/><circle cx="15" cy="9" r="1.700"/><path d="M8.500 9.500H5L3.500 13l4 .5M14.500 15.500V19L11 20.500l-.5-4M7 17l-3 3"/>',
@@ -4466,10 +4553,297 @@ farmShow();setInterval(()=>{if(farmOpen()){farmShow();rateDraw()}},1000);
   shown=null;if(!busy)show(); // уже нарисованные карточки получают новое оформление
 })();
 
+// ---- задания дня и достижения ----
+(function(){
+  const root=$("goals");
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+  const num=n=>Math.floor(n).toLocaleString("ru");
+  const nftAll=()=>[...s.nfts,...(s.auc?.mine||[]).map(m=>m.n)];
+  const GET={
+    games:()=>s.games||0,wins:()=>s.wins||0,cases:()=>s.csOpened||0,chipIn:()=>s.stat?.chipIn||0,sec:()=>s.stat?.sec||0,rubOut:()=>s.stat?.rubOut||0,
+    market:()=>s.bm?.rep||0,nfts:()=>nftAll().length,craft:()=>s.crafted||0,auc:()=>(s.auc?.won||0)+(s.auc?.sold||0),days:()=>s.stat?.days||0,myth:()=>nftAll().filter(n=>n.myth).length,
+    rich:()=>(s.rub||0)+s.chips/100+nftAll().reduce((t,n)=>t+cost(n.g)*5,0)};
+  // по одному заданию из каждой группы
+  const POOL=[
+    [["games","Сделай 10 ставок в рулетке",10],["sec","Проведи в игре 10 минут",600],["games","Сделай 25 ставок в рулетке",25]],
+    [["wins","Выиграй 4 раза в рулетке",4],["chipIn","Получи 1 500 фишек",1500],["wins","Выиграй 8 раз в рулетке",8]],
+    [["cases","Открой 2 кейса",2],["rubOut","Потрать 500 ₽",500],["market","Соверши сделку на Чёрном рынке",1]]];
+  const PAY=[300,500,800],CHEST={chips:1500,rub:50};
+  const ACH=[
+    ["games","🎡","Завсегдатай рулетки","ставок",[50,500,3000]],["wins","🏆","Победитель","побед",[25,200,1500]],
+    ["cases","📦","Кейсоман","кейсов",[5,50,300]],["nfts","🎁","Коллекционер","подарков",[5,25,100]],
+    ["craft","🔨","Кузнец","крафтов",[1,10,50]],["myth","🌈","Легенда","мифических",[1,3,10]],
+    ["auc","⚖️","Аукционист","сделок",[1,15,100]],["market","🕯️","Свой человек","репутации",[3,20,60]],
+    ["rich","💎","Богач","₽ капитала",[10000,100000,1000000]],["days","📅","Преданный игрок","дней в игре",[3,7,30]]];
+  const APAY=[500,2000,8000],MEDAL=["Бронза","Серебро","Золото"];
+  function daily(){
+    const day=new Date().toDateString();
+    if(s.quest?.day!==day)s.quest={day,chest:false,list:POOL.map(g=>{const [k,text,need]=g[rnd(g.length)];return {k,text,need,base:GET[k](),got:false}})},save();
+    return s.quest;
+  }
+  const prog=q=>Math.max(0,Math.min(q.need,GET[q.k]()-q.base));
+  const lvl=id=>(s.ach||{})[id]||0;
+  function ready(){
+    const d=daily();
+    return d.list.filter(q=>!q.got&&prog(q)>=q.need).length+(!d.chest&&d.list.every(q=>q.got)?1:0)+ACH.filter(([id,,,,t])=>lvl(id)<3&&GET[id]()>=t[lvl(id)]).length;
+  }
+  function reward(chips,rub=0){
+    s.chips+=chips;s.rub=(s.rub||0)+rub;s.record=Math.max(s.record,s.chips);sfx("win");boom(150);save();if(!busy)show();key="";paint();
+  }
+  let key="";
+  function row(icon,title,sub,have,need,btnText,can,claim,done){
+    const b=el("div","qzRow"+(can?" can":"")+(done?" done":"")),mid=el("div","qzMid"),bar=el("div","qzBar"),fill=el("i");
+    fill.style.width=Math.min(100,have/need*100)+"%";bar.append(fill);
+    mid.append(el("b","",title),el("small","",sub),bar);
+    const k=el("button","",btnText);k.disabled=!can;k.onclick=()=>{if(!busy)claim()};
+    b.append(el("div","qzIcon",icon),mid,k);return b;
+  }
+  function paint(){
+    if(root.hidden)return;
+    const d=daily(),state=JSON.stringify([d,s.ach,ACH.map(a=>Math.floor(GET[a[0]]())),d.list.map(prog)]);
+    if(state===key)return;key=state;
+    const left=new Date();left.setHours(24,0,0,0);const h=Math.floor((left-Date.now())/3600000);
+    const out=[el("h2","","Задания дня"),el("p","auSub",h<1?"Новые задания меньше чем через час":`Новые задания через ${h} ч`)];
+    d.list.forEach((q,i)=>{
+      const have=prog(q),done=have>=q.need,shown=q.k==="sec"?`${Math.floor(have/60)} из ${q.need/60} мин`:`${num(have)} из ${num(q.need)}`;
+      out.push(row(["🎯","🔥","💼"][i],q.text,`${shown} · награда ${num(PAY[i])} фишек`,have,q.need,q.got?"✓":"Забрать",done&&!q.got,()=>{if(q.got)return;q.got=true;reward(PAY[i])},q.got));
+    });
+    const got=d.list.filter(q=>q.got).length;
+    out.push(row(d.chest?"📭":"🧰","Сундук дня",`Выполни все три · ${num(CHEST.chips)} фишек и ${CHEST.rub} ₽`,got,3,d.chest?"✓":"Открыть",got===3&&!d.chest,()=>{if(d.chest)return;d.chest=true;reward(CHEST.chips,CHEST.rub)},d.chest));
+    const total=ACH.reduce((t,a)=>t+lvl(a[0]),0);
+    out.push(el("h2","","Достижения"),el("p","auSub",`Медалей: ${total} из ${ACH.length*3}`));
+    for(const [id,icon,title,unit,tiers] of ACH){
+      const l=lvl(id),v=GET[id](),need=tiers[Math.min(l,2)],max=l>=3;
+      const r=row(icon,title+(l?` · ${MEDAL[l-1]}`:""),max?"Все медали получены":`${num(Math.min(v,need))} из ${num(need)} ${unit} · ${num(APAY[l])} фишек`,max?1:v,max?1:need,max?"✓":"Забрать",!max&&v>=need,()=>{if(lvl(id)!==l)return;s.ach={...s.ach,[id]:l+1};reward(APAY[l])},max);
+      r.classList.add("m"+l);out.push(r);
+    }
+    root.replaceChildren(...out);
+  }
+  let was=0;
+  function ping(){
+    const n=ready(),card=[...document.querySelectorAll("#home .hmCard")].find(c=>c.querySelector("b").textContent==="Задания");
+    card?.classList.toggle("bmLive",n>0);
+    if(n>was&&root.hidden&&!$("auToast")){
+      const t=el("button","","🏅 Есть награда в заданиях");t.id="auToast";t.onclick=()=>{t.remove();document.querySelector('[data-tab="goals"]').click()};
+      document.body.append(t);setTimeout(()=>t.remove(),3500);
+    }
+    was=n;
+  }
+  document.querySelector('[data-tab="goals"]').addEventListener("click",()=>{key="";setTimeout(paint)});
+  setInterval(()=>{daily();paint();ping()},1000);
+  queueMicrotask(()=>{daily();ping()});
+})();
+
+// ---- красота: фон, искры от касаний, летящие монеты, переходы ----
+(function(){
+  const still=()=>s.lite||matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mk=(id,z)=>{const c=document.createElement("canvas");c.id=id;c.setAttribute("aria-hidden","true");c.style.cssText=`position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:${z}`;document.body.append(c);return c};
+  const back=mk("vxBack",-1),front=mk("vxFront",90),b=back.getContext("2d"),f=front.getContext("2d");
+  let W=0,H=0,P=[],C=[],star=null,nextStar=3,last=0;
+  const rand=(a,z)=>a+Math.random()*(z-a);
+  function size(){
+    const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    for(const [c,x] of [[back,b],[front,f]]){c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  }
+  size();addEventListener("resize",size);
+  // медленно плывущие масти и золотая пыль
+  const D=Array.from({length:30},(_,i)=>({x:Math.random(),y:Math.random(),v:rand(.006,.022),sw:rand(0,6.3),size:i<10?rand(14,34):rand(.8,2.4),suit:i<10?"♠♥♦♣"[i%4]:"",gold:Math.random()<.45}));
+  function spark(x,y,n,power,color){
+    for(let i=0;i<n;i++){const a=rand(0,6.283),v=rand(power*.3,power);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rand(.35,.8),age:0,r:rand(2,5),c:color||(Math.random()<.6?"#f3dc9a":"#fff")})}
+  }
+  function diamond(x,c,r){x.beginPath();x.moveTo(c.x,c.y-r);x.quadraticCurveTo(c.x,c.y,c.x+r,c.y);x.quadraticCurveTo(c.x,c.y,c.x,c.y+r);x.quadraticCurveTo(c.x,c.y,c.x-r,c.y);x.quadraticCurveTo(c.x,c.y,c.x,c.y-r);x.fill()}
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(now-last<30)return;const dt=Math.min((now-last)/1000,.06);last=now;
+    b.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
+    if(still()){P=[];C=[];return}
+    for(const d of D){
+      d.y-=d.v*dt;d.sw+=dt*.6;if(d.y<-.05){d.y=1.05;d.x=Math.random()}
+      const x=d.x*W+Math.sin(d.sw)*18,y=d.y*H;
+      if(d.suit){b.fillStyle=d.gold?"#f3dc9a18":"#ffffff12";b.font=`${d.size}px serif`;b.fillText(d.suit,x,y)}
+      else{b.fillStyle=d.gold?"#f3dc9a":"#ffffff";b.globalAlpha=.25+.3*Math.abs(Math.sin(d.sw*2));b.beginPath();b.arc(x,y,d.size,0,6.3);b.fill();b.globalAlpha=1}
+    }
+    nextStar-=dt;
+    if(nextStar<=0){star={x:rand(W*.3,W*1.2),y:rand(-20,H*.35),age:0};nextStar=rand(4,9)}
+    if(star){
+      star.age+=dt;star.x-=520*dt;star.y+=260*dt;
+      const g=b.createLinearGradient(star.x,star.y,star.x+110,star.y-55);g.addColorStop(0,`rgba(255,244,210,${Math.max(0,.8-star.age*.8)})`);g.addColorStop(1,"rgba(255,244,210,0)");
+      b.strokeStyle=g;b.lineWidth=2;b.beginPath();b.moveTo(star.x,star.y);b.lineTo(star.x+110,star.y-55);b.stroke();if(star.age>1)star=null;
+    }
+    for(const p of P){
+      p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt;const a=1-p.age/p.life;if(a<=0)continue;
+      f.globalAlpha=a;f.fillStyle=p.c;diamond(f,p,p.r*(.5+a));
+    }
+    f.globalAlpha=1;P=P.filter(p=>p.age<p.life);
+    for(const c of C){ // монета летит к счётчику по дуге
+      c.t+=dt*1.5;if(c.t<0)continue;const t=Math.min(c.t,1),k=1-t;
+      const x=k*k*c.x0+2*k*t*c.mx+t*t*c.x1,y=k*k*c.y0+2*k*t*c.my+t*t*c.y1,w=9*Math.abs(Math.cos(t*14))+1;
+      f.fillStyle="#e8c56b";f.beginPath();f.ellipse(x,y,w,9,0,0,6.3);f.fill();f.strokeStyle="#fff3c8";f.lineWidth=1.5;f.stroke();
+      if(c.t>=1){spark(x,y,5,90,"#fff3c8");c.done=true}
+    }
+    C=C.filter(c=>!c.done);
+  }
+  requestAnimationFrame(frame);
+  let lx=innerWidth/2,ly=innerHeight*.6;
+  addEventListener("pointerdown",e=>{lx=e.clientX;ly=e.clientY;if(!still()&&e.target.closest("button"))spark(lx,ly,14,190)},{passive:true,capture:true});
+  // изменения денег: всплывающая сумма, монеты, баннер крупного выигрыша
+  const read=e=>+e.textContent.replace(/[^\d-]/g,"")||0;
+  for(const [id,unit] of [["chips",""],["rubles"," ₽"]]){
+    const e=$(id);let prev=read(e),ready=false;setTimeout(()=>{prev=read(e);ready=true},1200);
+    new MutationObserver(()=>{
+      const v=read(e),d=v-prev,before=prev;prev=v;if(!ready||!d)return;
+      const box=e.parentElement;box.classList.remove("vxUp","vxDown");void box.offsetWidth;box.classList.add(d>0?"vxUp":"vxDown");
+      const r=box.getBoundingClientRect();if(r.bottom<0||!r.width){if(d>0)big(d,before,unit);return}
+      if(d>0&&!still())for(let i=0;i<Math.min(12,3+Math.log10(d)*2);i++)C.push({t:-i*.07,x0:lx+rand(-20,20),y0:ly,mx:rand(0,W),my:rand(r.bottom,ly),x1:r.left+r.width/2,y1:r.top+r.height/2});
+      if(d>0)big(d,before,unit);
+    }).observe(e,{childList:true,characterData:true,subtree:true});
+  }
+  function big(d,before,unit){
+    if(d<(unit?5000:2000)||d<before*.5||document.getElementById("vxBig"))return;
+    const w=document.createElement("div");w.id="vxBig";w.innerHTML="<small>Крупный выигрыш</small><b></b>";w.querySelector("b").textContent="+"+d.toLocaleString("ru")+(unit||" фишек");
+    document.body.append(w);setTimeout(()=>w.remove(),2600);
+    if(!still())for(let i=0;i<5;i++)setTimeout(()=>spark(rand(W*.15,W*.85),rand(H*.2,H*.5),30,260),i*220);
+  }
+  // переходы между разделами
+  function enter(sec){
+    if(still())return;
+    [...sec.children].slice(0,10).forEach((c,i)=>{c.classList.remove("vxIn");void c.offsetWidth;c.style.setProperty("--vxd",i*55+"ms");c.classList.add("vxIn");c.addEventListener("animationend",()=>c.classList.remove("vxIn"),{once:true})});
+    const w=document.createElement("div");w.className="vxWipe";document.body.append(w);setTimeout(()=>w.remove(),700);
+  }
+  queueMicrotask(()=>{
+    for(const sec of document.querySelectorAll("section"))new MutationObserver(()=>{const hid=sec.hidden;if(sec.vxWas&&!hid)enter(sec);sec.vxWas=hid}).observe(sec,{attributes:true,attributeFilter:["hidden"]}),sec.vxWas=sec.hidden;
+    const home=$("home");if(!home)return;
+    // шапка главной: вращающееся колесо и приветствие
+    const hero=document.createElement("div");hero.className="vxHero";
+    const seg=Array.from({length:24},(_,i)=>{const a=i*15*Math.PI/180,z=(i+1)*15*Math.PI/180,pt=t=>`${(100+92*Math.cos(t)).toFixed(1)} ${(100+92*Math.sin(t)).toFixed(1)}`;return `<path d="M100 100L${pt(a)}A92 92 0 0 1 ${pt(z)}Z" fill="${i%2?"#0b0b0d":"#2b2b31"}"/>`}).join("");
+    hero.innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#a8894a"/><g class="vxSpin">${seg}<circle cx="100" cy="100" r="62" fill="none" stroke="#f3dc9a" stroke-width="2"/><circle cx="100" cy="100" r="30" fill="#a8894a"/><path d="M100 62V138M62 100H138" stroke="#f3dc9a" stroke-width="6" stroke-linecap="round"/></g><circle class="vxBall" cx="100" cy="20" r="6" fill="#fff"/></svg><div><small></small><b></b><span>Удачной игры</span></div>`;
+    const hello=()=>{const h=new Date().getHours();hero.querySelector("small").textContent=h<5?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер";hero.querySelector("b").textContent=s.nick||"Игрок"};
+    hello();setInterval(hello,5000);home.prepend(hero);
+  });
+  // карточки наклоняются под пальцем
+  addEventListener("pointerdown",e=>{
+    const c=e.target.closest(".hmCard,.case,.card,.crPick,.auPick");if(!c||still())return;
+    const r=c.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+    c.animate([{transform:"none"},{transform:`perspective(500px) rotateY(${dx*18}deg) rotateX(${-dy*18}deg) scale(.97)`},{transform:"none"}],{duration:420,easing:"ease-out"});
+  },{passive:true});
+})();
+
+// ---- красота 2: заставка, шапки разделов, салют, свечение краёв ----
+(function(){
+  const still=()=>s.lite||matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const div=(id,html)=>{const d=document.createElement("div");d.id=id;d.innerHTML=html||"";return d};
+  const rand=(a,z)=>a+Math.random()*(z-a);
+  // заставка: один раз за вкладку, касание пропускает
+  let seen=false;try{seen=sessionStorage.getItem("rl_intro");sessionStorage.setItem("rl_intro","1")}catch(e){}
+  if(!seen&&!still()){
+    const cards=["♠","♥","♣","♦","♠"].map((c,i)=>`<i style="--r:${(i-2)*16}deg;--x:${(i-2)*34}px;--d:${.5+i*.09}s" class="${i%2?"red":""}">${c}</i>`).join("");
+    const chips=Array.from({length:18},()=>`<u style="left:${rand(2,94)}%;animation-delay:${rand(0,1.2)}s;animation-duration:${rand(1.4,2.4)}s"></u>`).join("");
+    let k=0;const word=["С НУЛЯ","ДО КОРОНЫ"].map(line=>`<em>${[...line].map(c=>`<b style="animation-delay:${1+k++*.06}s">${c===" "?"&nbsp;":c}</b>`).join("")}</em>`).join("");
+    const w=div("vbIntro",`${chips}<svg viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" d="M10 66L4 14l32 24L60 6l24 32 32-24-6 52zM12 74h96"/></svg><div class="fan">${cards}</div><h1>${word}</h1><small>коснись, чтобы войти</small>`);
+    const close=()=>{w.classList.add("out");setTimeout(()=>w.remove(),500)};
+    w.onclick=close;setTimeout(close,3200);document.body.append(w);
+  }
+  // шапка раздела
+  const INFO={roulette:["Казино","Ставь и крути","#b3263a"],casino:["Казино","Ставь и крути","#b3263a"],cases:["Кейсы","Что внутри на этот раз?","#7a4cd6"],options:["Опционы","Вверх или вниз","#1f9d6b"],
+    clicker:["Кликер","Каждое касание в плюс","#c98a1e"],business:["Бизнесы","Твоя империя","#2f7fc9"],bank:["Банк","Фишки, рубли, биткоины","#a8894a"],market:["Чёрный рынок","Тсс…","#6b3fa0"],
+    goals:["Задания","Награды ждут","#c98a1e"],nft:["NFT","Твоя коллекция","#d6457a"],store:["Магазин","Стиль решает","#2aa9b8"],auction:["Аукцион","Кто больше?","#b3263a"],
+    craft:["Мастерская","Куём редкости","#d2691e"],profile:["Профиль","Это ты","#8a8a99"],season:["Сезон","Праздник в игре","#2f7fc9"],promo:["Промокоды","Введи и получи","#1f9d6b"],options2:["","",""]};
+  const head=div("vbHead");head.hidden=true;
+  queueMicrotask(()=>{
+    const first=document.querySelector("section");if(!first)return;first.before(head);
+    const secs=[...document.querySelectorAll("section")];let cur="";
+    function sync(){
+      const home=$("home"),open=home&&!home.hidden?null:secs.find(x=>!x.hidden&&x.id!=="home"),id=open?.id||"",info=INFO[id];
+      if(id===cur)return;cur=id;head.hidden=!info;document.body.classList.toggle("vbOn",!!info);
+      if(!info)return;
+      const tab=document.querySelector(`.tabs [data-tab="${id}"] span`),icon=tab?.innerHTML||line("user");
+      const bits=Array.from({length:14},()=>`<u style="left:${rand(0,100)}%;animation-delay:-${rand(0,5)}s;animation-duration:${rand(3,6)}s;--z:${rand(3,8)}px"></u>`).join("");
+      head.style.setProperty("--c",info[2]);
+      head.innerHTML=`<i class="beam"></i><i class="beam two"></i>${bits}<div class="ring">${icon}</div><div><b></b><small></small></div>`;
+      head.querySelector("b").textContent=info[0];head.querySelector("small").textContent=info[1];
+      head.classList.remove("go");void head.offsetWidth;head.classList.add("go");
+    }
+    const mo=new MutationObserver(sync);for(const x of secs)mo.observe(x,{attributes:true,attributeFilter:["hidden"]});sync();
+  });
+  // свечение краёв при выигрыше и проигрыше
+  const edge=div("vbEdge");document.body.append(edge);
+  document.querySelectorAll(".stats>div").forEach(box=>new MutationObserver(()=>{
+    const up=box.classList.contains("vxUp"),down=box.classList.contains("vxDown");if(!up&&!down||still())return;
+    const cls=up?"win":"lose";if(edge.className===cls)return;edge.className=cls;setTimeout(()=>edge.className="",800);
+  }).observe(box,{attributes:true,attributeFilter:["class"]}));
+  // зима: салют
+  const colors=["#ff4d5e","#ffd34d","#4dff9a","#4db8ff","#d27bff"];
+  const cv=document.createElement("canvas");cv.id="vbFw";cv.setAttribute("aria-hidden","true");document.body.append(cv);
+  const x=cv.getContext("2d");let P=[],raf=0,last=0;
+  function step(now){
+    const dt=Math.min((now-last)/1000,.05);last=now;x.clearRect(0,0,cv.width,cv.height);
+    for(const p of P){
+      p.life-=dt;p.vx*=.97;p.vy=p.vy*.97+90*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      x.globalAlpha=Math.max(0,Math.min(1,p.life));x.strokeStyle=p.c;x.lineWidth=2;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*.07,p.y-p.vy*.07);x.stroke();
+    }
+    x.globalAlpha=1;P=P.filter(p=>p.life>0);raf=P.length?requestAnimationFrame(step):0;
+  }
+  function firework(){
+    if(cv.width!==innerWidth){cv.width=innerWidth;cv.height=innerHeight}
+    const cx=rand(cv.width*.15,cv.width*.85),cy=rand(cv.height*.12,cv.height*.45),c=colors[Math.floor(Math.random()*5)];
+    for(let i=0;i<60;i++){const a=i/60*6.283,v=rand(90,230);P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rand(.8,1.6),c})}
+    if(!raf){last=performance.now();raf=requestAnimationFrame(step)}
+  }
+  let wait=3;
+  function winter(){
+    const on=!still()&&!!seasonNow().santa&&!s.noSnow;
+    cv.hidden=!on;
+    if(on&&!document.hidden&&--wait<=0){firework();setTimeout(firework,400);const nye=new Date().getMonth()===11&&new Date().getDate()===31;wait=nye?2:Math.round(rand(7,14))}
+  }
+  winter();setInterval(winter,1000);
+})();
+
+// ---- красота 3: северное сияние, шлейф за пальцем, появление при прокрутке ----
+(function(){
+  const still=()=>s.lite||matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv=document.createElement("canvas");cv.id="vcSky";cv.setAttribute("aria-hidden","true");document.body.append(cv);
+  const x=cv.getContext("2d");let W=0,H=0,last=0;
+  // ленты сияния: цвет, высота, размах, скорость
+  const BANDS=[["64,255,190",.16,46,.23],["90,150,255",.27,62,-.17],["190,110,255",.12,38,.31],["243,220,154",.78,54,.14]];
+  function sky(now){
+    requestAnimationFrame(sky);
+    if(now-last<50||document.hidden)return;last=now;
+    if(still()){cv.hidden=true;return}cv.hidden=false;
+    // рисуем мелко и растягиваем: свечение получается мягким без тяжёлого размытия
+    const w=Math.ceil(innerWidth/6),h=Math.ceil(innerHeight/6);if(w!==W||h!==H){W=cv.width=w;H=cv.height=h}
+    x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";const t=now/1000;
+    for(const [c,y,amp,sp] of BANDS){
+      for(let i=0;i<=W;i+=2){
+        const base=H*y+Math.sin(i*.09+t*sp*3)*amp/6+Math.sin(i*.033-t*sp*2)*amp/5,
+          tall=H*.13+Math.sin(i*.17+t*sp*5)*H*.05,a=.19+.10*Math.sin(i*.12-t*sp*4);
+        const g=x.createLinearGradient(0,base-tall,0,base+tall*.4);g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(.7,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);
+        x.fillStyle=g;x.fillRect(i,base-tall,2,tall*1.4);
+      }
+    }
+  }
+  requestAnimationFrame(sky);
+  // светящийся шлейф за пальцем
+  let px=0,py=0;
+  function trail(e){
+    const p=e.touches?e.touches[0]:e;if(still()||Math.hypot(p.clientX-px,p.clientY-py)<16)return;px=p.clientX;py=p.clientY;
+    const d=document.createElement("i");d.className="vcDot";d.style.left=px+"px";d.style.top=py+"px";d.style.setProperty("--h",Math.round(performance.now()/6%360));
+    document.body.append(d);setTimeout(()=>d.remove(),600);
+  }
+  addEventListener("touchmove",trail,{passive:true});addEventListener("mousemove",e=>{if(e.buttons)trail(e)},{passive:true});
+  // карточки плавно выезжают, когда до них долистали
+  const seen=new WeakSet(),SEL=".hmCard,.case,.panel,.qzRow,.auLot,.bmItem,.stGrid>div,#nft .card,#store .card";
+  const io=new IntersectionObserver(list=>list.forEach(en=>{
+    if(!en.isIntersecting)return;io.unobserve(en.target);
+    if(!still())en.target.animate([{opacity:0,translate:"0 34px",scale:".94"},{opacity:1,translate:"0 0",scale:"1"}],{duration:520,easing:"cubic-bezier(.2,1.2,.4,1)"});
+  }),{threshold:.08});
+  const watch=()=>document.querySelectorAll(SEL).forEach(e=>{if(!seen.has(e)){seen.add(e);if(e.getBoundingClientRect().top>innerHeight)io.observe(e)}});
+  setInterval(watch,600);
+})();
+
 // ---- главное меню, лёгкий режим ----
 const HOME=[
   ["Играть",[["casino","Казино","Рулетка, краш, мины, слоты"],["cases","Кейсы","Один бесплатный в день"],["options","Опционы","Угадай, вверх или вниз"],["clicker","Кликер","Жми и получай фишки"]]],
-  ["Зарабатывать",[["business","Бизнесы","Доход и крипто-ферма"],["bank","Банк","Обмен и биткоины"],["market","Чёрный рынок","Торговец с редким товаром"]]],
+  ["Зарабатывать",[["business","Бизнесы","Доход и крипто-ферма"],["bank","Банк","Обмен и биткоины"],["market","Чёрный рынок","Торговец с редким товаром"],["goals","Задания","Награды и достижения"]]],
   ["Коллекция и стиль",[["nft","NFT","Подарки и улучшения"],["store","Магазин","Одежда и аксессуары"],["auction","Аукцион","Живые торги за редкие подарки"],["craft","Мастерская","Крафт: три подарка в один"]]],
   ["Бонусы",[["promo","Промокоды","Коды и подарки"],["season","Сезон","Очки и награды"]]]];
 const home=document.createElement("div");home.id="home";
