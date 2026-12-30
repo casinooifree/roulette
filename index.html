@@ -1273,6 +1273,42 @@ body.lite .hpGlow,body.lite section,body.lite .hpSet{animation:none!important}
 .hpDock .phApp u{top:-6px;right:0}
 .hpSet{position:absolute;z-index:4;left:14px;right:14px;bottom:122px;margin:0;background:#101016f2}
 .hpLine{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);width:36%;margin:0;z-index:3}
+#ntfStack{position:fixed;z-index:95;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));max-width:420px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;pointer-events:none}
+.ntf{pointer-events:auto;display:flex;align-items:center;gap:11px;margin:0;padding:11px 13px;width:100%;text-align:left;border-radius:22px;background:#f4f4f8ee;color:#111;border:1px solid #fff;box-shadow:0 14px 34px #000a;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:ntfIn .5s cubic-bezier(.2,1.4,.4,1);transition:.35s;touch-action:none}
+.ntf.out{opacity:0;transform:translateY(-30px)}
+.ntf i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;font-style:normal;font-size:24px}
+.ntf div{flex:1;min-width:0}.ntf b{display:block;font-size:14px}.ntf small{display:block;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntf em{align-self:flex-start;font-style:normal;font-size:10px;opacity:.5}
+@keyframes ntfIn{from{opacity:0;transform:translateY(-110%) scale(.9)}}
+body:has(.bkView) #ntfStack,body:has(.mkView) #ntfStack{display:none}
+.chItem{display:flex;gap:6px;margin-bottom:8px;animation:secIn .3s}.chItem .chRow{flex:1;min-width:0;margin:0}
+.chItem .chRow i{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;font-style:normal;font-size:23px}
+.chDel{flex:none;width:44px;margin:0;padding:0;border-radius:16px;background:#ffffff10;border:1px solid #ffffff22;color:#fff}.chDel.sure{background:#c4123a;font-size:12px;font-weight:800}
+.chEmpty{text-align:center;padding:70px 20px;color:#fff}.chEmpty i{font-style:normal;font-size:52px}.chEmpty b{display:block;margin:10px 0 4px}.chEmpty small{opacity:.65}
+.actCard{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 10px 8px;padding:12px;border-radius:18px;background:linear-gradient(150deg,#3a2c6e,#171226);border:1px solid #ffffff33;animation:secIn .3s}
+.actCard>i{font-style:normal;font-size:30px}.actCard>div:nth-child(2){flex:1;min-width:0;text-align:left}.actCard small{display:block;font-size:11px;opacity:.7}.actCard b{font-size:15px}
+.chRoom .chDeal:has(.actCard){display:block;margin:0;padding:0;border:0;background:none;box-shadow:none}
+.actBtns{display:flex;gap:8px;width:100%}.actBtns button{flex:1;margin:0;padding:11px 4px;font-weight:800}
+.hpNotes{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:14px;min-height:0;overflow:hidden}
+.hpNotes button{display:flex;align-items:center;gap:9px;margin:0;padding:8px 10px;text-align:left;border-radius:18px;background:#ffffff2b;border:1px solid #ffffff33;color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hpNotes i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;font-style:normal;font-size:17px}
+.hpNotes span{min-width:0;flex:1}.hpNotes b{display:block;font-size:11.5px}.hpNotes small{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.scBtn{background:linear-gradient(135deg,#7a1fd1,#c4123a)!important;color:#fff!important;font-weight:800}
+.scPanel{display:grid;gap:6px;margin:0 10px 8px;padding:8px;border-radius:18px;background:#22102c;border:1px solid #b25cff77;animation:secIn .25s}.scPanel[hidden]{display:none}
+.scPanel button{margin:0;text-align:left;padding:9px 12px;color:#fff}.scPanel b{display:block;font-size:13.5px}.scPanel small{display:block;font-size:11px;font-weight:500;opacity:.7}
+.trd{display:inline-block;font-size:11px;font-weight:800;color:#ccc;margin:2px 0}.trd.up{color:#5dffa0}.trd.dn{color:#ff6b7d}
+.spk{margin:8px 0 2px;padding:8px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1f}.spk small{display:block;font-size:11px}.spk svg{display:block;width:100%;height:44px;margin-top:4px}
+.v3d{position:relative;width:74%;aspect-ratio:1;margin:8px auto 4px;perspective:700px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.v3dcard{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.v3dedge,.v3dface,.v3dglare{position:absolute;inset:0;display:block;border-radius:22px}
+.v3dedge{background:linear-gradient(135deg,#f6e3a8,#8a6a22 50%,#e9cf85)}
+.v3dface{backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 2px #ffffff55}
+.v3d .v3dart.mkArt{position:absolute;inset:6%;width:auto;height:auto;margin:0;background:none!important;box-shadow:none;border:0;overflow:visible;transform:translateZ(34px);backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 10px 14px #0009)}
+.v3dglare{transform:translateZ(1px);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(115deg,#0000 35%,#ffffff55 48%,#0000 60%);background-size:250% 100%;mix-blend-mode:screen}
+.v3dback{transform:translateZ(-13px) rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(circle at 50% 30%,#3a3524,#0c0b08);color:#f3dc9a}
+.v3dback b{font-size:44px}.v3dback strong{font:700 20px Georgia,serif}.v3dback span{font-size:26px;letter-spacing:3px}.v3dback small{font-size:11px;opacity:.75}
+.v3dtip{display:block;opacity:.5;font-size:11px}
+.mkCardBig .mkTalk{width:100%;padding:13px;margin-top:8px;font-weight:900;background:linear-gradient(135deg,#2b6cff,#7a1fd1)!important;color:#fff}
 </style>
 </head>
 <body>
@@ -1562,7 +1598,7 @@ const step=360/37;
 let s={chips:100,record:100,wins:0,games:0,tap:0,auto:0,history:[],bet:10,last:0,owned:[],worn:[],used:[],nfts:[],rub:0,btc:0,rate:5000,sent:[],got:[],nick:"",money:[],mbtc:false,acc:{},aw:{},gear:{},wear:{},crit:0,cmb:0,night:0,boost:0},pick="red",angle=0,busy=false;
 // 2-й сезон: все аккаунты обнулены, старые сохранения удаляются
 // новый ключ: забытые вкладки со старой версией пишут в старый и больше не затирают покупки
-const KEY="roulette_s3",OLD_KEY="roulette_s2",VERSION=54;
+const KEY="roulette_s3",OLD_KEY="roulette_s2",VERSION=57;
 try{localStorage.removeItem("roulette");const v=JSON.parse(localStorage.getItem(KEY)??localStorage.getItem(OLD_KEY));if(v&&Number.isFinite(v.chips))s={...s,...v}}catch(e){}
 s.mbtc=true;
 if(!s.uni){s.rub=Math.round(((s.rub||0)+(s.chips||0)/100)*100)/100;s.uni=1;s.bet=Math.max(100,s.bet||0);if(s.stat)delete s.stat.chips}
@@ -1966,7 +2002,13 @@ const buyBtns=gifts.map((x,g)=>{
   d.append(b);if(g>=19){const r=document.createElement("span");r.className="mkNew";r.textContent="NEW";d.append(r)}
   $("shopNft").append(d);return b;
 });
-const baseSell=n=>Math.round(cost(n.g)*(n.skin===undefined?.5:rarity[n.skin%3][1])*(n.myth?2.8:1));
+function trendK(n,b=Math.floor(Date.now()/300000)){
+  let a=(Math.imul(n.g+1,73856093)^Math.imul((n.num||0)+7,19349663)^Math.imul((n.skin??-1)+2,83492791))>>>0;
+  const h=x=>{x=Math.imul(x^x>>>15,2246822519);x=Math.imul(x^x>>>13,3266489917);return((x^x>>>16)>>>0)/4294967296};
+  const p1=6+h(a+1)*20,p2=40+h(a+2)*110,a1=.06+h(a+3)*.18,a2=.06+h(a+4)*.22;
+  return Math.exp(a1*Math.sin(b/p1*6.283+h(a+5)*6.283)+a2*Math.sin(b/p2*6.283+h(a+6)*6.283)+(h((a^Math.imul(b,2654435761))>>>0)-.5)*.09);
+}
+const baseSell=n=>Math.round(cost(n.g)*(n.skin===undefined?.5:rarity[n.skin%3][1])*(n.myth?2.8:1)*trendK(n));
 const sellPrice=n=>Math.round(baseSell(n)*(1+.15*has("wallet")));
 const upPrice=n=>cost(n.g)/2;
 let upBtns=[];
@@ -6022,6 +6064,9 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
     const key=b+":"+roll+":"+lot.id,gone=soldMap().includes(lot.id);
     btn.textContent=gone?"Продано":btnText(lot,key);btn.disabled=gone||busy||(s.rub||0)<lot.price;btn.classList.toggle("sure",armed===key);btn.onclick=()=>buy(lot,b,roll);
   }
+  // стрелка роста в инвентаре
+  const cardPlain=card;card=function(g,extra){const d=cardPlain(g,extra);if(extra&&extra.num!==undefined)d.insertAdjacentHTML("beforeend",chgTag(extra));return d};
+  let lastB=bucket();setInterval(()=>{if(bucket()!==lastB&&!busy){lastB=bucket();show()}},5000);
   // крупный просмотр
   function closeView(){view?.el.remove();view=null}
   function openView(lot,b,roll){
@@ -6031,11 +6076,14 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
     if(!view)return;
     const {lot,b,roll}=view,el0=view.el,n=lot.n,[face,name,,say]=BOTS[lot.bot];
     if(!alive(lot,b,roll))return closeView();
-    view.el.innerHTML=`<div class="mkCardBig r${tierOf(n)}"><button class="mkX" aria-label="Закрыть">✕</button><div class="mkArt" style="${backOf(n)}">${artOf(n)}</div><h3>${gifts[n.g][1]} #${n.num}</h3><small>${rarName(n)} · ${edition(n.g)}</small>
+    view.el.innerHTML=`<div class="mkCardBig r${tierOf(n)}"><button class="mkX" aria-label="Закрыть">✕</button>${stage(n)}<h3>${gifts[n.g][1]} #${n.num}</h3><small>${rarName(n)} · ${edition(n.g)}</small>
       <p class="mkSay">${face} <b>${name}:</b> «${lot.at?"Срочно продаю, забирай!":say}»</p>
-      <div class="mkRows"><span>Цена бота<b>${rub(lot.price)}</b></span><span>Рынок<b>${rub(value(n))}</b></span><span>Скупят сразу<b>≈ ${rub(offer(n,bucket()))}</b></span></div>${tag(lot)}
-      <button class="mkBuyBtn"></button><button class="mkStar">${watched(n.g)?"⭐ Охота включена":"☆ Охотиться на «"+gifts[n.g][1]+"»"}</button></div>`;
+      <div class="mkRows"><span>Цена бота<b>${rub(lot.price)}</b></span><span>Рынок<b>${rub(value(n))}</b></span><span>Скупят сразу<b>≈ ${rub(offer(n,bucket()))}</b></span></div>${tag(lot)}${spark(n)}
+      <button class="mkBuyBtn"></button><button class="mkTalk"></button><button class="mkStar">${watched(n.g)?"⭐ Охота включена":"☆ Охотиться на «"+gifts[n.g][1]+"»"}</button></div>`;
     view.el.querySelector(".mkX").onclick=closeView;
+    spinBind(view.el);
+    const tk=view.el.querySelector(".mkTalk"),no=blocked(lot.bot);
+    tk.textContent=no?"🚫 Продавец тебя заблокировал":"💬 Написать продавцу: торг или обман";tk.disabled=no||soldMap().includes(lot.id);tk.onclick=()=>talk(lot,b,roll);
     setBtn(view.el.querySelector(".mkBuyBtn"),lot,b,roll);
     view.el.querySelector(".mkStar").onclick=()=>{s.mkW={...s.mkW,[n.g]:!watched(n.g)};save();paintView();redraw()};
     view.el.onclick=e=>{if(e.target===el0)closeView()};
@@ -6046,7 +6094,7 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
     if(!mine.length){q(".mkMine").innerHTML='<div class="mkWait" style="grid-column:1/-1">Продавать пока нечего. Поймай что-нибудь дешёвое во вкладке «Купить».</div>';return}
     q(".mkMine").replaceChildren(...mine.map((n,i)=>{
       const o=offer(n,b),id="s"+i+":"+n.g+":"+n.num;
-      const d=el("div",`mkLot r${tierOf(n)}`,`<div class="mkArt" style="${backOf(n)}">${artOf(n)}</div><b>${gifts[n.g][1]} #${n.num}</b><small>${rarName(n)}</small><div class="mkPrice">${rub(o)}</div><span class="mkTag bad">${Math.round(o/value(n)*100)}% рынка</span><button></button>`);
+      const d=el("div",`mkLot r${tierOf(n)}`,`<div class="mkArt" style="${backOf(n)}">${artOf(n)}</div><b>${gifts[n.g][1]} #${n.num}</b><small>${rarName(n)}</small><div class="mkPrice">${rub(o)}</div><span class="mkTag bad">${Math.round(o/value(n)*100)}% рынка</span>${chgTag(n)}<button></button>`);
       d.style.animation="none";
       const btn=d.querySelector("button");btn.textContent=armed===id?"Точно?":"Продать";btn.disabled=busy;btn.classList.toggle("sure",armed===id);
       btn.onclick=()=>{
@@ -6078,7 +6126,7 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
       q(".mkEmpty").innerHTML=list.length?"":`<div class="mkWait">${filter===4?"Здесь появятся подарки, на которые ты охотишься. Нажми на картинку лота и включи охоту.":"Сейчас таких лотов нет. Загляни на следующий прилавок."}</div>`;
       q(".mkBuy .mkGrid").replaceChildren(...list.map((lot,i)=>{
         const [face,name]=BOTS[lot.bot],gone=sold.includes(lot.id),deal=lot.price<value(lot.n);
-        const d=el("div",`mkLot r${tierOf(lot.n)}${lot.mode===2?" jack":deal?" deal":""}${gone?" sold":""}`,`<span class="edRib">${edition(lot.n.g)}</span>${watched(lot.n.g)?'<i class="mkFav">⭐</i>':""}<div class="mkArt" style="${backOf(lot.n)}">${artOf(lot.n)}</div><b>${gifts[lot.n.g][1]} #${lot.n.num}</b><small>${lot.mode===2?"💥 ДЖЕКПОТ":rarName(lot.n)}</small><small>${face} ${name.split(" ").pop()}</small><div class="mkPrice">${rub(lot.price)}</div>${tag(lot)}<button></button>${gone?'<span class="mkStamp">КУПЛЕНО</span>':""}`);
+        const d=el("div",`mkLot r${tierOf(lot.n)}${lot.mode===2?" jack":deal?" deal":""}${gone?" sold":""}`,`<span class="edRib">${edition(lot.n.g)}</span>${watched(lot.n.g)?'<i class="mkFav">⭐</i>':""}${chgTag(lot.n)}<div class="mkArt" style="${backOf(lot.n)}">${artOf(lot.n)}</div><b>${gifts[lot.n.g][1]} #${lot.n.num}</b><small>${lot.mode===2?"💥 ДЖЕКПОТ":rarName(lot.n)}</small><small>${face} ${name.split(" ").pop()}</small><div class="mkPrice">${rub(lot.price)}</div>${tag(lot)}<button></button>${gone?'<span class="mkStamp">КУПЛЕНО</span>':""}`);
         d.style.animationDelay=fresh?i*.04+"s":"0s";if(!fresh&&lot.mode!==2)d.style.animation="none";
         setBtn(d.querySelector("button"),lot,b,roll);d.querySelector(".mkArt").onclick=()=>{if(!gone)openView(lot,b,roll)};
         return d;
@@ -6114,14 +6162,14 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
   function add(i,t,me){
     const c=chat(i);c.msgs=[...c.msgs,{t,me:!!me,at:Date.now()}].slice(-30);
     if(!me&&openBot!==i)c.unread++;
-    save();paintRoom();paintList();
+    save();paintRoom();paintList();if(!me)notify(i,t);
   }
   // бот «печатает», потом отвечает
   function reply(i,texts){
     pending[i]=(pending[i]||0)+1;paintRoom();
     setTimeout(()=>{pending[i]--;[].concat(texts).forEach(t=>add(i,t));sfx("tick")},600+Math.random()*900);
   }
-  function deal(i){const c=chat(i),d=c.deal;if(d&&(Date.now()>d.until||(d.kind==="sell"&&!mineOf(d)))){c.deal=null}return c.deal}
+  function deal(i){const c=chat(i),d=c.deal;if(d&&(Date.now()>d.until||(d.kind==="sell"&&!mineOf(d))||(d.lot&&lotGone(d.lot)))){c.deal=null}return c.deal}
   const busyBot=i=>chat(i).done===bucket();
   function offerGift(i){
     const c=chat(i);if(deal(i))return `У нас уже идёт торг: «${nameOf(c.deal.n)}», ${c.deal.kind==="buy"?"прошу":"даю"} ${rub(c.deal.ask)}. Называй свою цену.`;
@@ -6143,7 +6191,7 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
     const c=chat(i),d=c.deal;if(!d||busy)return;
     if(d.kind==="buy"){
       if((s.rub||0)<p){reply(i,`У тебя не хватает: нужно ${rub(p)}, а есть ${rub(s.rub||0)}.`);return}
-      s.rub-=p;cashback(p);s.nfts=[{...d.n},...s.nfts];
+      s.rub-=p;cashback(p);s.nfts=[{...d.n},...s.nfts];markSold(d);
       if(p<value(d.n)){s.mkDeals=(s.mkDeals||0)+1;s.mkSaved=(s.mkSaved||0)+value(d.n)-p}
     }else{
       const n=mineOf(d);if(!n){c.deal=null;reply(i,"А подарка-то уже нет. Сделка отменяется.");return}
@@ -6165,6 +6213,10 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
   function say(i,text){
     const t=text.trim().slice(0,200);if(!t)return;add(i,t,true);
     const l=t.toLowerCase().replace(/ё/g,"е"),b=CH[i],has=re=>re.test(l);
+    if(blocked(i))return reply(i,"🚫 С тобой я не разговариваю.");
+    if(has(/задани|загадк|работ/))return ask(i,"task");
+    if(has(/сыгра|камень|игра/))return ask(i,"rps");
+    if(!PEOPLE[i].trade&&has(/\d|прода|купи|товар|дешевле|добавь|скидк/))return reply(i,"Я не торгую 🙂");
     const m=l.match(/(\d[\d\s]*(?:[.,]\d+)?)\s*(к(?![а-я])|тыс|млн)?/);
     if(m){const p=Math.round(parseFloat(m[1].replace(/\s/g,"").replace(",","."))*(m[2]==="млн"?1e6:m[2]?1000:1));if(p>0)return haggle(i,p)}
     if(has(/дурак|туп|лох|идиот|козел|урод|долб|жулик|обман|пошел|бля|сук|хер|хуй|пизд|еба/)){const d=deal(i);if(d&&d.kind==="buy")d.ask=price10(d.ask*1.08);if(d&&d.kind==="sell")d.ask=price10(d.ask*.93);return reply(i,d?[b.rude,`Теперь ${rub(d.ask)}.`]:b.rude)}
@@ -6184,17 +6236,280 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
     if(has(/пока|до свид|бай/))return reply(i,b.bye);
     reply(i,pick(b.idk));
   }
+  // ---- новые люди, задания, уведомления ----
+  const PEOPLE=BOTS.map((b,i)=>({face:b[0],name:b[1],color:["#e0a100","#c2577a","#3a3a46","#2f7df6","#7b4bd1"][i],trade:true,kinds:["trade"]}));
+  const man=(face,name,color,kinds,o)=>{
+    PEOPLE.push({face,name,color,kinds,trade:kinds.includes("trade")});
+    CH.push({hi:["Привет!","Хей 👋"],how:"Нормально, а у тебя?",who:`Это ${name}.`,joke:"Колобок повесился. Всё, больше не знаю.",tip:"Не трать всё сразу.",rude:"Ну и общайся так сам с собой.",bye:"Пока!",thx:"Да не за что 🙂",idk:["Ага, понятно.","Да ладно?","Интересно 🤔","Напиши «задание» или «сыграем»."],low:["Маловато.","Нет, так не пойдёт."],no:"Всё, потом.",yes:"Договорились!",sell:1.3,soft:.04,...o});
+  };
+  man("👩","Мама","#e85d9e",["money","care"],{hi:["Ты поел? 🍲","Привет, сынок… или дочка, ты же знаешь, я всех так 🙂"],how:"Хорошо, только ты редко пишешь.",tip:"Шапку надень. И отложи немного на вклад.",who:"Это мама. Номер не сохранил?"});
+  man("😎","Димон","#1fa85a",["rps","loan"],{hi:["Здарова! Го сыграем?","Бро, ты тут?"],how:"Да норм, на чиле.",who:"Димон, твой кореш."});
+  man("🧔","Шеф","#8d6e63",["task"],{hi:["Есть срочное дело.","Ты где? Работа горит!"],how:"Отчёты. Одни отчёты.",who:"Твой шеф. Плачу за быстрые задачи.",thx:"Спасибо в отчёт не вставишь."});
+  man("👩‍🎤","Лера","#d6336c",["task","care"],{hi:["Приветик! Отгадаешь загадку?","Скучно… давай поиграем ✨"],how:"Супер! Слушаю музыку."});
+  man("🧢","Блогер Стас","#ff6a00",["money","rps"],{hi:["ВСЕМ ПРИВЕТ! Розыгрыш! 🎉","Подписчик года, это ты!"],how:"Снимаю, монтирую, не сплю.",who:"Стас, миллион подписчиков (почти)."});
+  man("👨‍🔧","Дядя Вова","#546e7a",["loan","money"],{hi:["Племяш, есть разговор.","Здорово! Как сам?"],how:"Машина опять не заводится.",who:"Дядя Вова. На рыбалке вместе были!"});
+  man("🧑‍🚀","Тимур","#0097a7",["task","trade"],{hi:["Салют! Есть подарок и задачка.","Привет, ты по NFT?"],sell:1.25,soft:.05});
+  man("👱‍♀️","Алиса","#7e57c2",["trade","task"],{hi:["Привет! Продаю коллекцию 💎","Хочешь редкий подарок?"],sell:1.2,soft:.06});
+  man("🤵","Марк","#37474f",["trade","loan"],{hi:["Добрый вечер. Есть предложение.","Инвестиции интересуют?"],sell:1.35,soft:.03});
+  man("👸","Соня","#ec407a",["rps","care"],{hi:["Привет 😊 Сыграем в камень-ножницы?","Я тут! Скучал?"],how:"Отлично, раз ты написал!"});
+  man("🕵️","Неизвестный","#212121",["money","task"],{hi:["Тсс… никому ни слова.","Ты меня не знаешь."],how:"Не твоё дело.",who:"Меньше знаешь, крепче спишь."});
+  man("🏦","Корона Банк","#b8860b",["money"],{hi:["Уважаемый клиент, для вас подарок.","Корона Банк: новости по вашей карте."],how:"Все системы работают.",who:"Корона Банк, игровая поддержка.",joke:"Мы не шутим. Мы начисляем.",idk:["Ваш вопрос очень важен для нас.","Оператор занят подсчётом монет."]});
+  const ACT_MS=300000;
+  const actOf=i=>{const c=chat(i);if(c.act&&Date.now()>c.act.until)c.act=null;return c.act};
+  function riddle(){
+    if(Math.random()<.6){
+      const a=6+rnd(20),b=3+rnd(9),ans=a*b;
+      return {q:`Сколько будет ${a} × ${b}?`,ans:String(ans),opts:[ans,ans+b,ans-a].map(String)};
+    }
+    const L=[["Что можно увидеть с закрытыми глазами?","Сон",["Свет","Стену"]],["Чем больше из неё берёшь, тем она больше","Яма",["Сумка","Река"]],["Висит груша, нельзя скушать","Лампочка",["Груша","Колокол"]],["Сколько месяцев в году имеют 28 дней?","Все",["Один","Два"]],["Зимой и летом одним цветом","Ёлка",["Снег","Трава"]]];
+    const [q,ans,w]=L[rnd(L.length)];return {q,ans,opts:[ans,...w]};
+  }
+  // подбирает предложение от человека; возвращает текст сообщения
+  function makeAct(i,kind){
+    const c=chat(i),until=Date.now()+ACT_MS;
+    if(Date.now()<(c.actAt||0))return null;
+    if(kind==="money"){
+      if(Date.now()<(s.chatGift||0))return null;
+      s.chatGift=Date.now()+480000;c.actAt=Date.now()+600000;
+      c.act={k:"money",sum:(3+rnd(13))*100,until};
+      return `Лови ${rub(c.act.sum)} 🎁 Забери, пока не передумали!`;
+    }
+    if(kind==="loan"){
+      if(c.loan||(s.rub||0)<500)return null;
+      c.actAt=Date.now()+420000;c.act={k:"loan",sum:Math.min((5+rnd(46))*100,Math.floor(s.rub/100)*100),until};
+      return `Выручи, займи ${rub(c.act.sum)} 🙏 Верну с процентами… надеюсь.`;
+    }
+    if(kind==="task"){
+      const r=riddle();c.actAt=Date.now()+150000;r.opts.sort(()=>Math.random()-.5);
+      c.act={k:"task",...r,pay:(2+rnd(7))*100,until};
+      return `Задание: ${r.q}${r.q.endsWith("?")?"":"."} За правильный ответ дам ${rub(c.act.pay)}.`;
+    }
+    if(kind==="rps"){
+      if((s.rub||0)<200)return null;
+      c.actAt=Date.now()+90000;c.act={k:"rps",bet:Math.min((2+rnd(9))*100,Math.floor(s.rub/100)*100),until};
+      return `Камень-ножницы-бумага на ${rub(c.act.bet)}? Выбирай!`;
+    }
+    return null;
+  }
+  function doAct(i,v){
+    const c=chat(i),a=actOf(i);if(!a||busy)return;
+    if(a.k==="debt")return debtAct(i,v);
+    if(a.k==="money"){c.act=null;s.rub=(s.rub||0)+a.sum;sfx("coin");boom(120);save();show();add(i,"Забираю, спасибо!",true);reply(i,"На здоровье 🙂")}
+    else if(a.k==="loan"){
+      if(!v){c.act=null;add(i,"Сейчас не могу.",true);return reply(i,"Эх… ладно.")}
+      if((s.rub||0)<a.sum)return reply(i,"У тебя самого не хватает 😅");
+      c.act=null;s.rub-=a.sum;c.loan={sum:a.sum,get:Math.round(a.sum*1.25),at:Date.now()+120000+rnd(180000),ok:Math.random()<.82};
+      save();show();add(i,`Держи ${rub(a.sum)}.`,true);reply(i,"Спасибо! Выручил. Скоро верну.");
+    }
+    else if(a.k==="task"){
+      c.act=null;add(i,v,true);
+      if(v===a.ans){s.rub=(s.rub||0)+a.pay;sfx("coin");boom(120);show();reply(i,`Верно! Перевёл ${rub(a.pay)} ✅`)}else reply(i,`Не-а. Правильный ответ: ${a.ans}.`);
+      save();
+    }
+    else if(a.k==="rps"){
+      const H=["✊","✋","✌️"],me=H.indexOf(v),bot=rnd(3);if((s.rub||0)<a.bet)return reply(i,"Денег не хватает на ставку.");
+      add(i,v,true);
+      if(me===bot)return reply(i,[H[bot],"Ничья! Ещё раз."]);
+      const win=(me-bot+3)%3===1;c.act=null;s.rub+=win?a.bet:-a.bet;sfx(win?"coin":"tick");if(win)boom(150);save();show();
+      reply(i,[H[bot],win?`Ты выиграл ${rub(a.bet)} 🔥`:`Моя взяла! С тебя ${rub(a.bet)} 😏`]);
+    }
+  }
+  function loans(){
+    for(const k in s.chat||{}){
+      const c=s.chat[k];if(!c.loan||Date.now()<c.loan.at)continue;
+      const l=c.loan;c.loan=null;
+      if(l.ok){s.rub=(s.rub||0)+l.get;show();add(+k,`Возвращаю долг с процентами: ${rub(l.get)} 💸`)}
+      else add(+k,"Слушай… с долгом не получится. Прости 😬");
+    }
+  }
+  function ask(i,kind){
+    if(actOf(i))return reply(i,"Сначала ответь на то, что выше 👆");
+    const t=PEOPLE[i].kinds.includes(kind)?makeAct(i,kind):null;
+    reply(i,t||(kind==="rps"?"Сейчас не играю.":"Пока ничего нет, напиши позже."));
+  }
+  function erase(i){
+    const c=chat(i);c.msgs=[];c.unread=0;c.deal=null;c.act=null;
+    document.querySelector(`.ntf[data-i="${i}"]`)?.remove();save();listKey="";if(openBot===i)closeRoom();paintList();
+  }
+  // всплывающее уведомление
+  function notify(i,text){
+    if(document.hidden||openBot===i)return;
+    let st=$("ntfStack");if(!st){st=el("div","");st.id="ntfStack";st.setAttribute("aria-live","polite");document.body.append(st)}
+    st.querySelector(`[data-i="${i}"]`)?.remove();
+    const p=PEOPLE[i],n=el("button","ntf",`<i style="background:${p.color}">${p.face}</i><div><b></b><small></small></div><em>сейчас</em>`);
+    n.dataset.i=i;n.querySelector("b").textContent=p.name;n.querySelector("small").textContent=text;
+    let y=0;n.ontouchstart=e=>y=e.touches[0].clientY;
+    n.ontouchend=e=>{if(y-e.changedTouches[0].clientY>25){e.preventDefault();n.remove()}};
+    n.onclick=()=>{n.remove();openPhone("chats");openRoom(i)};
+    st.prepend(n);while(st.children.length>2)st.lastChild.remove();
+    sfx("coin");navigator.vibrate?.([30,40,30]);setTimeout(()=>n.classList.add("out"),5200);setTimeout(()=>n.remove(),5600);
+  }
+  // люди пишут первыми
+  function ping(){
+    if(document.hidden||busy)return;
+    const free=PEOPLE.map((_,i)=>i).filter(i=>openBot!==i&&!deal(i)&&!actOf(i)&&!blocked(i)&&!chat(i).debt&&chat(i).unread<2);
+    if(!free.length)return;
+    const fresh=free.filter(i=>!chat(i).msgs.length),pool=fresh.length&&Math.random()<.6?fresh:free,i=pick(pool),p=PEOPLE[i];
+    const kind=pick(p.kinds);let text=null;
+    if(kind==="trade"&&!busyBot(i))text=Math.random()<.65||!s.nfts.some(n=>!n.rent&&!n.black)?offerGift(i):askGift(i);
+    else if(kind!=="care")text=makeAct(i,kind);
+    add(i,text||pick([...CH[i].hi,CH[i].joke,CH[i].tip]));
+  }
+  function paintChats(){
+    const box=phone?.querySelector(".phChats");if(!box)return;
+    const ids=PEOPLE.map((_,i)=>i).filter(i=>chat(i).msgs.length).sort((a,b)=>chat(b).msgs.at(-1).at-chat(a).msgs.at(-1).at);
+    const key=JSON.stringify(ids.map(i=>[i,chat(i).msgs.at(-1).at,chat(i).unread]));if(key===listKey&&box.firstChild)return;listKey=key;
+    if(!ids.length){box.innerHTML='<div class="chEmpty"><i>💬</i><b>Пока никто не писал</b><small>Подожди немного: тебе напишут, и чат появится здесь.</small></div>';return}
+    box.replaceChildren(...ids.map(i=>{
+      const p=PEOPLE[i],c=chat(i),last=c.msgs.at(-1),row=el("div","chItem");
+      const b=el("button","chRow",`<i style="background:${p.color}">${p.face}</i><div><b>${p.name}</b><small></small></div>${c.unread?`<u>${c.unread}</u>`:""}`);
+      b.querySelector("small").textContent=(last.me?"Ты: ":"")+last.t;b.onclick=()=>openRoom(i);
+      const d=el("button","chDel","🗑");d.setAttribute("aria-label","Удалить чат");
+      let sure=false;d.onclick=()=>{if(!sure){sure=true;d.textContent="Да?";d.classList.add("sure");setTimeout(()=>{sure=false;d.textContent="🗑";d.classList.remove("sure")},2500);return}erase(i)};
+      row.append(b,d);return row;
+    }),el("small","chNote",`Контактов написало: ${ids.length} из ${PEOPLE.length}`));
+  }
+  function actCard(box,i,a){
+    const H={money:["🎁","Подарок",rub(a.sum||0)],loan:["🤝","Просит в долг",rub(a.sum||0)],task:["🧠","Задание · "+rub(a.pay||0),a.q],rps:["✊","Игра на деньги",rub(a.bet||0)],debt:["💰","Ты должен",rub(a.sum||0)]}[a.k];
+    box.innerHTML=`<div class="actCard"><i>${H[0]}</i><div><small></small><b></b></div><div class="actBtns"></div></div>`;
+    box.querySelector("small").textContent=H[1];box.querySelector("b").textContent=H[2];
+    const opts=a.k==="debt"?[["Вернуть","pay"],["Соврать: «уже перевёл»","lie"]]:a.k==="money"?[["Забрать",1]]:a.k==="loan"?[["Дать в долг",1],["Отказать",0]]:a.k==="task"?a.opts.map(o=>[o,o]):["✊","✋","✌️"].map(o=>[o,o]);
+    box.querySelector(".actBtns").replaceChildren(...opts.map(([t,v])=>{const b=el("button","");b.textContent=t;b.onclick=()=>{doAct(i,v);paintRoom(true)};return b}));
+  }
+  // ---- обман (игровой, только с ботами) ----
+  const trust=()=>Math.min(100,(s.trust??100)+Math.floor((Date.now()-(s.trustAt||Date.now()))/60000));
+  const setTrust=v=>{s.trust=Math.max(0,Math.min(100,v));s.trustAt=Date.now()};
+  const blocked=i=>(chat(i).block||0)>Date.now();
+  const lucky=p=>Math.random()<p*(.5+trust()/200);
+  const fineOf=p=>Math.round(p*.5);
+  function caught(i,fine,text){
+    const c=chat(i);fine=Math.min(fine,Math.max(0,Math.floor(s.rub||0)));
+    s.rub-=fine;setTrust(trust()-20);c.block=Date.now()+300000;c.deal=null;c.act=null;
+    sfx("tick");navigator.vibrate?.([80,60,80]);save();show();
+    reply(i,[text,`🚫 Штраф ${rub(fine)}. Ты в блоке на 5 минут.`]);
+  }
+  function fooled(i){const c=chat(i);c.scamAt=Date.now()+180000;s.scams=(s.scams||0)+1;setTrust(trust()-5);sfx("coin");boom(180);save();show()}
+  function scamList(i){
+    const d=deal(i),c=chat(i),list=[];
+    if(d){
+      list.push(["bluff",d.kind==="buy"?"🗣️ «Другие продают дешевле»":"🗣️ «Другие дают больше»","шанс 55% · сорвётся торг"]);
+      if(d.kind==="buy")list.push(["check","🧾 Фальшивый чек",`подарок бесплатно · 30% · штраф ${rub(fineOf(d.ask))}`]);
+      else list.push(["dummy","📦 Отдать пустышку",`деньги и подарок твои · 30% · штраф ${rub(fineOf(d.ask))}`]);
+    }else{
+      if(!c.debt)list.push(["borrow","🥺 Выпросить в долг","потом можно не вернуть"]);
+      list.push(["pity","😢 «Меня обокрали, помоги»","шанс 40% · небольшая сумма"]);
+    }
+    return list;
+  }
+  function scam(i,k){
+    const c=chat(i),d=deal(i);if(busy)return;
+    if(blocked(i))return reply(i,"🚫 С тобой я не разговариваю.");
+    if(Date.now()<(c.scamAt||0))return reply(i,"Что-то ты подозрительный… Попробуй позже.");
+    if(k==="bluff"){
+      if(!d||d.bluffed)return reply(i,"Ты это уже говорил. Не верю.");
+      add(i,d.kind==="buy"?"Мне такой же предлагают дешевле!":"Мне за него уже дают больше!",true);d.bluffed=1;
+      if(lucky(.55)){d.ask=price10(d.ask*(d.kind==="buy"?.85:1.18));d.lim=d.kind==="buy"?Math.min(d.lim,d.ask):Math.max(d.lim,d.ask);setTrust(trust()-3);save();reply(i,`Ладно, ладно! Тогда ${rub(d.ask)}.`)}
+      else{c.deal=null;c.done=bucket();save();reply(i,"Ну и иди к ним! Торг окончен.")}
+    }else if(k==="check"||k==="dummy"){
+      if(!d||d.kind!==(k==="check"?"buy":"sell"))return;
+      const fine=fineOf(d.ask),n=k==="dummy"?mineOf(d):d.n;
+      if(!n)return reply(i,"А подарка-то уже нет.");
+      if((s.rub||0)<fine)return reply(i,`Сначала покажи, что на счету есть хотя бы ${rub(fine)}.`);
+      add(i,k==="check"?"Всё, перевёл! Лови чек 🧾":"Отправил подарок, проверяй 📦",true);
+      if(!lucky(.3))return caught(i,fine,k==="check"?"Это же нарисованный чек! 😡":"Коробка пустая! 😡");
+      c.deal=null;fooled(i);
+      if(k==="check"){s.nfts=[{...d.n},...s.nfts];markSold(d);save();show();reply(i,["Вижу, отправляю подарок 🎁",`✅ «${nameOf(d.n)}» у тебя.`])}
+      else{s.rub=(s.rub||0)+d.ask;save();show();reply(i,["Пришло! Спасибо.",`✅ Перевёл ${rub(d.ask)}.`])}
+    }else if(k==="borrow"){
+      const sum=(5+rnd(26))*100;
+      if((s.rub||0)<sum*2)return reply(i,`Дам в долг, только если у тебя есть хотя бы ${rub(sum*2)}. А то не вернёшь.`);
+      add(i,"Выручи, займи денег! Очень надо 🙏",true);
+      if(!lucky(.7)){c.scamAt=Date.now()+90000;return reply(i,"Нет, сам на мели.")}
+      c.debt={sum,at:Date.now()+90000};s.rub+=sum;sfx("coin");save();show();reply(i,`Держи ${rub(sum)}. Только верни!`);
+    }else if(k==="pity"){
+      add(i,"У меня всё украли, помоги хоть чем-нибудь 😢",true);
+      if(lucky(.4)){const sum=(2+rnd(7))*100;fooled(i);s.rub=(s.rub||0)+sum;save();show();reply(i,`Ой, бедняга! Держи ${rub(sum)}.`)}
+      else{c.scamAt=Date.now()+180000;setTrust(trust()-8);save();reply(i,"Ага, в прошлый раз тоже «обокрали». Не верю.")}
+    }
+  }
+  function debtAct(i,v){
+    const c=chat(i),l=c.debt;if(!l){c.act=null;return}
+    if(v==="pay"){
+      if((s.rub||0)<l.sum)return reply(i,"Не хватает? Ну ищи!");
+      c.act=null;c.debt=null;s.rub-=l.sum;setTrust(trust()+8);save();show();add(i,`Возвращаю ${rub(l.sum)}.`,true);reply(i,"Вот это по-честному 🤝");
+    }else{
+      c.act=null;c.debt=null;add(i,"Я же уже всё перевёл, проверь!",true);
+      if(lucky(.4)){fooled(i);reply(i,"Правда? Наверное, банк тормозит… Ладно.")}
+      else caught(i,l.sum*2,"Ничего ты не переводил! 😡");
+    }
+  }
+  function debts(){
+    for(const k in s.chat||{}){
+      const c=s.chat[k],l=c.debt;if(!l||Date.now()<l.at||busy)continue;
+      if(l.due&&Date.now()>l.due){c.debt=null;caught(+k,l.sum*2,"Решил промолчать? Забираю сам!");continue}
+      if(c.act?.k==="debt")continue;
+      const first=!l.due;if(first)l.due=Date.now()+300000;
+      c.act={k:"debt",sum:l.sum,until:l.due+1000};
+      if(first)add(+k,`Эй, где мои ${rub(l.sum)}? Жду 5 минут.`);else save();
+    }
+  }
+  function scamPanel(i){
+    const box=room.querySelector(".scPanel");
+    if(!box.hidden){box.hidden=true;return}
+    box.hidden=false;
+    box.replaceChildren(...scamList(i).map(([k,t,h])=>{const b=el("button","",`<b></b><small></small>`);b.querySelector("b").textContent=t;b.querySelector("small").textContent=h;b.onclick=()=>{box.hidden=true;scam(i,k);paintRoom(true)};return b}));
+  }
+  // ---- рост цен, 3D-осмотр, разговор с продавцом ----
+  const chg=n=>Math.round((trendK(n)/trendK(n,bucket()-1)-1)*100);
+  const chgTag=n=>{const c=chg(n);return `<span class="trd ${c>0?"up":c<0?"dn":""}">${c>0?"📈 +":c<0?"📉 ":"➖ "}${c}%</span>`};
+  function spark(n){
+    const b=bucket(),v=Array.from({length:24},(_,i)=>trendK(n,b-23+i)),lo=Math.min(...v),hi=Math.max(...v),d=hi-lo||1;
+    const pts=v.map((x,i)=>`${(i/23*200).toFixed(1)},${(40-(x-lo)/d*34).toFixed(1)}`).join(" "),total=Math.round((v[23]/v[0]-1)*100),col=total>=0?"#5dffa0":"#ff6b7d";
+    return `<div class="spk"><small>Цена за 2 часа <b style="color:${col}">${total>=0?"+":""}${total}%</b> · за 5 мин ${chgTag(n)}</small><svg viewBox="0 0 200 44" preserveAspectRatio="none"><polygon points="0,44 ${pts} 200,44" fill="${col}22"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>`;
+  }
+  const spin={rx:6,ry:-22,v:.35,drag:null};
+  const stage=n=>`<div class="v3d" aria-label="Крути пальцем"><div class="v3dcard">${[2,4,6,8,10,12].map(z=>`<i class="v3dedge" style="transform:translateZ(-${z}px)"></i>`).join("")}<i class="v3dface" style="${backOf(n)};border-radius:22px"></i><div class="v3dart mkArt">${artOf(n)}</div><i class="v3dglare"></i><div class="v3dface v3dback"><b>♛</b><strong>${gifts[n.g][1]}</strong><span>#${n.num}</span><small>${rarName(n)}<br>${edition(n.g)}</small></div></div></div><small class="v3dtip">↔ крути пальцем</small>`;
+  function spinBind(root){
+    const st=root.querySelector(".v3d"),cd=st.querySelector(".v3dcard"),gl=st.querySelector(".v3dglare");
+    const put=()=>{cd.style.transform=`rotateX(${spin.rx}deg) rotateY(${spin.ry}deg)`;gl.style.backgroundPosition=`${50+spin.ry%360/2}% 0`};
+    st.onpointerdown=e=>{spin.drag=[e.clientX,e.clientY];spin.v=0;st.setPointerCapture?.(e.pointerId)};
+    st.onpointermove=e=>{if(!spin.drag)return;const dx=e.clientX-spin.drag[0],dy=e.clientY-spin.drag[1];spin.drag=[e.clientX,e.clientY];spin.v=dx*.6;spin.ry+=dx*.6;spin.rx=Math.max(-40,Math.min(40,spin.rx-dy*.4));put()};
+    st.onpointerup=st.onpointercancel=()=>{spin.drag=null};
+    put();
+    const tick=()=>{
+      if(!st.isConnected)return;
+      if(!spin.drag){spin.ry+=spin.v;spin.v+=((s.lite?0:.35*(spin.v<0?-1:1))-spin.v)*.04;spin.rx+=(6-spin.rx)*.03;put()}
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  const lotGone=l=>l.b!==bucket()||(!l.hot&&l.roll!==rollNow())||soldMap().includes(l.id);
+  function markSold(d){if(d?.lot&&!lotGone(d.lot)){s.mk={b:d.lot.b,r:rollNow(),sold:[...soldMap(),d.lot.id]};save();redraw()}}
+  function talk(lot,b,roll){
+    const i=lot.bot,c=chat(i);
+    if(blocked(i)||!alive(lot,b,roll))return;
+    closeView();openPhone("chats");openRoom(i);
+    const same=c.deal?.lot&&c.deal.lot.id===lot.id&&c.deal.lot.b===b&&c.deal.lot.roll===roll;
+    add(i,`Привет! Я насчёт «${nameOf(lot.n)}» за ${rub(lot.price)}.`,true);
+    if(same)return reply(i,`Мы же уже говорим о нём. Сейчас прошу ${rub(c.deal.ask)}.`);
+    if(c.talked===b+":"+lot.id)return reply(i,"Мы про него уже говорили. По этому лоту всё.");
+    c.talked=b+":"+lot.id;
+    c.deal={kind:"buy",n:{...lot.n},ask:lot.price,lim:price10(lot.price*(rnd1(.8,.93)-CH[i].soft)),left:4,until:(b+1)*PERIOD,lot:{id:lot.id,b,roll,hot:!!lot.at}};
+    save();paintRoom();reply(i,[pick(CH[i].hi),`Да, ещё продаётся. Прошу ${rub(lot.price)}. Твоя цена?`]);
+  }
   // окно переписки
   function closeRoom(){room?.remove();room=null;openBot=-1;paintList()}
   function openRoom(i){
-    closeRoom();openBot=i;const c=chat(i),[face,name]=BOTS[i];c.unread=0;
+    closeRoom();openBot=i;document.querySelector(`.ntf[data-i="${i}"]`)?.remove();const c=chat(i),{face,name,trade,kinds}=PEOPLE[i];c.unread=0;
     if(!c.msgs.length)c.msgs=[{t:pick(CH[i].hi),me:false,at:Date.now()}];save();
-    room=el("div","chRoom",`<div class="chHead"><button class="chBack" aria-label="Назад">←</button><i>${face}</i><div><b>${name}</b><small></small></div><em></em></div><div class="chMsgs"></div><div class="chDeal"></div>
-      <div class="chChips">${["Что продаёшь?","Купи мой подарок","Дешевле!","Добавь!","Как дела?","Расскажи шутку","Дай совет"].map(x=>`<button>${x}</button>`).join("")}</div>
+    room=el("div","chRoom",`<div class="chHead"><button class="chBack" aria-label="Назад">←</button><i>${face}</i><div><b>${name}</b><small></small></div><em></em><button class="chDel" aria-label="Удалить чат">🗑</button></div><div class="chMsgs"></div><div class="chDeal"></div>
+      <div class="scPanel" hidden></div><div class="chChips"><button class="scBtn">😈 Обмануть</button>${[...(trade?["Что продаёшь?","Купи мой подарок","Дешевле!","Добавь!"]:[]),...(kinds.includes("task")?["Есть задание?"]:[]),...(kinds.includes("rps")?["Сыграем?"]:[]),"Привет","Как дела?","Расскажи шутку","Дай совет"].map(x=>`<button>${x}</button>`).join("")}</div>
       <form class="chForm"><input maxlength="200" placeholder="Напиши или назови цену" autocomplete="off" aria-label="Сообщение"><button>➤</button></form>`);
     room.setAttribute("role","dialog");document.body.append(room);
     room.querySelector(".chBack").onclick=closeRoom;
+    const del=room.querySelector(".chDel");let sure=false;del.onclick=()=>{if(!sure){sure=true;del.textContent="Да?";del.classList.add("sure");return}erase(i)};
     room.querySelectorAll(".chChips button").forEach(b=>b.onclick=()=>say(i,b.textContent));
+    room.querySelector(".scBtn").onclick=()=>scamPanel(i);
     room.querySelector("form").onsubmit=e=>{e.preventDefault();const f=room.querySelector("input");say(i,f.value);f.value=""};
     paintRoom(true);paintList();
   }
@@ -6203,7 +6518,7 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
     if(!room)return;
     const i=openBot,c=chat(i),d=deal(i);if(fresh)msgKey=dealKey="";
     if(c.unread){c.unread=0;save()}
-    room.querySelector(".chHead small").textContent=pending[i]?"печатает…":"в сети";
+    room.querySelector(".chHead small").textContent=pending[i]?"печатает…":blocked(i)?"🚫 ты в блоке":`в сети · доверие ${trust()}%`;
     room.querySelector(".chHead em").textContent=rub(s.rub||0);
     const mk=c.msgs.length+":"+c.msgs.at(-1)?.at+":"+(pending[i]?1:0);
     if(mk!==msgKey){
@@ -6212,17 +6527,17 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
       if(pending[i])box.append(el("div","chMsg chDots","<span></span><span></span><span></span>"));
       box.scrollTop=box.scrollHeight;
     }
-    const dk=d?[d.kind,d.n.g,d.n.num,d.ask,d.left,busy,(s.rub||0)>=d.ask].join():"";
+    const act=d?null:actOf(i),dk=d?[d.kind,d.n.g,d.n.num,d.ask,d.left,busy,(s.rub||0)>=d.ask].join():act?"act"+act.k+act.until:"-";
     if(dk!==dealKey){
       dealKey=dk;const box=room.querySelector(".chDeal");
-      if(!d){box.innerHTML="";return}
+      if(!d){if(act){actCard(box,i,act);const m=room.querySelector(".chMsgs");m.scrollTop=m.scrollHeight}else box.innerHTML="";return}
       box.innerHTML=`<div class="chArt" style="${backOf(d.n)}">${artOf(d.n)}</div><div class="chInfo"><b>${gifts[d.n.g][1]} #${d.n.num}</b><small>${d.kind==="buy"?"Продаёт":"Покупает"} · рынок ${rub(value(d.n))}</small><u>${rub(d.ask)}</u></div><button></button>`;
       const b=box.querySelector("button");b.textContent=d.kind==="buy"?"Купить":"Продать";b.disabled=busy||(d.kind==="buy"&&(s.rub||0)<d.ask);
       let sure=false;b.onclick=()=>{if(!sure){sure=true;b.textContent="Точно?";return}close(i,d.ask);paintRoom(true)};
       const box2=room.querySelector(".chMsgs");box2.scrollTop=box2.scrollHeight;
     }
   }
-  const unread=()=>BOTS.reduce((t,_,i)=>t+(s.chat?.[i]?.unread||0),0);
+  const unread=()=>PEOPLE.reduce((t,_,i)=>t+(s.chat?.[i]?.unread||0),0);
   // ---- телефон в профиле ----
   let phone,screen="home",phKey="";
   const WALL=["linear-gradient(160deg,#3b2a7a,#8f2f6b 55%,#e0793a)","linear-gradient(160deg,#0f2b46,#12766e 60%,#8be0a4)","linear-gradient(160deg,#08080a,#2c2c34 55%,#77777f)","linear-gradient(160deg,#3a0d12,#a3122f 55%,#f4a259)"];
@@ -6263,39 +6578,19 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
     }
     if(screen==="chats")paintChats();
   }
-  function paintChats(){
-    const box=phone?.querySelector(".phChats");if(!box)return;
-    const key=JSON.stringify(BOTS.map((_,i)=>{const c=chat(i);return [c.msgs.at(-1)?.at,c.unread]}));if(key===listKey&&box.firstChild)return;listKey=key;
-    box.replaceChildren(...BOTS.map((x,i)=>i).sort((a,b)=>(chat(b).msgs.at(-1)?.at||0)-(chat(a).msgs.at(-1)?.at||0)).map(i=>{
-      const [face,name]=BOTS[i],c=chat(i),last=c.msgs.at(-1),b=el("button","chRow",`<i>${face}</i><div><b>${name}</b><small></small></div>${c.unread?`<u>${c.unread}</u>`:""}`);
-      b.querySelector("small").textContent=last?(last.me?"Ты: ":"")+last.t:CH[i].who;b.onclick=()=>openRoom(i);return b;
-    }),el("small","chNote","Напиши цену (5000 или 5к), и начнётся торг."));
-  }
   const phCard=el("button","phCard",`<span class="phMini"><i></i><b></b></span><span class="phText"><b>Мой телефон</b><small></small></span><u hidden></u>`);
-  window.phApi={unread,open:openPhone,WALL,time:hhmm};
+  window.phApi={unread,open:openPhone,WALL,time:hhmm,
+    notes:()=>PEOPLE.map((p,i)=>({i,p,c:chat(i)})).filter(x=>x.c.unread&&x.c.msgs.length).sort((a,b)=>b.c.msgs.at(-1).at-a.c.msgs.at(-1).at).map(x=>({i:x.i,face:x.p.face,name:x.p.name,color:x.p.color,text:x.c.msgs.at(-1).t})),
+    chat:i=>{openPhone("chats");openRoom(i)}};
   function paintList(){
-    const n=unread(),last=BOTS.map((x,i)=>[x,chat(i).msgs.at(-1)]).filter(x=>x[1]&&!x[1].me).sort((a,b)=>b[1].at-a[1].at)[0];
+    const n=unread(),last=PEOPLE.map((x,i)=>[x,chat(i).msgs.at(-1)]).filter(x=>x[1]&&!x[1].me).sort((a,b)=>b[1].at-a[1].at)[0];
     phCard.querySelector("u").hidden=!n;phCard.querySelector("u").textContent=n;
-    const sm=phCard.querySelector("small"),t=last?`${last[0][1]}: ${last[1].t}`:"Сообщения, банк, перевод и игры";if(sm.textContent!==t)sm.textContent=t;
+    const sm=phCard.querySelector("small"),t=last?`${last[0].name}: ${last[1].t}`:"Сообщения, банк, перевод и игры";if(sm.textContent!==t)sm.textContent=t;
     phCard.querySelector(".phMini b").textContent=hhmm();phCard.querySelector(".phMini").style.background=WALL[s.wall||0];
-    [...document.querySelectorAll("#home .hmCard")].find(c=>c.querySelector("b").textContent==="Мой персонаж")?.classList.toggle("bmLive",n>0);
     paintPhone();
   }
-  // боты пишут первыми
-  function ping(){
-    if(document.hidden||busy)return;
-    const i=Math.floor(Math.random()*BOTS.length);if(openBot===i||deal(i))return;
-    const r=Math.random(),text=busyBot(i)||r<.2?pick([...CH[i].hi,CH[i].joke,CH[i].tip]):r<.65||!s.nfts.some(n=>!n.rent&&!n.black)?offerGift(i):askGift(i);
-    add(i,text);
-    const [face,name]=BOTS[i];
-    if(openBot<0&&!$("auToast")&&$("jbGame").hidden&&!document.querySelector(".bkView,.mkView,.phView")){
-      const t=el("button","");t.id="auToast";t.textContent=`${face} ${name}: ${text.length>48?text.slice(0,48)+"…":text}`;
-      t.onclick=()=>{t.remove();openPhone("chats");openRoom(i)};
-      document.body.append(t);setTimeout(()=>t.remove(),5000);
-    }
-  }
-  let nextPing=Date.now()+25000;
-  setInterval(()=>{if(Date.now()>nextPing){nextPing=Date.now()+90000+Math.random()*90000;ping()}paintRoom();paintList()},700);
+  let nextPing=Date.now()+12000;
+  setInterval(()=>{if(Date.now()>nextPing){nextPing=Date.now()+35000+Math.random()*45000;ping()}loans();debts();paintRoom();paintList()},700);
   let told="",seen="";
   function toast(text){
     const t=el("button","",text);t.id="auToast";t.onclick=()=>{t.remove();document.querySelector('[data-tab="bazar"]').click()};
@@ -6539,7 +6834,7 @@ lite.onclick=()=>{s.lite=!s.lite;save();liteShow()};
   const act={"#card":()=>bkOpen(),"#send":()=>bkOpen(true),"#wheel":()=>$("whBtn").click(),"#day":()=>$("dayBtn").click()};
   const ready=id=>$(id)?.classList.contains("ready");
   const box=document.createElement("div");box.className="hpBody";home.prepend(box);
-  box.innerHTML=`<div class="phBar"><b class="hpTime"></b><i class="phIsland"></i><span><svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="#fff"><path d="M7.5 11 5.2 8.6a3.3 3.3 0 0 1 4.6 0zM3.4 6.7 1.9 5.2a8 8 0 0 1 11.200 0l-1.5 1.5a5.800 5.800 0 0 0-8.200 0zM.9 4.1 0 3.200a10.600 10.600 0 0 1 15 0l-.9.9a9.300 9.300 0 0 0-13.200 0z"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="#fff8"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><path d="M23 4v4c1-.3 1.600-1.100 1.600-2S24 4.3 23 4z" fill="#fff8"/></svg></span></div><div class="hpScreen"><i class="hpGlow"></i><div class="hpClock"><b></b><small></small></div><div class="hpWidgets"><button data-w="#day"><small>Бонус дня</small><i>🎁</i><b></b></button><button data-w="#wheel"><small>Колесо удачи</small><i>🎡</i><b></b></button></div><div class="hpGrid"></div><div class="hpSet" hidden><button data-a="wall">🖼️ Сменить обои</button><button data-a="lite"></button></div><div class="hpDock"></div></div><i class="hpLine"></i>`;
+  box.innerHTML=`<div class="phBar"><b class="hpTime"></b><i class="phIsland"></i><span><svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="#fff"><path d="M7.5 11 5.2 8.6a3.3 3.3 0 0 1 4.6 0zM3.4 6.7 1.9 5.2a8 8 0 0 1 11.200 0l-1.5 1.5a5.800 5.800 0 0 0-8.200 0zM.9 4.1 0 3.200a10.600 10.600 0 0 1 15 0l-.9.9a9.300 9.300 0 0 0-13.200 0z"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="#fff8"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><path d="M23 4v4c1-.3 1.600-1.100 1.600-2S24 4.3 23 4z" fill="#fff8"/></svg></span></div><div class="hpScreen"><i class="hpGlow"></i><div class="hpClock"><b></b><small></small></div><div class="hpWidgets"><button data-w="#day"><small>Бонус дня</small><i>🎁</i><b></b></button><button data-w="#wheel"><small>Колесо удачи</small><i>🎡</i><b></b></button></div><div class="hpGrid"></div><div class="hpNotes"></div><div class="hpSet" hidden><button data-a="wall">🖼️ Сменить обои</button><button data-a="lite"></button></div><div class="hpDock"></div></div><i class="hpLine"></i>`;
   box.querySelectorAll(".hpWidgets button").forEach(b=>b.onclick=()=>{sfx("tick");act[b.dataset.w]()});
   const set=box.querySelector(".hpSet"),liteBtn=set.querySelector('[data-a="lite"]');
   set.querySelector('[data-a="wall"]').onclick=()=>{s.wall=((s.wall||0)+1)%api.WALL.length;save();sfx("tick");paint()};
@@ -6596,6 +6891,15 @@ lite.onclick=()=>{s.lite=!s.lite;save();liteShow()};
       else if(tabs){u.hidden=!(tabs.some(([id])=>live(id))||k==="prize"&&(ready("whBtn")||ready("dayBtn")));u.textContent="!"}
     }
   }
+  let nk="";
+  function notes(){
+    if(home.hidden)return;
+    const scr=box.querySelector(".hpScreen"),dock=box.querySelector(".hpDock"),list=box.querySelector(".hpNotes");
+    const all=api.notes().slice(0,3),key=JSON.stringify([all,scr.clientHeight]);if(key===nk)return;nk=key;
+    list.replaceChildren(...all.map(x=>{const b=document.createElement("button");b.innerHTML=`<i style="background:${x.color}">${x.face}</i><span><b></b><small></small></span>`;b.querySelector("b").textContent=x.name;b.querySelector("small").textContent=x.text;b.onclick=()=>api.chat(x.i);return b}));
+    while(list.lastChild&&list.getBoundingClientRect().bottom>dock.getBoundingClientRect().top-8)list.lastChild.remove();
+  }
+  setInterval(notes,600);
   document.addEventListener("click",()=>setTimeout(paint,0));
   setTimeout(paint,0);setInterval(paint,500);
 })();
