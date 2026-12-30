@@ -1150,6 +1150,129 @@ body:has(.bkView) #auToast{display:none}
 .bkPay textarea{height:74px;font:12px monospace;word-break:break-all;resize:none}
 .bkPay button{width:100%;padding:12px;margin-bottom:8px}.bkPay .bkGo{background:linear-gradient(180deg,#fff0b5,#c8931f);color:#1d1500;font-weight:800}
 .bkMsg{text-align:center;font-weight:700;min-height:1.2em}.bkMsg.win{color:#8dffab}.bkMsg.lose{color:#ff9c9c}
+.mkStats,.mkRows{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.mkStats span,.mkRows span{flex:1;background:#0006;border:1px solid #ffffff2a;border-radius:12px;padding:6px 2px;font-size:10px;text-align:center}
+.mkStats b,.mkRows b{display:block;font-size:14px;margin-top:2px;white-space:nowrap}
+.mkTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.mkTabs button{padding:12px 4px;font-weight:900}
+.mkTabs button[aria-pressed=true],.mkSort button[aria-pressed=true]{background:#fff!important;color:#111}
+.mkSort{flex-wrap:wrap}.mkSort button{flex:1 0 30%;white-space:nowrap}
+.mkRe,.mkOrder{width:100%;margin-bottom:8px;padding:11px 4px;font-weight:800}
+.mkRe{background:linear-gradient(90deg,#4c2f8f,#8f2f6b)!important;color:#fff;border:1px solid #ffffff44}
+.mkOrder{font-size:12px;padding:8px}
+.mkLot.deal{border-color:#4dff94!important;box-shadow:0 0 14px #2bff7f55}
+.mkLot.jack{border:2px solid #ffd35c!important;animation:mkJack 1s ease-in-out infinite alternate!important}
+@keyframes mkJack{from{box-shadow:0 0 6px #ffb300}to{box-shadow:0 0 24px #ffd35c,0 0 40px #ff2d7588}}
+.mkArt{cursor:pointer}.mkFav{position:absolute;left:5px;top:4px;font-style:normal;z-index:3}
+.mkView{position:fixed;inset:0;z-index:55;background:#000d;display:flex;overflow-y:auto;padding:18px}
+.mkCardBig{position:relative;margin:auto;width:100%;max-width:340px;text-align:center;padding:16px;border-radius:24px;border:1px solid #ffffff44;background:linear-gradient(170deg,#2a2a33,#0a0a0d);animation:mkIn .35s}
+.mkCardBig.r1{border-color:#5cc8ff}.mkCardBig.r2{border-color:#f4c64e;box-shadow:0 0 40px #f4c64e66}
+.mkCardBig .mkArt{width:78%;margin:0 auto 8px}.mkCardBig h3{margin:4px 0;font-family:Georgia,serif;font-size:22px}
+.mkSay{font-size:13px;opacity:.85}.mkRows{margin-bottom:10px}
+.mkCardBig .mkBuyBtn,.mkCardBig .mkStar{width:100%;padding:13px;margin-top:8px;font-weight:900}
+.mkCardBig .mkBuyBtn.sure{background:linear-gradient(180deg,#ffe9ad,#d9a21b)!important;color:#1b1406}
+.mkX{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;padding:0;z-index:4}
+body:has(.mkView) #auToast{display:none}
+.lite .mkLot.jack{animation:none!important}
+.mkTabs{grid-template-columns:1fr 1fr 1fr!important}.mkTabs button{font-size:12px;white-space:nowrap}
+.chRow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;margin-bottom:8px;border-radius:16px;background:linear-gradient(160deg,#ffffff18,#ffffff06);border:1px solid #ffffff2a;color:#fff}
+.chRow i,.chHead i{font-style:normal;font-size:26px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#4c2f8f,#8f2f6b);flex:none}
+.chRow div{flex:1;min-width:0}.chRow small{display:block;font-weight:400;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chRow u{text-decoration:none;background:#ff2d55;border-radius:20px;padding:2px 8px;font-size:12px}
+.chNote{display:block;opacity:.6;font-size:12px;text-align:center;margin-top:6px}
+.chRoom{position:fixed;inset:0;z-index:56;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0,#22183f,#07070a 60%);padding-top:env(safe-area-inset-top);height:100dvh}
+.chHead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #ffffff1f}.chHead small{display:block;font-size:11px;color:#8dffab}.chHead em{margin-left:auto;font-style:normal;font-weight:800;font-size:13px}
+.chBack{width:38px;height:38px;border-radius:50%;padding:0;flex:none}
+.chMsgs{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:7px}
+.chMsg{align-self:flex-start;max-width:82%;padding:9px 13px;border-radius:18px 18px 18px 5px;background:#25252e;color:#fff;font-size:15px;line-height:1.35;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;animation:chIn .25s}
+.chMsg.me{align-self:flex-end;border-radius:18px 18px 5px 18px;background:linear-gradient(135deg,#6a3df0,#b0379a)}
+.chMsg small{display:block;font-size:9px;opacity:.5;text-align:right;margin-top:2px}
+.chDots{display:flex;gap:4px;padding:13px}.chDots span{width:7px;height:7px;border-radius:50%;background:#aaa;animation:chDot 1s infinite}.chDots span:nth-child(2){animation-delay:.2s}.chDots span:nth-child(3){animation-delay:.4s}
+@keyframes chDot{50%{opacity:.2;transform:translateY(-3px)}}@keyframes chIn{from{opacity:0;transform:translateY(8px)}}
+.chDeal:not(:empty){display:flex;align-items:center;gap:10px;margin:0 10px 8px;padding:8px;border-radius:16px;border:1px solid #f4c64e99;background:#f4c64e14;text-align:left}
+.chArt{width:62px;flex:none}.chArt svg{display:block;width:100%;height:auto}.chInfo{flex:1;min-width:0}.chInfo b{display:block;font-size:13px}.chInfo small{display:block;font-size:11px;opacity:.7}.chInfo u{text-decoration:none;font-weight:900;font-size:17px;color:#ffd35c}
+.chDeal button{padding:11px 12px;font-weight:900;flex:none}
+.chChips{display:flex;gap:6px;overflow-x:auto;padding:0 10px 8px;flex:none;scrollbar-width:none}.chChips button{flex:none;font-size:12px;padding:8px 12px;border-radius:20px}
+.chForm{display:flex;gap:8px;padding:0 10px max(10px,env(safe-area-inset-bottom));flex:none}
+.chForm input{flex:1;min-width:0;border:0;border-radius:22px;padding:12px 16px;font-size:16px;background:#fff;color:#111}.chForm button{width:46px;height:46px;border-radius:50%;padding:0;flex:none}
+body:has(.chRoom) #auToast{display:none}
+.mkTabs{grid-template-columns:1fr 1fr!important}.mkTabs button{font-size:14px}
+.phCard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;margin-bottom:12px;border-radius:22px;color:#fff;background:linear-gradient(150deg,#2b2350,#111118 70%);border:1px solid #ffffff44}
+.phMini{position:relative;flex:none;width:54px;height:104px;border-radius:13px;border:3px solid #c9c9d2;box-shadow:0 8px 18px #000a;display:grid;place-items:center}
+.phMini i{position:absolute;top:4px;width:20px;height:6px;border-radius:9px;background:#000}.phMini b{font-size:12px;text-shadow:0 1px 3px #000}
+.phText{flex:1;min-width:0}.phText b{display:block;font-size:18px;font-family:Georgia,serif}.phText small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.75;font-weight:400;margin-top:4px}
+.phCard u,.phApp u{text-decoration:none;background:#ff2d55;color:#fff;border-radius:20px;padding:2px 8px;font-size:12px;font-weight:800}
+.phView{position:fixed;inset:0;z-index:54;background:#000e;display:flex;padding:10px;padding-top:max(10px,env(safe-area-inset-top))}
+.phBody{margin:auto;width:100%;max-width:390px;height:100%;max-height:820px;display:flex;flex-direction:column;border-radius:42px;border:4px solid #b9b9c4;background:#000;box-shadow:0 0 0 3px #3a3a42,0 20px 60px #000;overflow:hidden;animation:phUp .4s cubic-bezier(.2,1.2,.4,1)}
+@keyframes phUp{from{transform:translateY(60%) scale(.9);opacity:0}}
+.phBar{display:flex;align-items:center;justify-content:space-between;padding:10px 22px 6px;font-size:13px;flex:none;color:#fff}.phIsland{width:90px;height:24px;border-radius:20px;background:#111;border:1px solid #222}
+.phScreen{flex:1;min-height:0;overflow-y:auto;padding:14px}
+.phClock{text-align:center;margin:10px 0 28px;color:#fff;text-shadow:0 2px 8px #0008}.phClock b{display:block;font-size:58px;font-weight:200;line-height:1.1}.phClock small{font-size:13px}
+.phApps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px}
+.phApp{position:relative;background:none!important;border:0!important;box-shadow:none!important;padding:0;color:#fff;min-width:0}
+.phApp i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 5px;border-radius:16px;font-style:normal;font-size:28px;box-shadow:inset 0 1px 0 #ffffff66,0 6px 14px #0007}
+.phApp span{display:block;font-size:11px;font-weight:600;text-shadow:0 1px 4px #000;white-space:nowrap}.phApp u{position:absolute;top:-5px;right:4px}
+.phHomeBtn{flex:none;align-self:center;width:130px;height:22px;padding:0;margin:2px 0 4px;background:none!important;border:0!important;box-shadow:none!important}
+.phHomeBtn::after{content:"";display:block;width:130px;height:5px;border-radius:5px;background:#fff}
+.phClose{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 62px);width:34px;height:34px;border-radius:50%;padding:0;background:#000a!important;color:#fff}
+.phTitle{margin:0 44px 12px 0;font-size:24px;color:#fff}
+body:has(.phView) .chRoom{inset:14px max(14px,calc(50% - 191px));height:auto;border-radius:36px;overflow:hidden}
+body:has(.phView) #auToast,body:has(.bkView) .phView{display:none}
+#home>.hmGroup,#home>.hcBox,#home>.hmLite,#home>:not(.hpBody):not(.hmHint){display:none!important}
+#dayBtn,#whBtn{display:none!important}
+.hpBody{max-width:292px;border-radius:40px;border:3px solid #cfcfda;background:#000;box-shadow:0 0 0 3px #34343c,0 24px 55px #000d,0 0 45px #8f5bff33;overflow:hidden;margin:8px auto 20px}
+.hpBody .phBar{padding-top:8px;padding-bottom:6px}
+.hpScreen{position:relative;overflow:hidden;padding:14px 12px 20px;transition:background .5s}
+.hpGlow{position:absolute;left:-40%;top:-20%;width:180%;height:90%;pointer-events:none;background:radial-gradient(circle at 30% 40%,#ffffff33,#0000 45%),radial-gradient(circle at 75% 70%,#7df9ff2b,#0000 40%);animation:hpFlow 9s ease-in-out infinite alternate}
+@keyframes hpFlow{to{transform:translate(14%,16%) rotate(12deg)}}
+.hpClock{position:relative;text-align:center;color:#fff;margin:0 0 16px;text-shadow:0 2px 12px #0008}
+.hpClock b{display:block;font-size:52px;line-height:1.05;font-weight:200;letter-spacing:1px}
+.hpClock small{display:block;font-size:12px;font-weight:600;opacity:.9;text-transform:capitalize}
+.hpGrid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 4px}
+.hpGrid .phApp i{position:relative;width:52px;height:52px;border-radius:16px;box-shadow:inset 0 1px 0 #ffffff77,inset 0 -8px 14px #0003,0 8px 16px #0008;transition:transform .15s}
+.hpGrid .phApp i::after{content:"";position:absolute;inset:1px 1px 52%;border-radius:15px 15px 40% 40%;background:linear-gradient(#ffffff40,#ffffff08)}
+.hpGrid .phApp svg{width:29px;height:29px;filter:drop-shadow(0 2px 2px #0006)}
+.hpGrid .phApp:active i{transform:scale(.88)}
+.hpGrid .phApp span{font-size:10.5px}
+.hpSet{position:relative;display:grid;gap:6px;margin-top:14px;padding:8px;border-radius:18px;background:#0009;border:1px solid #ffffff2b;animation:secIn .25s}
+.hpSet[hidden]{display:none}.hpSet button{margin:0;padding:10px;font-size:13px}
+.hpLine{display:block;width:38%;height:4px;border-radius:4px;background:#ffffffcc;margin:8px auto}
+.hpZoom{position:fixed;z-index:80;border-radius:16px;pointer-events:none;animation:hpZoom .45s ease-out forwards}
+@keyframes hpZoom{60%{opacity:.8}to{transform:scale(22);opacity:0}}
+.hubBar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:6px;border-radius:18px;background:linear-gradient(#ffffff14,#ffffff06);border:1px solid #ffffff24;box-shadow:0 10px 26px #0008}
+.hubBar[hidden]{display:none}
+.hubBar button{position:relative;flex:1 1 28%;margin:0;padding:10px 4px;font-size:12.5px;font-weight:700;white-space:nowrap;border-radius:13px;background:#0006;color:#fff;border:1px solid #ffffff1c;box-shadow:none}
+.hubBar button.on{background:#fff;color:#111;border-color:#fff;box-shadow:0 0 18px var(--c)}
+.hubBar button.dot::after{content:"";position:absolute;top:4px;right:5px;width:8px;height:8px;border-radius:50%;background:#ff2d55}
+section:not([hidden]){animation:secIn .35s ease-out}
+@keyframes secIn{from{opacity:0;transform:translateY(14px)}}
+body.lite .hpGlow,body.lite section,body.lite .hpSet{animation:none!important}
+.hpBody{position:relative;max-width:344px;height:clamp(560px,calc(100vh - 150px),720px);display:flex;flex-direction:column;overflow:visible;margin:6px auto 22px;padding:9px;border:0;border-radius:54px;background:linear-gradient(145deg,#f4f4f7,#8d8d98 18%,#43434c 45%,#a9a9b4 72%,#54545e);box-shadow:inset 0 0 0 1px #ffffff88,inset 0 0 0 4px #15151a,0 30px 60px #000e,0 0 55px #8f5bff3d}
+.hpBody::before,.hpBody::after{content:"";position:absolute;width:4px;border-radius:3px;background:linear-gradient(90deg,#5b5b66,#b9b9c4,#5b5b66)}
+.hpBody::before{left:-3px;top:112px;height:54px;box-shadow:0 66px 0 #8d8d98}
+.hpBody::after{right:-3px;top:150px;height:82px}
+.hpBody .phBar{position:absolute;left:9px;right:9px;top:9px;z-index:3;display:flex;justify-content:space-between;align-items:center;height:46px;padding:0 24px;background:none}
+.hpBody .phBar span{display:flex;gap:5px;align-items:center}
+.hpBody .phIsland{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000;box-shadow:inset 0 0 0 1px #ffffff14}
+.hpBody .phIsland::after{content:"";position:absolute;right:11px;top:9px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4a5a8c,#05070f 70%)}
+.hpScreen{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:45px;border:2px solid #000;padding:58px 14px 24px}
+.hpScreen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,#ffffff1f,#ffffff08 26%,#0000 27%)}
+.hpClock{margin:2px 0 14px}.hpClock b{font-size:66px}.hpClock small{font-size:13.5px}
+.hpWidgets{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.hpWidgets button{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px;text-align:left;padding:11px 12px;border-radius:22px;background:#ffffff24;border:1px solid #ffffff38;color:#fff;box-shadow:0 8px 18px #0004;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hpWidgets small{grid-column:1/-1;font-size:10.5px;font-weight:700;opacity:.85}
+.hpWidgets i{font-style:normal;font-size:26px;grid-column:2;grid-row:2}
+.hpWidgets b{grid-column:1;grid-row:2;align-self:center;font-size:15px}
+.hpWidgets button.ready{box-shadow:0 0 0 2px #ffd66b,0 0 20px #ffd66b88}
+.hpGrid{gap:14px 4px}
+.hpDock{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:auto;padding:12px 2px 10px;border-radius:30px;background:#ffffff2b;border:1px solid #ffffff30;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hpBody .hpGrid .phApp i,.hpBody .hpDock .phApp i{position:relative;width:60px;height:60px;border-radius:17px;box-shadow:inset 0 1px 0 #ffffff77,inset 0 -8px 14px #0003,0 8px 16px #0007;transition:transform .15s}
+.hpDock .phApp i::after{content:"";position:absolute;inset:1px 1px 52%;border-radius:16px 16px 40% 40%;background:linear-gradient(#ffffff40,#ffffff08)}
+.hpBody .hpGrid .phApp svg,.hpBody .hpDock .phApp svg{width:34px;height:34px;filter:drop-shadow(0 2px 2px #0006)}
+.hpBody .phApp:active i{transform:scale(.88)}
+.hpBody .phApp span{font-size:11px}.hpDock .phApp span{display:none}
+.hpDock .phApp u{top:-6px;right:0}
+.hpSet{position:absolute;z-index:4;left:14px;right:14px;bottom:122px;margin:0;background:#101016f2}
+.hpLine{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);width:36%;margin:0;z-index:3}
 </style>
 </head>
 <body>
@@ -1439,7 +1562,7 @@ const step=360/37;
 let s={chips:100,record:100,wins:0,games:0,tap:0,auto:0,history:[],bet:10,last:0,owned:[],worn:[],used:[],nfts:[],rub:0,btc:0,rate:5000,sent:[],got:[],nick:"",money:[],mbtc:false,acc:{},aw:{},gear:{},wear:{},crit:0,cmb:0,night:0,boost:0},pick="red",angle=0,busy=false;
 // 2-й сезон: все аккаунты обнулены, старые сохранения удаляются
 // новый ключ: забытые вкладки со старой версией пишут в старый и больше не затирают покупки
-const KEY="roulette_s3",OLD_KEY="roulette_s2",VERSION=48;
+const KEY="roulette_s3",OLD_KEY="roulette_s2",VERSION=54;
 try{localStorage.removeItem("roulette");const v=JSON.parse(localStorage.getItem(KEY)??localStorage.getItem(OLD_KEY));if(v&&Number.isFinite(v.chips))s={...s,...v}}catch(e){}
 s.mbtc=true;
 if(!s.uni){s.rub=Math.round(((s.rub||0)+(s.chips||0)/100)*100)/100;s.uni=1;s.bet=Math.max(100,s.bet||0);if(s.stat)delete s.stat.chips}
@@ -5812,99 +5935,389 @@ ${frame?`<rect x="5" y="5" width="330" height="490" rx="15" fill="none" stroke="
 (()=>{
   const rub=n=>Math.round(n).toLocaleString("ru")+" ₽";
   const el=(tag,cls,html="")=>{const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e};
-  const PERIOD=600000,HOT_MS=45000;
+  const PERIOD=300000,HOT_MS=60000,REROLL=500,REROLLS=3;
   const BOTS=[["🤑","Жадный Гоша",1.5,"Дешевле не отдам!"],["👵","Бабушка Зина",1.05,"Бери, внучок."],["🕶️","Перекуп Макс",1.3,"Эксклюзив, брат."],["🤖","Бот Арни",1.15,"Цена рассчитана."],["🎩","Коллекционер Лев",1.4,"Редкая вещь."]];
   const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let x=Math.imul(a^a>>>15,1|a);x^=x+Math.imul(x^x>>>7,61|x);return((x^x>>>14)>>>0)/4294967296}};
   const value=n=>baseSell(n)*5; // рыночная цена в рублях
-  function gift(r,cheap,fresh){
+  function gift(r,mode,fresh){
     const w=gifts.map(x=>1/Math.sqrt(x[2])),all=w.reduce((a,b)=>a+b,0);
     let p=r()*all,g=0;while(p>w[g]&&g<w.length-1)p-=w[g++];
     if(fresh)g=19+Math.floor(r()*(gifts.length-19));
-    const roll=r(),tier=cheap?(roll<.72?-1:roll<.93?0:roll<.99?1:2):(roll<.45?-1:roll<.7?0:roll<.9?1:2);
+    const roll=r();
+    // mode: 0 обычный лот, 1 выгодный, 2 джекпот
+    const tier=mode===2?2:mode===1?(roll<.25?-1:roll<.5?0:roll<.84?1:2):(roll<.35?-1:roll<.6?0:roll<.86?1:2);
     const n={g,num:1+Math.floor(r()*9999)};
     if(tier>=0){const ids=skins[g].map((_,i)=>i).filter(i=>i%3===tier);if(ids.length){n.skin=ids[Math.floor(r()*ids.length)];n.back=Math.floor(r()*backs.length);n.sym=Math.floor(r()*syms.length)}}
     return n;
   }
-  function board(b){
-    const r=rng(b*7919+13);
+  const price10=v=>Math.max(10,Math.round(v/10)*10);
+  function board(b,roll){
+    const r=rng(b*7919+13+roll*104729);
+    // 3-5 выгодных лотов на каждом прилавке, иногда джекпот
+    const spots=new Map(),deals=3+Math.floor(r()*3);
+    while(spots.size<deals)spots.set(Math.floor(r()*18),1);
+    if(r()<.22)spots.set(Math.floor(r()*18),2);
     const lots=Array.from({length:18},(_,i)=>{
-      const bot=Math.floor(r()*BOTS.length),n=gift(r,false,i%3===0);
-      // ниже 1.25 от рынка не опускаются: перепродажа с комиссией не выгодна
-      const k=BOTS[bot][2]*(1.05+r()*.35+(r()<.08?.8:0));
-      return {id:i,n,bot,price:Math.round(value(n)*Math.max(1.25,k)/10)*10};
+      const mode=spots.get(i)||0,bot=Math.floor(r()*BOTS.length),n=gift(r,mode,i%3===0);
+      const k=mode===2?.2+r()*.2:mode===1?.45+r()*.3:BOTS[bot][2]*(1.02+r()*.3+(r()<.06?.8:0));
+      return {id:i,n,bot,mode,price:price10(value(n)*(mode?k:Math.max(1.15,k)))};
     });
-    let hot=null;
-    if(r()<.75){const n=gift(r,true);hot={id:"h",n,bot:Math.floor(r()*BOTS.length),price:Math.round(value(n)*(.35+r()*.25)/10)*10,at:b*PERIOD+20000+Math.floor(r()*(PERIOD-HOT_MS-30000))}}
-    return {lots,hot};
+    // два горящих лота за период: в первой и во второй половине
+    const hots=[0,1].map(h=>{
+      const mode=r()<.3?2:1,n=gift(r,mode,r()<.4);
+      return {id:"h"+h,n,bot:Math.floor(r()*BOTS.length),mode,price:price10(value(n)*(mode===2?.2+r()*.15:.35+r()*.25)),at:b*PERIOD+15000+h*140000+Math.floor(r()*60000)};
+    });
+    return {lots,hots};
   }
   const bucket=()=>Math.floor(Date.now()/PERIOD);
+  const rollNow=()=>s.mk?.b===bucket()?s.mk.r||0:0;
   const soldMap=()=>s.mk?.b===bucket()?s.mk.sold:[];
+  // горящие лоты не зависят от обновления прилавка
+  const hotNow=()=>{const now=Date.now(),sold=soldMap();return board(bucket(),0).hots.find(h=>now>=h.at&&now<h.at+HOT_MS&&!sold.includes(h.id))};
+  const rerolls=()=>s.mkR?.h===Math.floor(Date.now()/3600000)?s.mkR.n:0;
+  const watched=g=>!!s.mkW?.[g];
+  const offer=(n,b)=>{const r=rng(b*31+n.g*997+n.num);return price10(value(n)*(.7+r()*.15))};
   const rarName=n=>n.skin===undefined?"Простой":rarity[n.skin%3][0];
   const tierOf=n=>n.skin===undefined?0:n.skin%3;
   const artOf=n=>art(n.g,n.skin===undefined?null:P_[skins[n.g][n.skin][1]]);
   const backOf=n=>`background:${patUrl(n.g)} center/52px,radial-gradient(circle at 50% 45%,${n.skin===undefined?"#33333a,#141418":backs[n.back][1]+","+backs[n.back][2]});border-radius:14px`;
   const sec=$("bazar");
-  sec.innerHTML=`<div class="mkTop"><h2>NFT-МАРКЕТ</h2><small class="mkNext"></small><div class="mkFaces">${BOTS.map(b=>`<i>${b[0]}</i>`).join("")}</div></div><div class="mkHotBox"></div><div class="mkSort"><button data-s="0">Все</button><button data-s="1">Сначала дешёвые</button><button data-s="2">Сначала редкие</button></div><div class="mkGrid"></div><p><small>Проценты показывают цену относительно рынка. Боты назначают цены сами. Изредка кто-то выставляет «горящий лот» намного дешевле рынка, но всего на 45 секунд.</small></p>`;
+  sec.innerHTML=`<div class="mkTop"><h2>NFT-МАРКЕТ</h2><small class="mkNext"></small><div class="mkFaces">${BOTS.map(b=>`<i>${b[0]}</i>`).join("")}</div><div class="mkStats"></div></div>
+    <div class="mkTabs"><button data-m="buy">🛒 Купить</button><button data-m="sell">💰 Продать</button></div>
+    <div class="mkBuy"><div class="mkHotBox"></div><button class="mkRe"></button>
+    <div class="mkSort"><button data-s="0">Все</button><button data-s="1">🔥 Выгодные</button><button data-s="2">💎 Редкие</button><button data-s="3">👛 По карману</button><button data-s="4">⭐ Охота</button></div>
+    <button class="mkOrder"></button><div class="mkGrid"></div><div class="mkEmpty"></div>
+    <p><small>Нажми на картинку, чтобы рассмотреть подарок и включить «охоту» на него. Проценты показывают цену относительно рынка. Горящие лоты появляются два раза за 5 минут и висят минуту.</small></p></div>
+    <div class="mkSell" hidden><p><small>Боты сразу платят рублями: 70–85% от рыночной цены. Предложения меняются каждые 5 минут.</small></p><div class="mkGrid mkMine"></div></div>`;
   const q=sel=>sec.querySelector(sel);
-  let sort=0,drawn="",hotKey="",armed="",armedT;
-  sec.querySelectorAll(".mkSort button").forEach(b=>b.onclick=()=>{sort=+b.dataset.s;drawn="";sfx("tick");draw()});
-  function buy(lot,b){
-    if(busy||b!==bucket()||soldMap().includes(lot.id))return;
-    if(lot.at&&Date.now()>lot.at+HOT_MS)return;
-    if((s.rub||0)<lot.price)return;
-    const key=b+":"+lot.id;
-    if(armed!==key){armed=key;clearTimeout(armedT);armedT=setTimeout(()=>{armed="";drawn=hotKey="";draw()},3500);drawn=hotKey="";draw();return}
-    armed="";s.rub-=lot.price;cashback(lot.price);s.nfts=[{...lot.n},...s.nfts];s.mk={b,sold:[...soldMap(),lot.id]};
+  let filter=0,order=0,mode="buy",drawn="",hotKey="",sellKey="",armed="",armedT,view;
+  const redraw=()=>{drawn=hotKey=sellKey="";draw()};
+  const arm=key=>{armed=key;clearTimeout(armedT);armedT=setTimeout(()=>{armed="";redraw();paintView()},3500);redraw();paintView()};
+  sec.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{filter=+b.dataset.s;sfx("tick");redraw()});
+  sec.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;armed="";sfx("tick");redraw()});
+  q(".mkOrder").onclick=()=>{order=(order+1)%3;sfx("tick");redraw()};
+  q(".mkRe").onclick=()=>{
+    const used=rerolls();if(busy||used>=REROLLS||(s.rub||0)<REROLL)return;
+    if(armed!=="re")return arm("re");
+    armed="";s.rub-=REROLL;const b=bucket();
+    // купленные горящие лоты остаются купленными
+    s.mk={b,r:rollNow()+1,sold:soldMap().filter(x=>typeof x==="string")};s.mkR={h:Math.floor(Date.now()/3600000),n:used+1};
+    boom(150);sfx("whoosh");save();show();redraw();
+  };
+  const alive=(lot,b,roll)=>b===bucket()&&!soldMap().includes(lot.id)&&(lot.at?Date.now()<=lot.at+HOT_MS:roll===rollNow());
+  function buy(lot,b,roll){
+    if(busy||!alive(lot,b,roll)||(s.rub||0)<lot.price)return;
+    const key=b+":"+roll+":"+lot.id;
+    if(armed!==key)return arm(key);
+    armed="";const save1=Math.max(0,value(lot.n)-lot.price);
+    s.rub-=lot.price;cashback(lot.price);s.nfts=[{...lot.n},...s.nfts];s.mk={b,r:rollNow(),sold:[...soldMap(),lot.id]};
     if(lot.at)s.mkHot=(s.mkHot||0)+1;
-    boom(lot.at?500:220);sfx("coin");navigator.vibrate?.(60);save();show();drawn=hotKey="";draw();
+    if(save1){s.mkDeals=(s.mkDeals||0)+1;s.mkSaved=(s.mkSaved||0)+save1}
+    boom(lot.mode===2?600:lot.at?500:220);sfx(lot.mode===2?"win":"coin");navigator.vibrate?.(60);save();show();redraw();closeView();
   }
-  function tag(lot){const d=Math.round((lot.price/value(lot.n)-1)*100);return `<span class="mkTag ${d<0?"good":"bad"}">${d<0?`▼ ${-d}%`:`▲ ${d}%`}</span>`}
-  const btnText=(lot,b)=>(s.rub||0)<lot.price?"Мало ₽":armed===b+":"+lot.id?"Точно?":"Купить";
+  const pct=(price,n)=>Math.round((price/value(n)-1)*100);
+  function tag(lot){const d=pct(lot.price,lot.n);return `<span class="mkTag ${d<0?"good":"bad"}">${d<0?`▼ ${-d}%`:`▲ ${d}%`}</span>`}
+  const btnText=(lot,key)=>(s.rub||0)<lot.price?"Мало ₽":armed===key?"Точно?":"Купить";
+  function setBtn(btn,lot,b,roll){
+    const key=b+":"+roll+":"+lot.id,gone=soldMap().includes(lot.id);
+    btn.textContent=gone?"Продано":btnText(lot,key);btn.disabled=gone||busy||(s.rub||0)<lot.price;btn.classList.toggle("sure",armed===key);btn.onclick=()=>buy(lot,b,roll);
+  }
+  // крупный просмотр
+  function closeView(){view?.el.remove();view=null}
+  function openView(lot,b,roll){
+    closeView();const el2=el("div","mkView");el2.setAttribute("role","dialog");document.body.append(el2);view={el:el2,lot,b,roll};sfx("tick");paintView();
+  }
+  function paintView(){
+    if(!view)return;
+    const {lot,b,roll}=view,el0=view.el,n=lot.n,[face,name,,say]=BOTS[lot.bot];
+    if(!alive(lot,b,roll))return closeView();
+    view.el.innerHTML=`<div class="mkCardBig r${tierOf(n)}"><button class="mkX" aria-label="Закрыть">✕</button><div class="mkArt" style="${backOf(n)}">${artOf(n)}</div><h3>${gifts[n.g][1]} #${n.num}</h3><small>${rarName(n)} · ${edition(n.g)}</small>
+      <p class="mkSay">${face} <b>${name}:</b> «${lot.at?"Срочно продаю, забирай!":say}»</p>
+      <div class="mkRows"><span>Цена бота<b>${rub(lot.price)}</b></span><span>Рынок<b>${rub(value(n))}</b></span><span>Скупят сразу<b>≈ ${rub(offer(n,bucket()))}</b></span></div>${tag(lot)}
+      <button class="mkBuyBtn"></button><button class="mkStar">${watched(n.g)?"⭐ Охота включена":"☆ Охотиться на «"+gifts[n.g][1]+"»"}</button></div>`;
+    view.el.querySelector(".mkX").onclick=closeView;
+    setBtn(view.el.querySelector(".mkBuyBtn"),lot,b,roll);
+    view.el.querySelector(".mkStar").onclick=()=>{s.mkW={...s.mkW,[n.g]:!watched(n.g)};save();paintView();redraw()};
+    view.el.onclick=e=>{if(e.target===el0)closeView()};
+  }
+  function drawSell(b){
+    const mine=s.nfts.filter(n=>!n.rent&&!n.black);
+    const key=JSON.stringify([b,mine.map(n=>[n.g,n.num,n.skin]),armed,busy]);if(key===sellKey)return;sellKey=key;
+    if(!mine.length){q(".mkMine").innerHTML='<div class="mkWait" style="grid-column:1/-1">Продавать пока нечего. Поймай что-нибудь дешёвое во вкладке «Купить».</div>';return}
+    q(".mkMine").replaceChildren(...mine.map((n,i)=>{
+      const o=offer(n,b),id="s"+i+":"+n.g+":"+n.num;
+      const d=el("div",`mkLot r${tierOf(n)}`,`<div class="mkArt" style="${backOf(n)}">${artOf(n)}</div><b>${gifts[n.g][1]} #${n.num}</b><small>${rarName(n)}</small><div class="mkPrice">${rub(o)}</div><span class="mkTag bad">${Math.round(o/value(n)*100)}% рынка</span><button></button>`);
+      d.style.animation="none";
+      const btn=d.querySelector("button");btn.textContent=armed===id?"Точно?":"Продать";btn.disabled=busy;btn.classList.toggle("sure",armed===id);
+      btn.onclick=()=>{
+        if(busy||b!==bucket()||!s.nfts.includes(n))return;
+        if(armed!==id)return arm(id);
+        armed="";s.nfts=s.nfts.filter(x=>x!==n);s.rub=(s.rub||0)+o;boom(200);sfx("coin");save();show();redraw();
+      };
+      return d;
+    }));
+  }
   function draw(){
-    const b=bucket(),now=Date.now(),{lots,hot}=board(b),sold=soldMap();
+    const b=bucket(),roll=rollNow(),now=Date.now(),{lots}=board(b,roll),sold=soldMap();
     const left=Math.ceil(((b+1)*PERIOD-now)/1000);
-    q(".mkNext").textContent=`Новые лоты через ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;
-    sec.querySelectorAll(".mkSort button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.s===sort));
-    const list=[...lots];
-    if(sort===1)list.sort((x,y)=>x.price-y.price);if(sort===2)list.sort((x,y)=>tierOf(y.n)-tierOf(x.n)||(y.n.skin!==undefined)-(x.n.skin!==undefined));
-    const key=JSON.stringify([b,sort,sold,armed,list.map(l=>(s.rub||0)>=l.price),busy]);
+    q(".mkNext").textContent=`Новый прилавок через ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;
+    const st=`<span>Выгодных покупок<b>${s.mkDeals||0}</b></span><span>Сэкономлено<b>${rub(s.mkSaved||0)}</b></span>`;
+    if(q(".mkStats").innerHTML!==st)q(".mkStats").innerHTML=st;
+    sec.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===mode));
+    q(".mkBuy").hidden=mode!=="buy";q(".mkSell").hidden=mode!=="sell";
+    if(mode==="sell")return drawSell(b);
+    sec.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.s===filter));
+    q(".mkOrder").textContent=["↕ Порядок: как выставили","↑ Порядок: сначала дешёвые","↓ Порядок: сначала дорогие"][order];
+    const used=rerolls(),re=q(".mkRe"),reText=used>=REROLLS?"🔄 Обновления на этот час кончились":armed==="re"?`Точно обновить за ${rub(REROLL)}?`:`🔄 Новый прилавок за ${rub(REROLL)} · осталось ${REROLLS-used}`;
+    if(re.textContent!==reText)re.textContent=reText;re.disabled=busy||used>=REROLLS||(s.rub||0)<REROLL;
+    let list=lots.filter(l=>filter===1?l.price<value(l.n):filter===2?tierOf(l.n)>0:filter===3?(s.rub||0)>=l.price&&!sold.includes(l.id):filter===4?watched(l.n.g):true);
+    if(order)list=[...list].sort((x,y)=>order===1?x.price-y.price:y.price-x.price);
+    const key=JSON.stringify([b,roll,filter,order,sold,armed,list.map(l=>[l.id,(s.rub||0)>=l.price,watched(l.n.g)]),busy]);
     if(key!==drawn){
-      const fresh=drawn.split(",")[0]!==key.split(",")[0];drawn=key;
-      q(".mkGrid").replaceChildren(...list.map((lot,i)=>{
-        const [face,name,,say]=BOTS[lot.bot],gone=sold.includes(lot.id);
-        const d=el("div",`mkLot r${tierOf(lot.n)}${gone?" sold":""}`,`<span class="edRib">${edition(lot.n.g)}</span><div class="mkArt" style="${backOf(lot.n)}">${artOf(lot.n)}</div><b>${gifts[lot.n.g][1]} #${lot.n.num}</b><small>${rarName(lot.n)}</small><small>${face} ${name.split(" ").pop()}</small><div class="mkPrice">${rub(lot.price)}</div>${tag(lot)}<button></button>${gone?'<span class="mkStamp">КУПЛЕНО</span>':""}${lot.n.g>=19?'<span class="mkNew">NEW</span>':""}`);
-        d.style.animationDelay=fresh?i*.05+"s":"0s";if(!fresh)d.style.animation="none";
-        const btn=d.querySelector("button");btn.textContent=gone?"Продано":btnText(lot,b);btn.disabled=gone||busy||(s.rub||0)<lot.price;btn.classList.toggle("sure",armed===b+":"+lot.id);btn.onclick=()=>buy(lot,b);
+      const fresh=!drawn.startsWith(`[${b},${roll},`);drawn=key;
+      q(".mkEmpty").innerHTML=list.length?"":`<div class="mkWait">${filter===4?"Здесь появятся подарки, на которые ты охотишься. Нажми на картинку лота и включи охоту.":"Сейчас таких лотов нет. Загляни на следующий прилавок."}</div>`;
+      q(".mkBuy .mkGrid").replaceChildren(...list.map((lot,i)=>{
+        const [face,name]=BOTS[lot.bot],gone=sold.includes(lot.id),deal=lot.price<value(lot.n);
+        const d=el("div",`mkLot r${tierOf(lot.n)}${lot.mode===2?" jack":deal?" deal":""}${gone?" sold":""}`,`<span class="edRib">${edition(lot.n.g)}</span>${watched(lot.n.g)?'<i class="mkFav">⭐</i>':""}<div class="mkArt" style="${backOf(lot.n)}">${artOf(lot.n)}</div><b>${gifts[lot.n.g][1]} #${lot.n.num}</b><small>${lot.mode===2?"💥 ДЖЕКПОТ":rarName(lot.n)}</small><small>${face} ${name.split(" ").pop()}</small><div class="mkPrice">${rub(lot.price)}</div>${tag(lot)}<button></button>${gone?'<span class="mkStamp">КУПЛЕНО</span>':""}`);
+        d.style.animationDelay=fresh?i*.04+"s":"0s";if(!fresh&&lot.mode!==2)d.style.animation="none";
+        setBtn(d.querySelector("button"),lot,b,roll);d.querySelector(".mkArt").onclick=()=>{if(!gone)openView(lot,b,roll)};
         return d;
       }));
     }
     // горящий лот
-    const live=hot&&now>=hot.at&&now<hot.at+HOT_MS&&!sold.includes("h");
-    const hk=live?[b,armed,(s.rub||0)>=hot.price,busy].join():"wait"+sold.includes("h");
+    const hot=hotNow(),hk=hot?[b,hot.id,armed,(s.rub||0)>=hot.price,busy].join():"wait"+sold.filter(x=>typeof x==="string").length;
     if(hk!==hotKey){
       hotKey=hk;
-      if(!live)q(".mkHotBox").innerHTML=`<div class="mkWait">${sold.includes("h")?"🔥 Горящий лот забран. Красавчик!":"🔥 Жди: горящий лот появляется внезапно"}</div>`;
+      if(!hot)q(".mkHotBox").innerHTML=`<div class="mkWait">🔥 Жди: горящий лот появляется внезапно</div>`;
       else{
         const [face,name]=BOTS[hot.bot];
-        q(".mkHotBox").innerHTML=`<div class="mkHot"><div><h3>🔥 ГОРЯЩИЙ ЛОТ</h3><div class="mkArt" style="${backOf(hot.n)}">${artOf(hot.n)}</div><b>${gifts[hot.n.g][1]} #${hot.n.num} · ${rarName(hot.n)}</b><br><small>${face} ${name} срочно продаёт</small><div class="mkPrice"><s style="opacity:.5">${rub(value(hot.n))}</s> ${rub(hot.price)}</div>${tag(hot)}<div class="mkTime"><i></i></div><button></button>${[8,24,41,63,79,92].map((x,i)=>`<span class="mkEmber" style="left:${x}%;animation-delay:${i*.35}s"></span>`).join("")}</div></div>`;
-        const btn=q(".mkHot button");btn.textContent=btnText(hot,b);btn.disabled=busy||(s.rub||0)<hot.price;btn.classList.toggle("sure",armed===b+":h");btn.onclick=()=>buy(hot,b);
+        q(".mkHotBox").innerHTML=`<div class="mkHot"><div><h3>${hot.mode===2?"💥 ДЖЕКПОТ":"🔥 ГОРЯЩИЙ ЛОТ"}</h3><div class="mkArt" style="${backOf(hot.n)}">${artOf(hot.n)}</div><b>${gifts[hot.n.g][1]} #${hot.n.num} · ${rarName(hot.n)}</b><br><small>${face} ${name} срочно продаёт</small><div class="mkPrice"><s style="opacity:.5">${rub(value(hot.n))}</s> ${rub(hot.price)}</div>${tag(hot)}<div class="mkTime"><i></i></div><button></button>${[8,24,41,63,79,92].map((x,i)=>`<span class="mkEmber" style="left:${x}%;animation-delay:${i*.35}s"></span>`).join("")}</div></div>`;
+        setBtn(q(".mkHot button"),hot,b,roll);q(".mkHot .mkArt").onclick=()=>openView(hot,b,roll);
       }
     }
-    if(live)q(".mkTime i").style.width=(hot.at+HOT_MS-now)/HOT_MS*100+"%";
+    if(hot)q(".mkTime i").style.width=(hot.at+HOT_MS-now)/HOT_MS*100+"%";
   }
-  let told=0;
-  function watch(){
-    const b=bucket(),{hot}=board(b),now=Date.now(),live=!!hot&&now>=hot.at&&now<hot.at+HOT_MS&&!soldMap().includes("h");
-    [...document.querySelectorAll("#home .hmCard")].find(c=>c.querySelector("b").textContent==="NFT-маркет")?.classList.toggle("bmLive",live);
-    if(live&&told!==b&&sec.hidden&&!$("auToast")&&$("jbGame").hidden){
-      told=b;const t=el("button","","🔥 Горящий лот на NFT-маркете!");t.id="auToast";t.onclick=()=>{t.remove();document.querySelector('[data-tab="bazar"]').click()};
+  // ---- чаты с ботами: разговор и торг ----
+  const CH=[
+    {hi:["О, клиент! Деньги есть? 🤑","Здарова. Время — деньги."],how:"Нормально, пока платят.",who:"Я Гоша. Покупаю дёшево, продаю дорого. Бизнес!",joke:"Дал скидку. Вот это была шутка года.",tip:"Бесплатный совет? Не бывает. Ладно: бери на горящих лотах.",rude:"Э! За такие слова цена растёт.",bye:"Давай, возвращайся с деньгами.",thx:"Спасибо в карман не положишь.",idk:["Это всё лирика. Покупать будешь?","Не понял, но звучит дорого.","Короче. Цифру назови."],low:["Ты смеёшься? 😤","За такие деньги только фантик!"],no:"Всё, надоел. Приходи позже.",yes:"Эх, граблю сам себя. Забирай!",sell:1.55,soft:0},
+    {hi:["Здравствуй, внучок! 👵","Ой, заходи, чайку налью."],how:"Да потихоньку, спина вот только. А ты покушал?",who:"Я баба Зина. Разбираю старые коробки, а там такие вещицы!",joke:"Купила я биткоин… думала, это печенье такое.",tip:"Не ставь всё на красное, милый. Отложи на вклад.",rude:"Ай-яй-яй! Разве так со старшими разговаривают?",bye:"Шапку надень! Пока.",thx:"На здоровье, милый.",idk:["Что-что? Я плохо слышу. Повтори попроще.","Ох, интересно. А кушал ты сегодня?","Ну-ну, рассказывай дальше."],low:["Милый, это даже на пирожки не хватит.","Ой, маловато, внучок."],no:"Устала я, милый. Потом заходи.",yes:"Бери уж, для хорошего человека не жалко.",sell:1.2,soft:.07},
+    {hi:["Йо, брат 🕶️ Есть темка.","Салют. Эксклюзив интересует?"],how:"В движе, брат. Всё ровно.",who:"Макс. Достаю то, чего нет ни у кого. Почти ни у кого.",joke:"Продал одному «уникальный» подарок. Пять раз.",tip:"Бери редкое, когда все спят.",rude:"Полегче, брат. Так дела не делают.",bye:"Давай, на связи 🤙",thx:"Обращайся, брат.",idk:["Брат, ближе к делу.","Мутно говоришь. Цену кидай.","Ага, ага. Так что, берём?"],low:["Брат, ты меня обидеть хочешь?","Это несерьёзно."],no:"Не, брат, уходит другому.",yes:"По рукам, брат 🤝",sell:1.4,soft:.02},
+    {hi:["Приветствие выполнено 🤖","Бип. Обнаружен покупатель."],how:"Заряд 87%. Настроение: в пределах нормы.",who:"Модель Арни. Функция: выгодный обмен.",joke:"01001000 01000001. Это было очень смешно.",tip:"Вероятность выгоды выше, если торговаться постепенно.",rude:"Грубость зафиксирована. Коэффициент цены увеличен.",bye:"Сеанс завершён. До связи.",thx:"Благодарность принята.",idk:["Запрос не распознан. Назовите сумму.","Бип. Уточните команду.","Информация сохранена. Приступим к сделке?"],low:["Предложение ниже допустимого порога.","Расчёт: невыгодно."],no:"Лимит переговоров исчерпан.",yes:"Сделка одобрена ✅",sell:1.3,soft:.04},
+    {hi:["Добрый день, ценитель 🎩","Рад видеть человека со вкусом."],how:"Превосходно. Только что пополнил коллекцию.",who:"Лев Аркадьевич, коллекционер с многолетним стажем.",joke:"Коллекционер никогда не продаёт. Он «временно расстаётся».",tip:"Следите за тиражом: чем он меньше, тем интереснее вещь.",rude:"Какое бескультурье. Это отразится на цене.",bye:"Честь имею.",thx:"Всегда к вашим услугам.",idk:["Любопытно. Но вернёмся к искусству.","Не вполне вас понял, сударь.","Прекрасная мысль. Так что с ценой?"],low:["Это оскорбление для такого экземпляра.","Помилуйте, так не пойдёт."],no:"Боюсь, наш разговор о цене окончен.",yes:"Что ж, уступаю. Берегите его.",sell:1.45,soft:.01}
+  ];
+  const DEAL_MS=240000,rnd1=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+  const chat=i=>{s.chat=s.chat||{};return s.chat[i]||(s.chat[i]={msgs:[],unread:0,deal:null,done:0,typing:0})};
+  const nameOf=n=>`${gifts[n.g][1]} #${n.num}${n.skin===undefined?"":" ("+rarName(n).toLowerCase()+")"}`;
+  const mineOf=d=>s.nfts.find(n=>n.g===d.n.g&&n.num===d.n.num&&n.skin===d.n.skin&&!n.rent&&!n.black);
+  let openBot=-1,room,listKey="";
+  const pending={};
+  function add(i,t,me){
+    const c=chat(i);c.msgs=[...c.msgs,{t,me:!!me,at:Date.now()}].slice(-30);
+    if(!me&&openBot!==i)c.unread++;
+    save();paintRoom();paintList();
+  }
+  // бот «печатает», потом отвечает
+  function reply(i,texts){
+    pending[i]=(pending[i]||0)+1;paintRoom();
+    setTimeout(()=>{pending[i]--;[].concat(texts).forEach(t=>add(i,t));sfx("tick")},600+Math.random()*900);
+  }
+  function deal(i){const c=chat(i),d=c.deal;if(d&&(Date.now()>d.until||(d.kind==="sell"&&!mineOf(d)))){c.deal=null}return c.deal}
+  const busyBot=i=>chat(i).done===bucket();
+  function offerGift(i){
+    const c=chat(i);if(deal(i))return `У нас уже идёт торг: «${nameOf(c.deal.n)}», ${c.deal.kind==="buy"?"прошу":"даю"} ${rub(c.deal.ask)}. Называй свою цену.`;
+    if(busyBot(i))return "На сейчас всё. Напиши минут через пять, что-нибудь принесу.";
+    const n=gift(Math.random,Math.random()<.4?1:0,Math.random()<.35),v=value(n);
+    c.deal={kind:"buy",n,ask:price10(v*CH[i].sell*rnd1(.92,1.08)),lim:price10(v*(rnd1(.82,1)-CH[i].soft)),left:4,until:Date.now()+DEAL_MS};
+    return `Смотри, что есть: «${nameOf(n)}». Хочу ${rub(c.deal.ask)}. Твоя цена?`;
+  }
+  function askGift(i){
+    const c=chat(i);if(deal(i))return offerGift(i);
+    if(busyBot(i))return "Я уже потратился. Напиши минут через пять.";
+    const list=s.nfts.filter(n=>!n.rent&&!n.black);
+    if(!list.length)return "А у тебя и продать нечего 🙂 Сначала раздобудь подарок.";
+    const n=pick(list),v=value(n);
+    c.deal={kind:"sell",n:{g:n.g,num:n.num,skin:n.skin,back:n.back,sym:n.sym,myth:n.myth},ask:price10(v*rnd1(.55,.72)),lim:price10(v*(rnd1(.86,1.02)+CH[i].soft)),left:4,until:Date.now()+DEAL_MS};
+    return `Вижу у тебя «${nameOf(n)}». Дам ${rub(c.deal.ask)}. Отдашь?`;
+  }
+  function close(i,p){
+    const c=chat(i),d=c.deal;if(!d||busy)return;
+    if(d.kind==="buy"){
+      if((s.rub||0)<p){reply(i,`У тебя не хватает: нужно ${rub(p)}, а есть ${rub(s.rub||0)}.`);return}
+      s.rub-=p;cashback(p);s.nfts=[{...d.n},...s.nfts];
+      if(p<value(d.n)){s.mkDeals=(s.mkDeals||0)+1;s.mkSaved=(s.mkSaved||0)+value(d.n)-p}
+    }else{
+      const n=mineOf(d);if(!n){c.deal=null;reply(i,"А подарка-то уже нет. Сделка отменяется.");return}
+      s.nfts=s.nfts.filter(x=>x!==n);s.rub=(s.rub||0)+p;
+    }
+    c.deal=null;c.done=bucket();boom(250);sfx("coin");navigator.vibrate?.(60);save();show();
+    reply(i,[CH[i].yes,d.kind==="buy"?`✅ «${nameOf(d.n)}» твой за ${rub(p)}.`:`✅ Получил «${nameOf(d.n)}», перевёл тебе ${rub(p)}.`]);
+  }
+  function haggle(i,p){
+    const c=chat(i),d=deal(i),b=CH[i];
+    if(!d){reply(i,"Сначала выберем, о чём торгуемся: «что продаёшь?» или «купи мой подарок».");return}
+    const buyer=d.kind==="buy";
+    if(buyer?p>=d.lim:p<=d.lim){close(i,buyer?Math.min(p,d.ask):Math.max(p,d.ask));return}
+    const silly=buyer?p<d.lim*.55:p>d.lim*1.6;d.left-=silly?2:1;
+    if(d.left<=0){c.deal=null;c.done=bucket();save();reply(i,b.no);return}
+    d.ask=buyer?Math.min(d.ask,Math.max(price10((d.ask+d.lim)/2+(d.ask-d.lim)*.1),d.lim)):Math.max(d.ask,Math.min(price10((d.ask+d.lim)/2),d.lim));
+    save();reply(i,[silly?b.low[0]:b.low[1],`${buyer?"Отдам за":"Могу дать"} ${rub(d.ask)}.${d.left===1?" Это последнее слово!":""}`]);
+  }
+  function say(i,text){
+    const t=text.trim().slice(0,200);if(!t)return;add(i,t,true);
+    const l=t.toLowerCase().replace(/ё/g,"е"),b=CH[i],has=re=>re.test(l);
+    const m=l.match(/(\d[\d\s]*(?:[.,]\d+)?)\s*(к(?![а-я])|тыс|млн)?/);
+    if(m){const p=Math.round(parseFloat(m[1].replace(/\s/g,"").replace(",","."))*(m[2]==="млн"?1e6:m[2]?1000:1));if(p>0)return haggle(i,p)}
+    if(has(/дурак|туп|лох|идиот|козел|урод|долб|жулик|обман|пошел|бля|сук|хер|хуй|пизд|еба/)){const d=deal(i);if(d&&d.kind==="buy")d.ask=price10(d.ask*1.08);if(d&&d.kind==="sell")d.ask=price10(d.ask*.93);return reply(i,d?[b.rude,`Теперь ${rub(d.ask)}.`]:b.rude)}
+    if(has(/прости|извин|сорри/))return reply(i,"Ладно, проехали 🙂");
+    if(has(/что прода|есть что|покажи|хочу купить|куплю|продай|товар|что есть/))return reply(i,offerGift(i));
+    if(has(/купи|продаю|хочу продать|забери|возьми мо/))return reply(i,askGift(i));
+    if(has(/^(да|беру|согласен|ок|окей|по рукам|договорились|идет|давай)[!. ]*$/)){const d=deal(i);return d?close(i,d.ask):reply(i,"Что «да»? Спроси, что я продаю.")}
+    if(has(/^(нет|не надо|отмена|не хочу|не буду)/)){const d=deal(i);if(d){chat(i).deal=null;chat(i).done=bucket();save()}return reply(i,d?"Как хочешь. Заходи ещё.":"Ну нет так нет.")}
+    if(has(/дешевле|скидк|уступ|дорого|сбавь|поменьше|подешевле|дороже|добавь|маловато|мало/)){const d=deal(i);return d?haggle(i,d.kind==="buy"?price10(d.ask*.88):price10(d.ask*1.12)):reply(i,"Пока скидывать не с чего. Спроси, что я продаю.")}
+    if(has(/привет|здаров|здравств|салам|хай|ку$|добр/))return reply(i,pick(b.hi));
+    if(has(/как (дела|ты|жизнь)|чо как|че как/))return reply(i,b.how);
+    if(has(/кто ты|как зовут|о себе|ты кто/))return reply(i,b.who);
+    if(has(/бот|живой|человек/))return reply(i,"Я игровой бот, но торгуюсь всерьёз 😉");
+    if(has(/шутк|анекдот|смешн|посмеш/))return reply(i,b.joke);
+    if(has(/совет|подскаж|помоги|как заработать/))return reply(i,b.tip);
+    if(has(/спасиб|благодар/))return reply(i,b.thx);
+    if(has(/пока|до свид|бай/))return reply(i,b.bye);
+    reply(i,pick(b.idk));
+  }
+  // окно переписки
+  function closeRoom(){room?.remove();room=null;openBot=-1;paintList()}
+  function openRoom(i){
+    closeRoom();openBot=i;const c=chat(i),[face,name]=BOTS[i];c.unread=0;
+    if(!c.msgs.length)c.msgs=[{t:pick(CH[i].hi),me:false,at:Date.now()}];save();
+    room=el("div","chRoom",`<div class="chHead"><button class="chBack" aria-label="Назад">←</button><i>${face}</i><div><b>${name}</b><small></small></div><em></em></div><div class="chMsgs"></div><div class="chDeal"></div>
+      <div class="chChips">${["Что продаёшь?","Купи мой подарок","Дешевле!","Добавь!","Как дела?","Расскажи шутку","Дай совет"].map(x=>`<button>${x}</button>`).join("")}</div>
+      <form class="chForm"><input maxlength="200" placeholder="Напиши или назови цену" autocomplete="off" aria-label="Сообщение"><button>➤</button></form>`);
+    room.setAttribute("role","dialog");document.body.append(room);
+    room.querySelector(".chBack").onclick=closeRoom;
+    room.querySelectorAll(".chChips button").forEach(b=>b.onclick=()=>say(i,b.textContent));
+    room.querySelector("form").onsubmit=e=>{e.preventDefault();const f=room.querySelector("input");say(i,f.value);f.value=""};
+    paintRoom(true);paintList();
+  }
+  let msgKey="",dealKey="";
+  function paintRoom(fresh){
+    if(!room)return;
+    const i=openBot,c=chat(i),d=deal(i);if(fresh)msgKey=dealKey="";
+    if(c.unread){c.unread=0;save()}
+    room.querySelector(".chHead small").textContent=pending[i]?"печатает…":"в сети";
+    room.querySelector(".chHead em").textContent=rub(s.rub||0);
+    const mk=c.msgs.length+":"+c.msgs.at(-1)?.at+":"+(pending[i]?1:0);
+    if(mk!==msgKey){
+      msgKey=mk;const box=room.querySelector(".chMsgs");
+      box.replaceChildren(...c.msgs.map(m=>{const e=el("div","chMsg"+(m.me?" me":""));e.textContent=m.t;const t=el("small");t.textContent=new Date(m.at).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"});e.append(t);return e}));
+      if(pending[i])box.append(el("div","chMsg chDots","<span></span><span></span><span></span>"));
+      box.scrollTop=box.scrollHeight;
+    }
+    const dk=d?[d.kind,d.n.g,d.n.num,d.ask,d.left,busy,(s.rub||0)>=d.ask].join():"";
+    if(dk!==dealKey){
+      dealKey=dk;const box=room.querySelector(".chDeal");
+      if(!d){box.innerHTML="";return}
+      box.innerHTML=`<div class="chArt" style="${backOf(d.n)}">${artOf(d.n)}</div><div class="chInfo"><b>${gifts[d.n.g][1]} #${d.n.num}</b><small>${d.kind==="buy"?"Продаёт":"Покупает"} · рынок ${rub(value(d.n))}</small><u>${rub(d.ask)}</u></div><button></button>`;
+      const b=box.querySelector("button");b.textContent=d.kind==="buy"?"Купить":"Продать";b.disabled=busy||(d.kind==="buy"&&(s.rub||0)<d.ask);
+      let sure=false;b.onclick=()=>{if(!sure){sure=true;b.textContent="Точно?";return}close(i,d.ask);paintRoom(true)};
+      const box2=room.querySelector(".chMsgs");box2.scrollTop=box2.scrollHeight;
+    }
+  }
+  const unread=()=>BOTS.reduce((t,_,i)=>t+(s.chat?.[i]?.unread||0),0);
+  // ---- телефон в профиле ----
+  let phone,screen="home",phKey="";
+  const WALL=["linear-gradient(160deg,#3b2a7a,#8f2f6b 55%,#e0793a)","linear-gradient(160deg,#0f2b46,#12766e 60%,#8be0a4)","linear-gradient(160deg,#08080a,#2c2c34 55%,#77777f)","linear-gradient(160deg,#3a0d12,#a3122f 55%,#f4a259)"];
+  const hhmm=()=>new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"});
+  const jump=id=>{closePhone();document.querySelector(`[data-tab="${id}"]`).click()};
+  const APPS=[
+    ["msg","💬","Сообщения","#34c759",()=>{screen="chats";phKey=listKey="";paintPhone()}],
+    ["bank","💳","Банк","#1c1c22",()=>bkOpen()],
+    ["pay","💸","Перевод","#c8931f",()=>bkOpen(true)],
+    ["nft","🛒","Маркет","#6a3df0",()=>jump("bazar")],
+    ["stk","📈","Биржа","#0a84ff",()=>jump("stocks")],
+    ["cas","🎰","Казино","#d6204a",()=>jump("casino")],
+    ["promo","🎟️","Промокоды","#ff8a00",()=>jump("promo")],
+    ["wall","🖼️","Обои","#4a4a55",()=>{s.wall=((s.wall||0)+1)%WALL.length;save();phKey="";paintPhone()}]
+  ];
+  function closePhone(){closeRoom();phone?.remove();phone=null;paintList()}
+  function openPhone(to){
+    closePhone();screen=to||"home";phKey=listKey="";
+    phone=el("div","phView",`<div class="phBody"><div class="phBar"><b class="phTime"></b><i class="phIsland"></i><span>📶 🔋</span></div><div class="phScreen"></div><button class="phHomeBtn" aria-label="Домой"></button></div><button class="phClose" aria-label="Убрать телефон">✕</button>`);
+    phone.setAttribute("role","dialog");document.body.append(phone);
+    phone.querySelector(".phClose").onclick=closePhone;
+    phone.querySelector(".phHomeBtn").onclick=closePhone;
+    sfx("whoosh");paintPhone();
+  }
+  function paintPhone(){
+    if(!phone)return;
+    phone.querySelector(".phTime").textContent=hhmm();
+    const scr=phone.querySelector(".phScreen"),n=unread(),key=JSON.stringify([screen,s.wall,screen==="home"?[n,hhmm()]:0]);
+    scr.style.background=screen==="home"?WALL[s.wall||0]:"#0d0d12";
+    if(key!==phKey){
+      phKey=key;
+      if(screen==="home"){
+        scr.innerHTML=`<div class="phClock"><b>${hhmm()}</b><small>${new Date().toLocaleDateString("ru",{weekday:"long",day:"numeric",month:"long"})}</small></div><div class="phApps"></div>`;
+        scr.querySelector(".phApps").replaceChildren(...APPS.map(([id,icon,name,color,fn])=>{
+          const b=el("button","phApp",`<i style="background:${color}">${icon}</i><span>${name}</span>${id==="msg"&&n?`<u>${n}</u>`:""}`);b.onclick=()=>{sfx("tick");fn()};return b;
+        }));
+      }else{scr.innerHTML='<h3 class="phTitle">Сообщения</h3><div class="phChats"></div>';listKey=""}
+    }
+    if(screen==="chats")paintChats();
+  }
+  function paintChats(){
+    const box=phone?.querySelector(".phChats");if(!box)return;
+    const key=JSON.stringify(BOTS.map((_,i)=>{const c=chat(i);return [c.msgs.at(-1)?.at,c.unread]}));if(key===listKey&&box.firstChild)return;listKey=key;
+    box.replaceChildren(...BOTS.map((x,i)=>i).sort((a,b)=>(chat(b).msgs.at(-1)?.at||0)-(chat(a).msgs.at(-1)?.at||0)).map(i=>{
+      const [face,name]=BOTS[i],c=chat(i),last=c.msgs.at(-1),b=el("button","chRow",`<i>${face}</i><div><b>${name}</b><small></small></div>${c.unread?`<u>${c.unread}</u>`:""}`);
+      b.querySelector("small").textContent=last?(last.me?"Ты: ":"")+last.t:CH[i].who;b.onclick=()=>openRoom(i);return b;
+    }),el("small","chNote","Напиши цену (5000 или 5к), и начнётся торг."));
+  }
+  const phCard=el("button","phCard",`<span class="phMini"><i></i><b></b></span><span class="phText"><b>Мой телефон</b><small></small></span><u hidden></u>`);
+  window.phApi={unread,open:openPhone,WALL,time:hhmm};
+  function paintList(){
+    const n=unread(),last=BOTS.map((x,i)=>[x,chat(i).msgs.at(-1)]).filter(x=>x[1]&&!x[1].me).sort((a,b)=>b[1].at-a[1].at)[0];
+    phCard.querySelector("u").hidden=!n;phCard.querySelector("u").textContent=n;
+    const sm=phCard.querySelector("small"),t=last?`${last[0][1]}: ${last[1].t}`:"Сообщения, банк, перевод и игры";if(sm.textContent!==t)sm.textContent=t;
+    phCard.querySelector(".phMini b").textContent=hhmm();phCard.querySelector(".phMini").style.background=WALL[s.wall||0];
+    [...document.querySelectorAll("#home .hmCard")].find(c=>c.querySelector("b").textContent==="Мой персонаж")?.classList.toggle("bmLive",n>0);
+    paintPhone();
+  }
+  // боты пишут первыми
+  function ping(){
+    if(document.hidden||busy)return;
+    const i=Math.floor(Math.random()*BOTS.length);if(openBot===i||deal(i))return;
+    const r=Math.random(),text=busyBot(i)||r<.2?pick([...CH[i].hi,CH[i].joke,CH[i].tip]):r<.65||!s.nfts.some(n=>!n.rent&&!n.black)?offerGift(i):askGift(i);
+    add(i,text);
+    const [face,name]=BOTS[i];
+    if(openBot<0&&!$("auToast")&&$("jbGame").hidden&&!document.querySelector(".bkView,.mkView,.phView")){
+      const t=el("button","");t.id="auToast";t.textContent=`${face} ${name}: ${text.length>48?text.slice(0,48)+"…":text}`;
+      t.onclick=()=>{t.remove();openPhone("chats");openRoom(i)};
       document.body.append(t);setTimeout(()=>t.remove(),5000);
     }
+  }
+  let nextPing=Date.now()+25000;
+  setInterval(()=>{if(Date.now()>nextPing){nextPing=Date.now()+90000+Math.random()*90000;ping()}paintRoom();paintList()},700);
+  let told="",seen="";
+  function toast(text){
+    const t=el("button","",text);t.id="auToast";t.onclick=()=>{t.remove();document.querySelector('[data-tab="bazar"]').click()};
+    document.body.append(t);setTimeout(()=>t.remove(),5000);
+  }
+  function watch(){
+    const b=bucket(),hot=hotNow();
+    [...document.querySelectorAll("#home .hmCard")].find(c=>c.querySelector("b").textContent==="NFT-маркет")?.classList.toggle("bmLive",!!hot);
+    const free=sec.hidden&&!$("auToast")&&$("jbGame").hidden;
+    if(hot&&free&&told!==b+hot.id){told=b+hot.id;toast(hot.mode===2?"💥 Джекпот на NFT-маркете!":"🔥 Горящий лот на NFT-маркете!")}
+    else if(free&&seen!==b+":"+rollNow()){
+      seen=b+":"+rollNow();
+      const hit=board(b,rollNow()).lots.find(l=>watched(l.n.g)&&l.price<value(l.n)&&!soldMap().includes(l.id));
+      if(hit)toast(`⭐ «${gifts[hit.n.g][1]}» дёшево на маркете!`);
+    }
+    if(view&&!alive(view.lot,view.b,view.roll))closeView();
     if(!sec.hidden)draw();
   }
-  document.querySelector('[data-tab="bazar"]').addEventListener("click",()=>{drawn=hotKey="";draw()});
+  document.querySelector('[data-tab="bazar"]').addEventListener("click",redraw);
   setInterval(watch,500);
 })();
+
 // ---- банковская карта: 3D, история, кэшбэк ----
 (()=>{
   const el=(tag,cls,html="")=>{const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e};
@@ -6054,7 +6467,7 @@ const el=(tag,cls,text="")=>{const e=document.createElement(tag);e.className=cls
 const go=id=>document.querySelector(`[data-tab="${id}"]`).click();
 if(!s.seenHint){
   const h=el("div","panel hmHint");
-  h.innerHTML="<b>С чего начать</b><p>1. Забери бонус 🎁 справа внизу.<br>2. Крути колесо удачи.<br>3. Открой бесплатный кейс.<br>4. Накопи на первый бизнес.</p>";
+  h.innerHTML="<b>С чего начать</b><p>1. Открой «Призы» и забери бонус 🎁.<br>2. Там же крути колесо удачи.<br>3. Открой бесплатный кейс.<br>4. Накопи на первый бизнес.</p>";
   const ok=el("button","","Понятно");ok.onclick=()=>{s.seenHint=1;save();h.remove()};h.append(ok);home.append(h);
 }
 const groups=HOME.map(([title,icon,list])=>{
@@ -6099,6 +6512,92 @@ lite.onclick=()=>{s.lite=!s.lite;save();liteShow()};
     if(c!==ck){ck=c;box.querySelector(".hcCard").innerHTML=bkFace()}
   }
   setTimeout(paint,0);setInterval(paint,600);
+})();
+// ---- главный экран — телефон ----
+(()=>{
+  const api=window.phApi;
+  const P={
+    games:'<rect x="3" y="3" width="18" height="18" rx="5"/><g fill="#fff" stroke="none"><circle cx="8.2" cy="8.2" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="15.8" cy="15.8" r="1.6"/><circle cx="15.8" cy="8.2" r="1.6"/><circle cx="8.2" cy="15.8" r="1.6"/></g>',
+    job:'<rect x="3" y="7.5" width="18" height="12.5" rx="3"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 13h18M11 13v2h2v-2"/>',
+    bank:'<path d="M3 9.5 12 4l9 5.5zM5.5 12v6M10 12v6M14 12v6M18.5 12v6M3 20.5h18"/>',
+    nft:'<path d="M7 4h10l4 5.5L12 21 3 9.5zM3 9.5h18M9 9.5 12 21l3-11.5M9 9.5 10 4M15 9.5 14 4"/>',
+    me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.6 4-6.5 8-6.5s7.4 1.9 8 6.5"/>',
+    prize:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.5 4.5 3.8 4.7M16 6h3.5c0 3-1.500 4.5-3.8 4.7M12 13v4M8 20.500h8M9.500 17h5v3.500h-5z"/>',
+    msg:'<path d="M12 4c5 0 9 3.2 9 7.300s-4 7.300-9 7.300c-1 0-2-.1-2.9-.4L4.500 20.500l1.300-3.700C4 15.500 3 13.500 3 11.300 3 7.200 7 4 12 4z"/><path d="M8 11.300h.01M12 11.300h.01M16 11.300h.01" stroke-width="2.6"/>',
+    set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.300"/><circle cx="9" cy="17" r="2.300"/>'};
+  const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
+  // [ключ, название, цвет1, цвет2, вкладки]
+  const HUBS=[
+    ["games","Игры","#ff5c7a","#b3123a",[["casino","🎰 Казино"],["cases","🎁 Кейсы"],["options","📊 Опционы"],["clicker","👆 Кликер"]]],
+    ["job","Работа","#ffb347","#c4560c",[["work","💼 Смены"],["business","🏢 Бизнесы"]]],
+    ["bank","Банк","#4b4b58","#0d0d12",[["bank","🏦 Счёт"],["#card","💳 Карта"],["#send","💸 Перевод"],["stocks","📈 Биржа"]]],
+    ["nft","NFT","#35d0e8","#4a35d6",[["nft","💎 Мои"],["bazar","🛒 Маркет"],["craft","⚒️ Крафт"],["auction","🔨 Аукцион"],["market","🕶️ Чёрный"]]],
+    ["me","Образ","#4fd08a","#13693f",[["profile","🧍 Персонаж"],["passport","🪪 Паспорт"],["store","🛍️ Одежда"]]],
+    ["prize","Призы","#ffd66b","#b07a0a",[["goals","🏅 Задания"],["season","🎄 Сезон"],["promo","🎟️ Промокоды"],["#wheel","🎡 Колесо"],["#day","🎁 Бонус"]]],
+    ["msg","Чаты","#5ee07a","#128a35",null],
+    ["set","Настройки","#9a9aa8","#4a4a58",null]];
+  const act={"#card":()=>bkOpen(),"#send":()=>bkOpen(true),"#wheel":()=>$("whBtn").click(),"#day":()=>$("dayBtn").click()};
+  const ready=id=>$(id)?.classList.contains("ready");
+  const box=document.createElement("div");box.className="hpBody";home.prepend(box);
+  box.innerHTML=`<div class="phBar"><b class="hpTime"></b><i class="phIsland"></i><span><svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="#fff"><path d="M7.5 11 5.2 8.6a3.3 3.3 0 0 1 4.6 0zM3.4 6.7 1.9 5.2a8 8 0 0 1 11.200 0l-1.5 1.5a5.800 5.800 0 0 0-8.200 0zM.9 4.1 0 3.200a10.600 10.600 0 0 1 15 0l-.9.9a9.300 9.300 0 0 0-13.200 0z"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="#fff8"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><path d="M23 4v4c1-.3 1.600-1.100 1.600-2S24 4.3 23 4z" fill="#fff8"/></svg></span></div><div class="hpScreen"><i class="hpGlow"></i><div class="hpClock"><b></b><small></small></div><div class="hpWidgets"><button data-w="#day"><small>Бонус дня</small><i>🎁</i><b></b></button><button data-w="#wheel"><small>Колесо удачи</small><i>🎡</i><b></b></button></div><div class="hpGrid"></div><div class="hpSet" hidden><button data-a="wall">🖼️ Сменить обои</button><button data-a="lite"></button></div><div class="hpDock"></div></div><i class="hpLine"></i>`;
+  box.querySelectorAll(".hpWidgets button").forEach(b=>b.onclick=()=>{sfx("tick");act[b.dataset.w]()});
+  const set=box.querySelector(".hpSet"),liteBtn=set.querySelector('[data-a="lite"]');
+  set.querySelector('[data-a="wall"]').onclick=()=>{s.wall=((s.wall||0)+1)%api.WALL.length;save();sfx("tick");paint()};
+  liteBtn.onclick=()=>{lite.click();paint()};
+  const bar=document.createElement("nav");bar.className="hubBar";bar.hidden=true;back.after(bar);
+  const last={};
+  function zoom(b,c){
+    if(s.lite)return;
+    const r=b.querySelector("i").getBoundingClientRect(),z=document.createElement("div");z.className="hpZoom";
+    z.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background:${c}`;
+    document.body.append(z);setTimeout(()=>z.remove(),450);
+  }
+  const apps=HUBS.map(h=>{
+    const [k,name,c1,c2,tabs]=h,b=document.createElement("button");b.className="phApp";b.dataset.hub=k;
+    b.innerHTML=`<i style="background:linear-gradient(150deg,${c1},${c2})">${svg(k)}</i><span>${name}</span><u hidden></u>`;
+    b.onclick=()=>{
+      sfx("tick");
+      if(k==="msg")return api.open("chats");
+      if(k==="set"){set.hidden=!set.hidden;return}
+      zoom(b,c2);go(last[k]||tabs[0][0]);scrollTo(0,0);
+    };
+    box.querySelector(["bank","msg","prize","set"].includes(k)?".hpDock":".hpGrid").append(b);return {b,h};
+  });
+  let shown="";
+  function bars(){
+    const sec=home.hidden?[...document.querySelectorAll("section")].find(x=>!x.hidden)?.id:"";
+    const hub=HUBS.find(h=>h[4]?.some(t=>t[0]===sec));
+    bar.hidden=!hub;if(!hub){shown="";return}
+    last[hub[0]]=sec;
+    const dot={"#wheel":ready("whBtn"),"#day":ready("dayBtn")};
+    const key=sec+!!dot["#wheel"]+!!dot["#day"];if(key===shown)return;shown=key;
+    bar.style.setProperty("--c",hub[2]);
+    bar.replaceChildren(...hub[4].map(([id,label])=>{
+      const b=document.createElement("button");b.dataset.to=id;b.textContent=label;
+      b.classList.toggle("on",id===sec);b.classList.toggle("dot",!!dot[id]);
+      b.onclick=()=>{sfx("tick");act[id]?act[id]():go(id)};return b;
+    }));
+  }
+  back.textContent="← Телефон";
+  function paint(){
+    bars();
+    if(home.hidden)return;
+    box.querySelector(".hpTime").textContent=api.time();
+    box.querySelector(".hpClock b").textContent=api.time();
+    for(const w of box.querySelectorAll(".hpWidgets button")){const r=ready(w.dataset.w==="#day"?"dayBtn":"whBtn");w.querySelector("b").textContent=r?"Забрать":"Позже";w.classList.toggle("ready",!!r)}
+    box.querySelector(".hpClock small").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+    box.querySelector(".hpScreen").style.background=api.WALL[s.wall||0];
+    liteBtn.textContent=s.lite?"⚡ Лёгкий режим: вкл":"⚡ Лёгкий режим: выкл";
+    const cards=[...home.querySelectorAll(".hmGrid .hmCard")];
+    const live=id=>HOME.some(g=>g[2].some(([i,real])=>i===id&&cards.find(x=>x.querySelector("b").textContent===real)?.classList.contains("bmLive")));
+    for(const {b,h:[k,,,,tabs]} of apps){
+      const u=b.querySelector("u");
+      if(k==="msg"){const n=api.unread();u.hidden=!n;u.textContent=n}
+      else if(tabs){u.hidden=!(tabs.some(([id])=>live(id))||k==="prize"&&(ready("whBtn")||ready("dayBtn")));u.textContent="!"}
+    }
+  }
+  document.addEventListener("click",()=>setTimeout(paint,0));
+  setTimeout(paint,0);setInterval(paint,500);
 })();
 function showHome(){
   document.querySelectorAll("[data-tab]").forEach(t=>{t.setAttribute("aria-pressed",false);$(t.dataset.tab).hidden=true});
